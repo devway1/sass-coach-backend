@@ -1,0 +1,548 @@
+// SASS-Coach — Prisma schema (PostgreSQL)
+// Arrays (features, tags, ...) are stored as Json so the same models can be
+// mirrored to SQLite for the local smoke test (see scripts/make-sqlite-schema.mjs).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  COACH
+  TRAINEE
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+enum Goal {
+  MUSCLE_GAIN
+  FAT_LOSS
+  BODY_RECOMPOSITION
+  FITNESS
+  COMPETITION
+}
+
+enum ActivityLevel {
+  SEDENTARY
+  LIGHT
+  MODERATE
+  ACTIVE
+  VERY_ACTIVE
+}
+
+enum SubscriptionStatus {
+  PENDING
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  REFUNDED
+}
+
+enum PlanStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum CouponType {
+  PERCENTAGE
+  FIXED
+}
+
+enum PhotoType {
+  FRONT
+  SIDE
+  BACK
+}
+
+enum MessageType {
+  TEXT
+  IMAGE
+  FILE
+}
+
+enum NotificationType {
+  INFO
+  SUCCESS
+  WARNING
+  ERROR
+}
+
+model User {
+  id               String    @id @default(cuid())
+  email            String    @unique
+  passwordHash     String
+  fullName         String
+  phone            String?
+  avatarUrl        String?
+  role             Role      @default(TRAINEE)
+  isActive         Boolean   @default(true)
+  emailVerified    Boolean   @default(false)
+  verifyTokenHash  String?
+  resetTokenHash   String?
+  resetTokenExpiry DateTime?
+  lastLoginAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  traineeProfile     TraineeProfile?
+  coachedTrainees    TraineeProfile[]    @relation("CoachTrainees")
+  coachProfile       CoachProfile?
+  refreshTokens      RefreshToken[]
+  subscriptions      Subscription[]      @relation("TraineeSubscriptions")
+  payments           Payment[]           @relation("TraineePayments")
+  workoutPlansAsTrainee WorkoutPlan[]    @relation("WorkoutPlanTrainee")
+  workoutPlansAsCoach   WorkoutPlan[]    @relation("WorkoutPlanCoach")
+  nutritionPlansAsTrainee NutritionPlan[] @relation("NutritionPlanTrainee")
+  nutritionPlansAsCoach   NutritionPlan[] @relation("NutritionPlanCoach")
+  checkIns           CheckIn[]           @relation("TraineeCheckIns")
+  progressPhotos     ProgressPhoto[]
+  notifications      Notification[]
+  blogPosts          BlogPost[]          @relation("BlogAuthor")
+  successStories     SuccessStory[]
+  achievements       TraineeAchievement[]
+  sentMessages       Message[]           @relation("MessageSender")
+  conversationsAsTrainee Conversation[]  @relation("ConversationTrainee")
+  conversationsAsCoach   Conversation[]  @relation("ConversationCoach")
+
+  @@index([role])
+  @@index([isActive])
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  revoked   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model TraineeProfile {
+  id                 String        @id @default(cuid())
+  userId             String        @unique
+  age                Int?
+  gender             Gender?
+  country            String?
+  city               String?
+  currentWeight      Float?
+  targetWeight       Float?
+  height             Float?
+  bodyFatPercentage  Float?
+  goal               Goal?
+  activityLevel      ActivityLevel?
+  // Health & lifestyle (from the 6-step registration)
+  chronicDiseases    String?
+  injuries           String?
+  surgeries          String?
+  medications        String?
+  foodAllergies      String?
+  workplace          String?
+  sleepHours         Float?
+  mealsPerDay        Int?
+  waterLiters        Float?
+  stressLevel        String?
+  currentlyTraining  Boolean       @default(false)
+  trainingYears      Float?
+  trainingLocation   String?
+  availableEquipment Json?
+  coachId            String?
+  startDate          DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  coach User? @relation("CoachTrainees", fields: [coachId], references: [id], onDelete: SetNull)
+
+  @@index([coachId])
+}
+
+// Coach assignment lives on TraineeProfile.coachId; expose the back-relation on User via a named relation.
+model CoachProfile {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  bio                String?
+  specializations    Json?
+  certifications     Json?
+  experienceYears    Int      @default(0)
+  rating             Float    @default(0)
+  isAcceptingClients Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Package {
+  id            String   @id @default(cuid())
+  name          String
+  slug          String   @unique
+  description   String?
+  price         Float
+  currency      String   @default("SAR")
+  durationMonths Int     @default(1)
+  features      Json?
+  isPopular     Boolean  @default(false)
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  subscriptions Subscription[]
+
+  @@index([isActive])
+}
+
+model Coupon {
+  id            String     @id @default(cuid())
+  code          String     @unique
+  type          CouponType @default(PERCENTAGE)
+  value         Float
+  maxUses       Int?
+  usedCount     Int        @default(0)
+  minAmount     Float?
+  isActive      Boolean    @default(true)
+  expiresAt     DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  payments Payment[]
+}
+
+model Subscription {
+  id        String             @id @default(cuid())
+  traineeId String
+  packageId String
+  couponId  String?
+  status    SubscriptionStatus @default(PENDING)
+  startDate DateTime?
+  endDate   DateTime?
+  autoRenew Boolean            @default(false)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  trainee  User     @relation("TraineeSubscriptions", fields: [traineeId], references: [id], onDelete: Cascade)
+  package  Package  @relation(fields: [packageId], references: [id], onDelete: Restrict)
+  payments Payment[]
+
+  @@index([traineeId])
+  @@index([status])
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  traineeId     String
+  subscriptionId String?
+  couponId      String?
+  amount        Float
+  discountAmount Float        @default(0)
+  currency      String        @default("SAR")
+  status        PaymentStatus @default(PENDING)
+  method        String?
+  provider      String?
+  providerRef   String?
+  notes         String?
+  confirmedAt   DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  trainee      User          @relation("TraineePayments", fields: [traineeId], references: [id], onDelete: Cascade)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  coupon       Coupon?       @relation(fields: [couponId], references: [id], onDelete: SetNull)
+
+  @@index([traineeId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model WorkoutPlan {
+  id          String     @id @default(cuid())
+  traineeId   String
+  coachId     String
+  title       String
+  description String?
+  status      PlanStatus @default(ACTIVE)
+  daysPerWeek Int        @default(4)
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  trainee User         @relation("WorkoutPlanTrainee", fields: [traineeId], references: [id], onDelete: Cascade)
+  coach   User         @relation("WorkoutPlanCoach", fields: [coachId], references: [id], onDelete: Cascade)
+  days    WorkoutDay[]
+
+  @@index([traineeId])
+  @@index([coachId])
+}
+
+model WorkoutDay {
+  id        String @id @default(cuid())
+  planId    String
+  dayNumber Int
+  weekNumber Int   @default(1)
+  name      String
+  focus     String?
+
+  plan      WorkoutPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  exercises Exercise[]
+
+  @@index([planId])
+}
+
+model Exercise {
+  id           String  @id @default(cuid())
+  dayId        String
+  name         String
+  sets         Int     @default(3)
+  reps         String  @default("10")
+  restSeconds  Int     @default(60)
+  notes        String?
+  videoUrl     String?
+  imageUrl     String?
+  muscleGroups Json?
+  sortOrder    Int     @default(0)
+
+  day WorkoutDay @relation(fields: [dayId], references: [id], onDelete: Cascade)
+
+  @@index([dayId])
+}
+
+model NutritionPlan {
+  id            String     @id @default(cuid())
+  traineeId     String
+  coachId       String
+  title         String
+  description   String?
+  status        PlanStatus @default(ACTIVE)
+  totalCalories Int        @default(0)
+  proteinG      Float      @default(0)
+  carbsG        Float      @default(0)
+  fatsG         Float      @default(0)
+  startDate     DateTime?
+  endDate       DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  trainee User   @relation("NutritionPlanTrainee", fields: [traineeId], references: [id], onDelete: Cascade)
+  coach   User   @relation("NutritionPlanCoach", fields: [coachId], references: [id], onDelete: Cascade)
+  meals   Meal[]
+
+  @@index([traineeId])
+  @@index([coachId])
+}
+
+model Meal {
+  id        String @id @default(cuid())
+  planId    String
+  name      String
+  time      String?
+  calories  Int    @default(0)
+  proteinG  Float  @default(0)
+  carbsG    Float  @default(0)
+  fatsG     Float  @default(0)
+  sortOrder Int    @default(0)
+
+  plan  NutritionPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  foods Food[]
+
+  @@index([planId])
+}
+
+model Food {
+  id       String @id @default(cuid())
+  mealId   String
+  name     String
+  quantity Float  @default(1)
+  unit     String @default("g")
+  calories Int    @default(0)
+  proteinG Float  @default(0)
+  carbsG   Float  @default(0)
+  fatsG    Float  @default(0)
+
+  meal Meal @relation(fields: [mealId], references: [id], onDelete: Cascade)
+
+  @@index([mealId])
+}
+
+model CheckIn {
+  id            String   @id @default(cuid())
+  traineeId     String
+  coachId       String?
+  weekNumber    Int      @default(1)
+  weight        Float
+  bodyFat       Float?
+  measurements  Json?
+  notes         String?
+  coachFeedback String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  trainee User            @relation("TraineeCheckIns", fields: [traineeId], references: [id], onDelete: Cascade)
+  photos  ProgressPhoto[]
+
+  @@index([traineeId])
+  @@index([createdAt])
+}
+
+model ProgressPhoto {
+  id        String    @id @default(cuid())
+  traineeId String
+  checkInId String?
+  type      PhotoType @default(FRONT)
+  url       String
+  weight    Float?
+  notes     String?
+  createdAt DateTime  @default(now())
+
+  trainee User     @relation(fields: [traineeId], references: [id], onDelete: Cascade)
+  checkIn CheckIn? @relation(fields: [checkInId], references: [id], onDelete: SetNull)
+
+  @@index([traineeId])
+}
+
+model Conversation {
+  id            String    @id @default(cuid())
+  traineeId     String
+  coachId       String
+  lastMessageAt DateTime?
+  createdAt     DateTime  @default(now())
+
+  trainee  User      @relation("ConversationTrainee", fields: [traineeId], references: [id], onDelete: Cascade)
+  coach    User      @relation("ConversationCoach", fields: [coachId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@unique([traineeId, coachId])
+}
+
+model Message {
+  id             String      @id @default(cuid())
+  conversationId String
+  senderId       String
+  content        String
+  type           MessageType @default(TEXT)
+  fileUrl        String?
+  isRead         Boolean     @default(false)
+  createdAt      DateTime    @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User         @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+}
+
+model BlogPost {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  excerpt     String?
+  content     String
+  category    String?
+  tags        Json?
+  coverImage  String?
+  authorId    String?
+  isPublished Boolean   @default(false)
+  publishedAt DateTime?
+  views       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  author User? @relation("BlogAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([isPublished])
+}
+
+model SuccessStory {
+  id            String   @id @default(cuid())
+  traineeId     String?
+  clientName    String
+  beforePhoto   String?
+  afterPhoto    String?
+  beforeWeight  Float?
+  afterWeight   Float?
+  beforeBodyFat Float?
+  afterBodyFat  Float?
+  durationWeeks Int?
+  story         String
+  goal          String?
+  isFeatured    Boolean  @default(false)
+  isPublished   Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  trainee User? @relation(fields: [traineeId], references: [id], onDelete: SetNull)
+}
+
+model Achievement {
+  id             String @id @default(cuid())
+  title          String
+  description    String?
+  icon           String @default("trophy")
+  type           String @default("milestone")
+  conditionValue Int    @default(0)
+  points         Int    @default(0)
+
+  trainees TraineeAchievement[]
+}
+
+model TraineeAchievement {
+  id            String   @id @default(cuid())
+  traineeId     String
+  achievementId String
+  earnedAt      DateTime @default(now())
+
+  trainee     User        @relation(fields: [traineeId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+
+  @@unique([traineeId, achievementId])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      NotificationType @default(INFO)
+  actionUrl String?
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model PlatformSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sass-coach-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sass_coach
+    ports:
+      - "5432:5432"
+    volumes:
+      - sass_coach_pgdata:/var/lib/postgresql/data
+
+  # Optional: run the API in Docker too (uncomment after building).
+  # api:
+  #   build: ./server
+  #   container_name: sass-coach-api
+  #   depends_on:
+  #     - db
+  #   environment:
+  #     DATABASE_URL: "postgresql://postgres:postgres@db:5432/sass_coach?schema=public"
+  #     PORT: "4000"
+  #     CORS_ORIGIN: "http://localhost:3000"
+  #     JWT_ACCESS_SECRET: "change-me"
+  #     JWT_REFRESH_SECRET: "change-me-too"
+  #   ports:
+  #     - "4000:4000"
+
+volumes:
+  sass_coach_pgdata:

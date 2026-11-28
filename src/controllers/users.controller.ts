@@ -1,0 +1,33 @@
+import { Request, Response } from 'express';
+import { coachesService, traineesService, usersService } from '../services/users.service';
+import { created, ok } from '../utils/respond';
+import { ListQuery } from '../validators/schemas';
+
+export const usersController = {
+  list: async (req: Request, res: Response) => ok(res, await usersService.list(req.query as unknown as ListQuery)),
+  getById: async (req: Request, res: Response) => ok(res, await usersService.getById(req.user!, req.params.id)),
+  create: async (req: Request, res: Response) => created(res, await usersService.create(req.body)),
+  update: async (req: Request, res: Response) => ok(res, await usersService.update(req.user!, req.params.id, req.body)),
+  remove: async (req: Request, res: Response) => ok(res, await usersService.remove(req.user!, req.params.id)),
+};
+
+export const coachesController = {
+  listPublic: async (_req: Request, res: Response) => ok(res, await coachesService.listPublic()),
+  updateMyProfile: async (req: Request, res: Response) =>
+    ok(res, await coachesService.updateProfile(req.user!.id, req.body)),
+  updateProfile: async (req: Request, res: Response) =>
+    ok(res, await coachesService.updateProfile(req.params.id, req.body)),
+  myTrainees: async (req: Request, res: Response) => ok(res, await coachesService.myTrainees(req.user!.id)),
+  traineesOf: async (req: Request, res: Response) => ok(res, await coachesService.myTrainees(req.params.id)),
+  assignTrainee: async (req: Request, res: Response) =>
+    ok(res, await coachesService.assignTrainee(req.params.id, req.body.traineeId)),
+  assignToMe: async (req: Request, res: Response) =>
+    ok(res, await coachesService.assignTrainee(req.user!.id, req.body.traineeId)),
+};
+
+export const traineesController = {
+  progress: async (req: Request, res: Response) =>
+    ok(res, await traineesService.progress(req.user!, req.params.id)),
+  myProgress: async (req: Request, res: Response) =>
+    ok(res, await traineesService.progress(req.user!, req.user!.id)),
+};

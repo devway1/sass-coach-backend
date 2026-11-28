@@ -1,0 +1,83 @@
+import { Router } from 'express';
+import { contactController, conversationsController, notificationsController } from '../controllers/comms.controller';
+import {
+  achievementsController,
+  adminController,
+  blogController,
+  settingsController,
+  storiesController,
+} from '../controllers/content.controller';
+import { authenticate, authorize, optionalAuth } from '../middlewares/auth';
+import { asyncHandler } from '../middlewares/error';
+import { validate } from '../middlewares/validate';
+import { ADMIN_ROLES, STAFF_ROLES } from '../utils/types';
+import {
+  achievementPatchSchema,
+  achievementSchema,
+  awardAchievementSchema,
+  blogPostPatchSchema,
+  blogPostSchema,
+  contactMessageSchema,
+  conversationSchema,
+  listQuerySchema,
+  messageSchema,
+  notificationSchema,
+  settingsSchema,
+  successStoryPatchSchema,
+  successStorySchema,
+} from '../validators/schemas';
+
+const router = Router();
+
+// Conversations & messages
+router.get('/conversations', authenticate, asyncHandler(conversationsController.list));
+router.post('/conversations', authenticate, validate(conversationSchema), asyncHandler(conversationsController.create));
+router.get('/conversations/:id/messages', authenticate, asyncHandler(conversationsController.messages));
+router.post('/conversations/:id/messages', authenticate, validate(messageSchema), asyncHandler(conversationsController.send));
+
+// Notifications
+router.get('/notifications', authenticate, asyncHandler(notificationsController.list));
+router.post('/notifications', authenticate, authorize(...ADMIN_ROLES), validate(notificationSchema), asyncHandler(notificationsController.create));
+router.post('/notifications/read-all', authenticate, asyncHandler(notificationsController.markAllRead));
+router.patch('/notifications/:id/read', authenticate, asyncHandler(notificationsController.markRead));
+
+// Contact messages
+router.post('/contact', validate(contactMessageSchema), asyncHandler(contactController.create));
+router.get('/contact', authenticate, authorize(...ADMIN_ROLES), asyncHandler(contactController.list));
+router.patch('/contact/:id/read', authenticate, authorize(...ADMIN_ROLES), asyncHandler(contactController.markRead));
+router.delete('/contact/:id', authenticate, authorize(...ADMIN_ROLES), asyncHandler(contactController.remove));
+
+// Blog
+router.get('/blog', optionalAuth, validate(listQuerySchema, 'query'), asyncHandler(blogController.listPublic));
+router.get('/blog/admin/all', authenticate, authorize(...ADMIN_ROLES), validate(listQuerySchema, 'query'), asyncHandler(blogController.listAdmin));
+router.get('/blog/:slug', asyncHandler(blogController.getBySlug));
+router.post('/blog', authenticate, authorize(...STAFF_ROLES), validate(blogPostSchema), asyncHandler(blogController.create));
+router.patch('/blog/:id', authenticate, authorize(...STAFF_ROLES), validate(blogPostPatchSchema), asyncHandler(blogController.update));
+router.delete('/blog/:id', authenticate, authorize(...ADMIN_ROLES), asyncHandler(blogController.remove));
+
+// Success stories
+router.get('/stories', asyncHandler(storiesController.listPublic));
+router.get('/stories/admin/all', authenticate, authorize(...ADMIN_ROLES), asyncHandler(storiesController.listAdmin));
+router.post('/stories', authenticate, authorize(...ADMIN_ROLES), validate(successStorySchema), asyncHandler(storiesController.create));
+router.patch('/stories/:id', authenticate, authorize(...ADMIN_ROLES), validate(successStoryPatchSchema), asyncHandler(storiesController.update));
+router.delete('/stories/:id', authenticate, authorize(...ADMIN_ROLES), asyncHandler(storiesController.remove));
+
+// Achievements
+router.get('/achievements', asyncHandler(achievementsController.list));
+router.get('/achievements/mine', authenticate, asyncHandler(achievementsController.mine));
+router.post('/achievements', authenticate, authorize(...ADMIN_ROLES), validate(achievementSchema), asyncHandler(achievementsController.create));
+router.patch('/achievements/:id', authenticate, authorize(...ADMIN_ROLES), validate(achievementPatchSchema), asyncHandler(achievementsController.update));
+router.delete('/achievements/:id', authenticate, authorize(...ADMIN_ROLES), asyncHandler(achievementsController.remove));
+router.post('/achievements/:id/award', authenticate, authorize(...STAFF_ROLES), validate(awardAchievementSchema), asyncHandler(achievementsController.award));
+
+// Platform settings
+router.get('/settings', asyncHandler(settingsController.getAll));
+router.get('/settings/:key', asyncHandler(settingsController.get));
+router.put('/settings', authenticate, authorize(...ADMIN_ROLES), validate(settingsSchema), asyncHandler(settingsController.setMany));
+
+// Admin & coach analytics
+router.get('/admin/stats', authenticate, authorize(...ADMIN_ROLES), asyncHandler(adminController.stats));
+router.get('/coach/analytics', authenticate, authorize('COACH'), asyncHandler(adminController.coachAnalytics));
+router.get('/coach/revenue', authenticate, authorize('COACH'), asyncHandler(adminController.coachRevenue));
+
+export default router;

@@ -1,0 +1,62 @@
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import express from 'express';
+import rateLimit from 'express-rate-limit';
+import helmet from 'helmet';
+import swaggerUi from 'swagger-ui-express';
+import { config } from './config/env';
+import { errorHandler, notFoundHandler } from './middlewares/error';
+import { openApiSpec } from './openapi';
+import authRoutes from './routes/auth.routes';
+import billingRoutes from './routes/billing.routes';
+import contentRoutes from './routes/content.routes';
+import plansRoutes from './routes/plans.routes';
+import usersRoutes from './routes/users.routes';
+import { uploadDir } from './utils/upload';
+
+export function createApp() {
+  const app = express();
+
+  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+  app.use(
+    cors({
+      origin: (origin, cb) => {
+        if (!origin || config.corsOrigins.includes(origin)) return cb(null, true);
+        return cb(null, false);
+      },
+      credentials: true,
+    })
+  );
+  app.use(express.json({ limit: '2mb' }));
+  app.use(express.urlencoded({ extended: true }));
+  app.use(cookieParser());
+  app.use(
+    rateLimit({
+      windowMs: 15 * 60 * 1000,
+      max: 600,
+      standardHeaders: true,
+      legacyHeaders: false,
+      message: { success: false, error: 'محاولات كثيرة جداً، حاول لاحقاً' },
+    })
+  );
+
+  // Local uploads (used when Cloudinary is not configured)
+  app.use('/uploads', express.static(uploadDir));
+
+  app.get('/api/health', (_req, res) =>
+    res.json({ success: true, data: { status: 'ok', service: 'sass-coach-api', time: new Date().toISOString() } })
+  );
+
+  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec as any));
+  app.get('/api/openapi.json', (_req, res) => res.json(openApiSpec));
+
+  app.use('/api/auth', authRoutes);
+  app.use('/api', usersRoutes);
+  app.use('/api', billingRoutes);
+  app.use('/api', plansRoutes);
+  app.use('/api', contentRoutes);
+
+  app.use('/api', notFoundHandler);
+  app.use(errorHandler);
+  return app;
+}

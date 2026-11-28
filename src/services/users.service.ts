@@ -1,0 +1,184 @@
+import { prisma } from '../config/prisma';
+import { hashPassword } from '../utils/crypto';
+import { conflict, forbidden, notFound } from '../utils/errors';
+import { AuthUser } from '../utils/types';
+import { assertTraineeAccess, getUserOr404, pageResult, paginate, toPublicUser } from '../utils/helpers';
+import { ListQuery } from '../validators/schemas';
+
+export const usersService = {
+  async list(query: ListQuery) {
+    const where: any = {};
+    if (query.role) where.role = query.role;
+    if (query.status === 'active') where.isActive = true;
+    if (query.status === 'inactive') where.isActive = false;
+    if (query.search) {
+      where.OR = [
+        { fullName: { contains: query.search, mode: 'insensitive' } },
+        { email: { contains: query.search, mode: 'insensitive' } },
+        { phone: { contains: query.search } },
+      ];
+    }
+    const { skip, take } = paginate(query.page, query.limit);
+    const [total, users] = await Promise.all([
+      prisma.user.count({ where }),
+      prisma.user.findMany({
+        where, skip, take, orderBy: { createdAt: 'desc' },
+        include: { traineeProfile: true, coachProfile: true },
+      }),
+    ]);
+    return pageResult(
+      users.map((u) => ({ ...toPublicUser(u), traineeProfile: u.traineeProfile, coachProfile: u.coachProfile })),
+      total, query.page, query.limit
+    );
+  },
+
+  async getById(caller: AuthUser, id: string) {
+    const user = await prisma.user.findUnique({
+      where: { id },
+      include: { traineeProfile: true, coachProfile: true },
+    });
+    if (!user) throw notFound('المستخدم غير موجود');
+    if (caller.role === 'TRAINEE' && caller.id !== id) await assertTraineeAccess(caller, id);
+    if (caller.role === 'COACH' && caller.id !== id) await assertTraineeAccess(caller, id);
+    return { ...toPublicUser(user), traineeProfile: user.traineeProfile, coachProfile: user.coachProfile };
+  },
+
+  async create(input: any) {
+    const existing = await prisma.user.findUnique({ where: { email: input.email } });
+    if (existing) throw conflict('هذا البريد الإلكتروني مسجل من قبل');
+    const passwordHash = await hashPassword(input.password);
+    const role = input.role || 'TRAINEE';
+    const user = await prisma.user.create({
+      data: {
+        email: input.email, fullName: input.fullName, phone: input.phone, passwordHash, role,
+        ...(role === 'TRAINEE'
+          ? {
+              traineeProfile: {
+                create: {
+                  age: input.age, gender: input.gender, country: input.country, city: input.city,
+                  currentWeight: input.currentWeight, targetWeight: input.targetWeight,
+                  height: input.height, goal: input.goal, activityLevel: input.activityLevel,
+                  startDate: new Date(),
+                },
+              },
+            }
+          : {}),
+        ...(role === 'COACH'
+          ? {
+              coachProfile: {
+                create: {
+                  bio: input.bio,
+                  specializations: input.specializations ?? undefined,
+                  certifications: input.certifications ?? undefined,
+                  experienceYears: input.experienceYears ?? 0,
+                },
+              },
+            }
+          : {}),
+      },
+      include: { traineeProfile: true, coachProfile: true },
+    });
+    return { ...toPublicUser(user), traineeProfile: user.traineeProfile, coachProfile: user.coachProfile };
+  },
+
+  async update(caller: AuthUser, id: string, input: any) {
+    await getUserOr404(id);
+    const data: any = {};
+    if (input.fullName !== undefined) data.fullName = input.fullName;
+    if (input.phone !== undefined) data.phone = input.phone;
+    if (input.isActive !== undefined) data.isActive = input.isActive;
+    if (input.role !== undefined) {
+      if (caller.role !== 'SUPER_ADMIN') throw forbidden('تغيير الصلاحيات متاح للمدير الأعلى فقط');
+      data.role = input.role;
+    }
+    const user = await prisma.user.update({
+      where: { id }, data,
+      include: { traineeProfile: true, coachProfile: true },
+    });
+    if (input.coachId !== undefined && user.traineeProfile) {
+      await prisma.traineeProfile.update({
+        where: { userId: id },
+        data: { coachId: input.coachId },
+      });
+    }
+    return { ...toPublicUser(user), traineeProfile: user.traineeProfile, coachProfile: user.coachProfile };
+  },
+
+  async remove(caller: AuthUser, id: string) {
+    if (caller.id === id) throw forbidden('لا يمكنك حذف حسابك');
+    await getUserOr404(id);
+    await prisma.user.delete({ where: { id } });
+    return { deleted: true };
+  },
+};
+
+export const coachesService = {
+  async listPublic() {
+    const coaches = await prisma.user.findMany({
+      where: { role: 'COACH', isActive: true },
+      include: { coachProfile: true },
+      orderBy: { createdAt: 'asc' },
+    });
+    return coaches.map((c) => ({ ...toPublicUser(c), coachProfile: c.coachProfile }));
+  },
+
+  async updateProfile(coachId: string, input: any) {
+    const data: any = { ...input };
+    const profile = await prisma.coachProfile.upsert({
+      where: { userId: coachId },
+      create: { userId: coachId, ...data },
+      update: data,
+    });
+    return profile;
+  },
+
+  async myTrainees(coachId: string) {
+    const profiles = await prisma.traineeProfile.findMany({
+      where: { coachId },
+      include: { user: true },
+      orderBy: { createdAt: 'desc' },
+    });
+    return profiles.map((p) => ({ ...toPublicUser(p.user), traineeProfile: p }));
+  },
+
+  async assignTrainee(coachId: string, traineeId: string) {
+    const trainee = await getUserOr404(traineeId);
+    if (trainee.role !== 'TRAINEE') throw notFound('المتدرب غير موجود');
+    const profile = await prisma.traineeProfile.upsert({
+      where: { userId: traineeId },
+      create: { userId: traineeId, coachId },
+      update: { coachId },
+    });
+    return profile;
+  },
+};
+
+export const traineesService = {
+  async progress(caller: AuthUser, traineeId: string) {
+    await assertTraineeAccess(caller, traineeId);
+    const [profile, checkIns, photos, subscriptions] = await Promise.all([
+      prisma.traineeProfile.findUnique({ where: { userId: traineeId } }),
+      prisma.checkIn.findMany({ where: { traineeId }, orderBy: { createdAt: 'asc' } }),
+      prisma.progressPhoto.findMany({ where: { traineeId }, orderBy: { createdAt: 'desc' } }),
+      prisma.subscription.findMany({
+        where: { traineeId }, include: { package: true }, orderBy: { createdAt: 'desc' },
+      }),
+    ]);
+    const weights = checkIns.map((c) => ({ date: c.createdAt, week: c.weekNumber, weight: c.weight, bodyFat: c.bodyFat }));
+    const first = checkIns[0];
+    const last = checkIns[checkIns.length - 1];
+    return {
+      profile,
+      checkIns,
+      photos,
+      subscriptions,
+      weightSeries: weights,
+      summary: {
+        checkInsCount: checkIns.length,
+        startWeight: first?.weight ?? profile?.currentWeight ?? null,
+        currentWeight: last?.weight ?? profile?.currentWeight ?? null,
+        weightChange: first && last ? last.weight - first.weight : 0,
+      },
+    };
+  },
+};

@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"npx prisma generate && npx tsc -p tsconfig.json","functions":{"api/index.ts":{"maxDuration":60}},"rewrites":[{"destination":"/api/index.ts","source":"/(.*)"}]}

@@ -1,0 +1,229 @@
+import { prisma } from '../config/prisma';
+import { slugify } from '../utils/calc';
+import { AuthUser } from '../utils/types';
+import { pageResult, paginate } from '../utils/helpers';
+import { ListQuery } from '../validators/schemas';
+
+export const blogService = {
+  async listPublic(query: ListQuery) {
+    const where: any = { isPublished: true };
+    if (query.search) {
+      where.OR = [
+        { title: { contains: query.search, mode: 'insensitive' } },
+        { category: { contains: query.search, mode: 'insensitive' } },
+      ];
+    }
+    const { skip, take } = paginate(query.page, query.limit);
+    const [total, items] = await Promise.all([
+      prisma.blogPost.count({ where }),
+      prisma.blogPost.findMany({
+        where, skip, take, orderBy: { publishedAt: 'desc' },
+        include: { author: { select: { id: true, fullName: true } } },
+      }),
+    ]);
+    return pageResult(items, total, query.page, query.limit);
+  },
+  async listAdmin(query: ListQuery) {
+    const { skip, take } = paginate(query.page, query.limit);
+    const [total, items] = await Promise.all([
+      prisma.blogPost.count(),
+      prisma.blogPost.findMany({
+        skip, take, orderBy: { createdAt: 'desc' },
+        include: { author: { select: { id: true, fullName: true } } },
+      }),
+    ]);
+    return pageResult(items, total, query.page, query.limit);
+  },
+  async getBySlug(slug: string) {
+    const post = await prisma.blogPost.update({
+      where: { slug },
+      data: { views: { increment: 1 } },
+      include: { author: { select: { id: true, fullName: true } } },
+    });
+    return post;
+  },
+  async create(authorId: string, input: any) {
+    return prisma.blogPost.create({
+      data: {
+        ...input,
+        slug: input.slug || slugify(input.title),
+        tags: input.tags ?? [],
+        authorId,
+        publishedAt: input.isPublished ? new Date() : undefined,
+      },
+    });
+  },
+  async update(id: string, input: any) {
+    const data: any = { ...input };
+    if (input.isPublished === true) data.publishedAt = new Date();
+    return prisma.blogPost.update({ where: { id }, data });
+  },
+  async remove(id: string) {
+    await prisma.blogPost.delete({ where: { id } });
+    return { deleted: true };
+  },
+};
+
+export const storiesService = {
+  async listPublic() {
+    return prisma.successStory.findMany({
+      where: { isPublished: true },
+      orderBy: [{ isFeatured: 'desc' }, { createdAt: 'desc' }],
+    });
+  },
+  async listAdmin() {
+    return prisma.successStory.findMany({ orderBy: { createdAt: 'desc' } });
+  },
+  async create(input: any) {
+    return prisma.successStory.create({ data: input });
+  },
+  async update(id: string, input: any) {
+    return prisma.successStory.update({ where: { id }, data: input });
+  },
+  async remove(id: string) {
+    await prisma.successStory.delete({ where: { id } });
+    return { deleted: true };
+  },
+};
+
+export const achievementsService = {
+  async list() {
+    return prisma.achievement.findMany({ orderBy: { points: 'asc' } });
+  },
+  async create(input: any) {
+    return prisma.achievement.create({ data: input });
+  },
+  async update(id: string, input: any) {
+    return prisma.achievement.update({ where: { id }, data: input });
+  },
+  async remove(id: string) {
+    await prisma.achievement.delete({ where: { id } });
+    return { deleted: true };
+  },
+  async myAchievements(userId: string) {
+    return prisma.traineeAchievement.findMany({
+      where: { traineeId: userId },
+      include: { achievement: true },
+      orderBy: { earnedAt: 'desc' },
+    });
+  },
+  async award(traineeId: string, achievementId: string) {
+    return prisma.traineeAchievement.upsert({
+      where: { traineeId_achievementId: { traineeId, achievementId } },
+      create: { traineeId, achievementId },
+      update: {},
+      include: { achievement: true },
+    });
+  },
+};
+
+export const settingsService = {
+  async getAll() {
+    const rows = await prisma.platformSetting.findMany();
+    const out: Record<string, unknown> = {};
+    for (const r of rows) out[r.key] = r.value;
+    return out;
+  },
+  async get(key: string) {
+    const row = await prisma.platformSetting.findUnique({ where: { key } });
+    return row ? { key: row.key, value: row.value } : { key, value: null };
+  },
+  async setMany(values: Record<string, unknown>) {
+    for (const [key, value] of Object.entries(values)) {
+      await prisma.platformSetting.upsert({
+        where: { key },
+        create: { key, value: value as any },
+        update: { value: value as any },
+      });
+    }
+    return this.getAll();
+  },
+};
+
+export const adminService = {
+  async stats() {
+    const now = new Date();
+    const [
+      totalUsers, totalTrainees, totalCoaches, totalPackages,
+      activeSubs, pendingSubs, expiredSubs, revenueAgg, recentUsers,
+    ] = await Promise.all([
+      prisma.user.count(),
+      prisma.user.count({ where: { role: 'TRAINEE' } }),
+      prisma.user.count({ where: { role: 'COACH' } }),
+      prisma.package.count({ where: { isActive: true } }),
+      prisma.subscription.count({ where: { status: 'ACTIVE' } }),
+      prisma.subscription.count({ where: { status: 'PENDING' } }),
+      prisma.subscription.count({ where: { status: 'EXPIRED' } }),
+      // Revenue counts CONFIRMED payments only — never pending ones.
+      prisma.payment.aggregate({ where: { status: 'CONFIRMED' }, _sum: { amount: true }, _count: true }),
+      prisma.user.findMany({
+        orderBy: { createdAt: 'desc' }, take: 8,
+        select: { id: true, fullName: true, email: true, role: true, avatarUrl: true, createdAt: true },
+      }),
+    ]);
+
+    // Monthly revenue series (last 6 months, confirmed payments only)
+    const monthlyRevenue: { month: string; revenue: number }[] = [];
+    for (let i = 5; i >= 0; i--) {
+      const start = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const end = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
+      const agg = await prisma.payment.aggregate({
+        where: { status: 'CONFIRMED', createdAt: { gte: start, lt: end } },
+        _sum: { amount: true },
+      });
+      monthlyRevenue.push({
+        month: start.toLocaleDateString('ar-EG', { month: 'long' }),
+        revenue: agg._sum.amount || 0,
+      });
+    }
+
+    const packageDistribution = await prisma.subscription.groupBy({
+      by: ['packageId'],
+      where: { status: 'ACTIVE' },
+      _count: true,
+    });
+    const packages = await prisma.package.findMany({ select: { id: true, name: true } });
+    const pkgName = new Map(packages.map((p) => [p.id, p.name]));
+
+    return {
+      totalUsers, totalTrainees, totalCoaches, totalPackages,
+      subscriptions: { active: activeSubs, pending: pendingSubs, expired: expiredSubs },
+      revenue: { total: revenueAgg._sum.amount || 0, confirmedPayments: revenueAgg._count },
+      monthlyRevenue,
+      packageDistribution: packageDistribution.map((d) => ({
+        packageId: d.packageId, name: pkgName.get(d.packageId) || '—', count: d._count,
+      })),
+      recentUsers,
+    };
+  },
+
+  async coachAnalytics(coach: AuthUser) {
+    const trainees = await prisma.traineeProfile.findMany({
+      where: { coachId: coach.id }, select: { userId: true },
+    });
+    const traineeIds = trainees.map((t) => t.userId);
+    const [workoutPlans, nutritionPlans, checkInsCount] = await Promise.all([
+      prisma.workoutPlan.count({ where: { coachId: coach.id } }),
+      prisma.nutritionPlan.count({ where: { coachId: coach.id } }),
+      prisma.checkIn.count({ where: { traineeId: { in: traineeIds } } }),
+    ]);
+    return { traineesCount: traineeIds.length, workoutPlans, nutritionPlans, checkInsCount };
+  },
+
+  async coachRevenue(coach: AuthUser) {
+    const trainees = await prisma.traineeProfile.findMany({
+      where: { coachId: coach.id }, select: { userId: true },
+    });
+    const traineeIds = trainees.map((t) => t.userId);
+    const agg = await prisma.payment.aggregate({
+      where: { traineeId: { in: traineeIds }, status: 'CONFIRMED' },
+      _sum: { amount: true }, _count: true,
+    });
+    const payments = await prisma.payment.findMany({
+      where: { traineeId: { in: traineeIds } },
+      orderBy: { createdAt: 'desc' }, take: 50,
+      include: { subscription: { include: { package: true } } },
+    });
+    return { totalRevenue: agg._sum.amount || 0, confirmedPayments: agg._count, payments };
+  },
+};

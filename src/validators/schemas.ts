@@ -1,0 +1,334 @@
+import { z } from 'zod';
+
+export const ROLES = ['SUPER_ADMIN', 'ADMIN', 'COACH', 'TRAINEE'] as const;
+export const GENDERS = ['MALE', 'FEMALE'] as const;
+export const GOALS = ['MUSCLE_GAIN', 'FAT_LOSS', 'BODY_RECOMPOSITION', 'FITNESS', 'COMPETITION'] as const;
+export const ACTIVITY = ['SEDENTARY', 'LIGHT', 'MODERATE', 'ACTIVE', 'VERY_ACTIVE'] as const;
+
+const optionalNumber = z.coerce.number().optional();
+const optionalString = z.string().trim().optional().or(z.literal('').transform(() => undefined));
+
+export const registerSchema = z.object({
+  email: z.string().email('بريد إلكتروني غير صحيح'),
+  password: z.string().min(8, 'كلمة المرور يجب أن تكون 8 أحرف على الأقل'),
+  fullName: z.string().min(2, 'الاسم مطلوب'),
+  phone: optionalString,
+  // Trainee profile (6-step registration form)
+  age: optionalNumber,
+  gender: z.enum(GENDERS).optional(),
+  country: optionalString,
+  city: optionalString,
+  currentWeight: optionalNumber,
+  targetWeight: optionalNumber,
+  height: optionalNumber,
+  bodyFatPercentage: optionalNumber,
+  goal: z.enum(GOALS).optional(),
+  activityLevel: z.enum(ACTIVITY).optional(),
+  chronicDiseases: optionalString,
+  injuries: optionalString,
+  surgeries: optionalString,
+  medications: optionalString,
+  foodAllergies: optionalString,
+  workplace: optionalString,
+  sleepHours: optionalNumber,
+  mealsPerDay: z.coerce.number().int().optional(),
+  waterLiters: optionalNumber,
+  stressLevel: optionalString,
+  currentlyTraining: z.boolean().optional(),
+  trainingYears: optionalNumber,
+  trainingLocation: optionalString,
+  availableEquipment: z.array(z.string()).optional(),
+  packageId: optionalString,
+});
+
+export const loginSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(1),
+});
+
+export const refreshSchema = z.object({ refreshToken: z.string().optional() }).passthrough();
+
+export const forgotPasswordSchema = z.object({ email: z.string().email() });
+
+export const resetPasswordSchema = z.object({
+  token: z.string().min(10),
+  password: z.string().min(8),
+});
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1),
+  newPassword: z.string().min(8),
+});
+
+export const updateMeSchema = z.object({
+  fullName: z.string().min(2).optional(),
+  phone: optionalString,
+  avatarUrl: optionalString,
+  // trainee profile fields (optional patch)
+  age: optionalNumber,
+  gender: z.enum(GENDERS).optional(),
+  country: optionalString,
+  city: optionalString,
+  currentWeight: optionalNumber,
+  targetWeight: optionalNumber,
+  height: optionalNumber,
+  bodyFatPercentage: optionalNumber,
+  goal: z.enum(GOALS).optional(),
+  activityLevel: z.enum(ACTIVITY).optional(),
+  chronicDiseases: optionalString,
+  injuries: optionalString,
+  surgeries: optionalString,
+  medications: optionalString,
+  foodAllergies: optionalString,
+  workplace: optionalString,
+  sleepHours: optionalNumber,
+  mealsPerDay: z.coerce.number().int().optional(),
+  waterLiters: optionalNumber,
+  stressLevel: optionalString,
+  currentlyTraining: z.boolean().optional(),
+  trainingYears: optionalNumber,
+  trainingLocation: optionalString,
+  availableEquipment: z.array(z.string()).optional(),
+});
+
+export const adminCreateUserSchema = registerSchema.extend({
+  role: z.enum(ROLES).default('TRAINEE'),
+  bio: optionalString,
+  specializations: z.array(z.string()).optional(),
+  certifications: z.array(z.string()).optional(),
+  experienceYears: z.coerce.number().int().optional(),
+});
+
+export const adminUpdateUserSchema = z.object({
+  fullName: z.string().min(2).optional(),
+  phone: optionalString,
+  role: z.enum(ROLES).optional(),
+  isActive: z.boolean().optional(),
+  coachId: optionalString.nullable(),
+});
+
+export const coachProfileSchema = z.object({
+  bio: optionalString,
+  specializations: z.array(z.string()).optional(),
+  certifications: z.array(z.string()).optional(),
+  experienceYears: z.coerce.number().int().min(0).optional(),
+  isAcceptingClients: z.boolean().optional(),
+});
+
+export const assignCoachSchema = z.object({ coachId: z.string().min(1) });
+export const assignTraineeSchema = z.object({ traineeId: z.string().min(1) });
+
+export const packageSchema = z.object({
+  name: z.string().min(2),
+  slug: z.string().min(2).optional(),
+  description: optionalString,
+  price: z.coerce.number().min(0),
+  currency: z.string().default('SAR'),
+  durationMonths: z.coerce.number().int().min(1).default(1),
+  features: z.array(z.string()).default([]),
+  isPopular: z.boolean().default(false),
+  isActive: z.boolean().default(true),
+  sortOrder: z.coerce.number().int().default(0),
+});
+export const packagePatchSchema = packageSchema.partial();
+
+export const couponSchema = z.object({
+  code: z.string().min(3).transform((s) => s.toUpperCase()),
+  type: z.enum(['PERCENTAGE', 'FIXED']).default('PERCENTAGE'),
+  value: z.coerce.number().min(0),
+  maxUses: z.coerce.number().int().min(1).optional(),
+  minAmount: optionalNumber,
+  isActive: z.boolean().default(true),
+  expiresAt: z.string().datetime().optional(),
+});
+export const couponPatchSchema = couponSchema.partial();
+export const validateCouponSchema = z.object({
+  code: z.string().min(1),
+  amount: z.coerce.number().min(0),
+});
+
+export const createSubscriptionSchema = z.object({
+  traineeId: z.string().optional(), // defaults to the caller when TRAINEE
+  packageId: z.string().min(1),
+  couponCode: optionalString,
+  method: optionalString,
+});
+
+export const confirmPaymentSchema = z.object({
+  method: optionalString,
+  providerRef: optionalString,
+  notes: optionalString,
+});
+
+export const exerciseSchema = z.object({
+  name: z.string().min(1),
+  sets: z.coerce.number().int().min(1).default(3),
+  reps: z.string().default('10'),
+  restSeconds: z.coerce.number().int().min(0).default(60),
+  notes: optionalString,
+  videoUrl: optionalString,
+  imageUrl: optionalString,
+  muscleGroups: z.array(z.string()).default([]),
+  sortOrder: z.coerce.number().int().default(0),
+});
+
+export const workoutDaySchema = z.object({
+  dayNumber: z.coerce.number().int().min(1),
+  weekNumber: z.coerce.number().int().min(1).default(1),
+  name: z.string().min(1),
+  focus: optionalString,
+  exercises: z.array(exerciseSchema).default([]),
+});
+
+export const workoutPlanSchema = z.object({
+  traineeId: z.string().min(1),
+  title: z.string().min(2),
+  description: optionalString,
+  status: z.enum(['DRAFT', 'ACTIVE', 'ARCHIVED']).default('ACTIVE'),
+  daysPerWeek: z.coerce.number().int().min(1).max(7).default(4),
+  startDate: z.string().datetime().optional(),
+  endDate: z.string().datetime().optional(),
+  days: z.array(workoutDaySchema).default([]),
+});
+export const workoutPlanPatchSchema = workoutPlanSchema.partial().omit({ traineeId: true });
+
+export const foodSchema = z.object({
+  name: z.string().min(1),
+  quantity: z.coerce.number().default(1),
+  unit: z.string().default('g'),
+  calories: z.coerce.number().int().default(0),
+  proteinG: z.coerce.number().default(0),
+  carbsG: z.coerce.number().default(0),
+  fatsG: z.coerce.number().default(0),
+});
+
+export const mealSchema = z.object({
+  name: z.string().min(1),
+  time: optionalString,
+  calories: z.coerce.number().int().default(0),
+  proteinG: z.coerce.number().default(0),
+  carbsG: z.coerce.number().default(0),
+  fatsG: z.coerce.number().default(0),
+  sortOrder: z.coerce.number().int().default(0),
+  foods: z.array(foodSchema).default([]),
+});
+
+export const nutritionPlanSchema = z.object({
+  traineeId: z.string().min(1),
+  title: z.string().min(2),
+  description: optionalString,
+  status: z.enum(['DRAFT', 'ACTIVE', 'ARCHIVED']).default('ACTIVE'),
+  totalCalories: z.coerce.number().int().default(0),
+  proteinG: z.coerce.number().default(0),
+  carbsG: z.coerce.number().default(0),
+  fatsG: z.coerce.number().default(0),
+  startDate: z.string().datetime().optional(),
+  endDate: z.string().datetime().optional(),
+  meals: z.array(mealSchema).default([]),
+});
+export const nutritionPlanPatchSchema = nutritionPlanSchema.partial().omit({ traineeId: true });
+
+export const checkInSchema = z.object({
+  weekNumber: z.coerce.number().int().min(1).default(1),
+  weight: z.coerce.number().positive('الوزن مطلوب'),
+  bodyFat: optionalNumber,
+  measurements: z
+    .object({
+      chest: optionalNumber,
+      waist: optionalNumber,
+      hips: optionalNumber,
+      arm: optionalNumber,
+      thigh: optionalNumber,
+    })
+    .optional(),
+  notes: optionalString,
+});
+
+export const checkInFeedbackSchema = z.object({ coachFeedback: z.string().min(1) });
+
+export const progressPhotoSchema = z.object({
+  url: z.string().min(1),
+  type: z.enum(['FRONT', 'SIDE', 'BACK']).default('FRONT'),
+  checkInId: optionalString,
+  weight: optionalNumber,
+  notes: optionalString,
+});
+
+export const conversationSchema = z.object({
+  traineeId: z.string().optional(),
+  coachId: z.string().optional(),
+});
+
+export const messageSchema = z.object({
+  content: z.string().min(1),
+  type: z.enum(['TEXT', 'IMAGE', 'FILE']).default('TEXT'),
+  fileUrl: optionalString,
+});
+
+export const blogPostSchema = z.object({
+  title: z.string().min(3),
+  slug: z.string().min(2).optional(),
+  excerpt: optionalString,
+  content: z.string().min(1),
+  category: optionalString,
+  tags: z.array(z.string()).default([]),
+  coverImage: optionalString,
+  isPublished: z.boolean().default(false),
+});
+export const blogPostPatchSchema = blogPostSchema.partial();
+
+export const successStorySchema = z.object({
+  traineeId: optionalString,
+  clientName: z.string().min(2),
+  beforePhoto: optionalString,
+  afterPhoto: optionalString,
+  beforeWeight: optionalNumber,
+  afterWeight: optionalNumber,
+  beforeBodyFat: optionalNumber,
+  afterBodyFat: optionalNumber,
+  durationWeeks: z.coerce.number().int().optional(),
+  story: z.string().min(1),
+  goal: optionalString,
+  isFeatured: z.boolean().default(false),
+  isPublished: z.boolean().default(true),
+});
+export const successStoryPatchSchema = successStorySchema.partial();
+
+export const achievementSchema = z.object({
+  title: z.string().min(2),
+  description: optionalString,
+  icon: z.string().default('trophy'),
+  type: z.string().default('milestone'),
+  conditionValue: z.coerce.number().int().default(0),
+  points: z.coerce.number().int().default(0),
+});
+export const achievementPatchSchema = achievementSchema.partial();
+export const awardAchievementSchema = z.object({ traineeId: z.string().min(1) });
+
+export const notificationSchema = z.object({
+  userId: z.string().min(1),
+  title: z.string().min(1),
+  message: z.string().min(1),
+  type: z.enum(['INFO', 'SUCCESS', 'WARNING', 'ERROR']).default('INFO'),
+  actionUrl: optionalString,
+});
+
+export const contactMessageSchema = z.object({
+  name: z.string().min(2),
+  email: z.string().email(),
+  phone: optionalString,
+  subject: z.string().min(2),
+  message: z.string().min(5),
+});
+
+export const settingsSchema = z.record(z.string(), z.unknown());
+
+export const listQuerySchema = z.object({
+  search: z.string().optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+  role: z.string().optional(),
+  status: z.string().optional(),
+});
+
+export type ListQuery = z.infer<typeof listQuerySchema>;

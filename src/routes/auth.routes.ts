@@ -1,0 +1,39 @@
+import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
+import { authController } from '../controllers/auth.controller';
+import { authenticate } from '../middlewares/auth';
+import { asyncHandler } from '../middlewares/error';
+import { validate } from '../middlewares/validate';
+import { upload } from '../utils/upload';
+import {
+  changePasswordSchema,
+  forgotPasswordSchema,
+  loginSchema,
+  refreshSchema,
+  registerSchema,
+  resetPasswordSchema,
+  updateMeSchema,
+} from '../validators/schemas';
+
+const router = Router();
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, error: 'محاولات كثيرة جداً، حاول لاحقاً' },
+});
+
+router.post('/register', authLimiter, validate(registerSchema), asyncHandler(authController.register));
+router.post('/login', authLimiter, validate(loginSchema), asyncHandler(authController.login));
+router.post('/refresh', validate(refreshSchema), asyncHandler(authController.refresh));
+router.post('/logout', asyncHandler(authController.logout));
+router.post('/forgot-password', authLimiter, validate(forgotPasswordSchema), asyncHandler(authController.forgotPassword));
+router.post('/reset-password', authLimiter, validate(resetPasswordSchema), asyncHandler(authController.resetPassword));
+router.post('/change-password', authenticate, validate(changePasswordSchema), asyncHandler(authController.changePassword));
+router.get('/me', authenticate, asyncHandler(authController.me));
+router.patch('/me', authenticate, validate(updateMeSchema), asyncHandler(authController.updateMe));
+router.post('/me/avatar', authenticate, upload.single('avatar'), asyncHandler(authController.uploadAvatar));
+
+export default router;
