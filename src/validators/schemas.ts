@@ -248,7 +248,7 @@ export const checkInFeedbackSchema = z.object({ coachFeedback: z.string().min(1)
 
 export const progressPhotoSchema = z.object({
   url: z.string().min(1),
-  type: z.enum(['FRONT', 'SIDE', 'BACK']).default('FRONT'),
+  type: z.enum(['FRONT', 'SIDE', 'SIDE_LEFT', 'SIDE_RIGHT', 'BACK']).default('FRONT'),
   checkInId: optionalString,
   weight: optionalNumber,
   notes: optionalString,

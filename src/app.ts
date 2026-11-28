@@ -11,6 +11,7 @@ import authRoutes from './routes/auth.routes';
 import billingRoutes from './routes/billing.routes';
 import contentRoutes from './routes/content.routes';
 import plansRoutes from './routes/plans.routes';
+import uploadsRoutes from './routes/uploads.routes';
 import usersRoutes from './routes/users.routes';
 import { uploadDir } from './utils/upload';
 
@@ -73,6 +74,7 @@ export function createApp() {
   app.use('/api', usersRoutes);
   app.use('/api', billingRoutes);
   app.use('/api', plansRoutes);
+  app.use('/api/uploads', uploadsRoutes);
   app.use('/api', contentRoutes);
 
   app.use('/api', notFoundHandler);

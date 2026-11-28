@@ -67,6 +67,8 @@ enum CouponType {
 enum PhotoType {
   FRONT
   SIDE
+  SIDE_LEFT
+  SIDE_RIGHT
   BACK
 }
 
