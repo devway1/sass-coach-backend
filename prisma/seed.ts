@@ -90,6 +90,54 @@ async function main() {
     },
   });
 
+  // ---------- Ensure profiles exist ----------
+  // The user upserts above only create nested profiles when the user itself is
+  // created. These upserts (keyed on the unique userId) make the seed fully
+  // idempotent and self-healing: if a previous run created a user but stopped
+  // before its profile, a re-run completes it instead of skipping or failing.
+  await prisma.coachProfile.upsert({
+    where: { userId: coach.id },
+    update: {},
+    create: {
+      userId: coach.id,
+      bio: 'مدرب معتمد متخصص في بناء العضلات وحرق الدهون بخبرة 8 سنوات',
+      specializations: ['بناء العضلات', 'حرق الدهون', 'تغذية رياضية'],
+      certifications: ['ISSA', 'NASM'],
+      experienceYears: 8,
+      rating: 4.9,
+    },
+  });
+
+  await prisma.traineeProfile.upsert({
+    where: { userId: trainee1.id },
+    update: {},
+    create: {
+      userId: trainee1.id,
+      age: 28, gender: 'MALE', country: 'السعودية', city: 'الرياض',
+      currentWeight: 95, targetWeight: 80, height: 178, bodyFatPercentage: 28,
+      goal: 'FAT_LOSS', activityLevel: 'MODERATE',
+      workplace: 'office', sleepHours: 7, mealsPerDay: 3, waterLiters: 2,
+      currentlyTraining: true, trainingYears: 1, trainingLocation: 'gym',
+      availableEquipment: ['أثقال حرة', 'أجهزة'],
+      coachId: coach.id, startDate: new Date(),
+    },
+  });
+
+  await prisma.traineeProfile.upsert({
+    where: { userId: trainee2.id },
+    update: {},
+    create: {
+      userId: trainee2.id,
+      age: 25, gender: 'FEMALE', country: 'السعودية', city: 'جدة',
+      currentWeight: 72, targetWeight: 62, height: 165, bodyFatPercentage: 30,
+      goal: 'BODY_RECOMPOSITION', activityLevel: 'LIGHT',
+      workplace: 'home', sleepHours: 8, mealsPerDay: 3, waterLiters: 1.5,
+      currentlyTraining: false, trainingLocation: 'home',
+      availableEquipment: ['أربطة مقاومة'],
+      coachId: coach.id, startDate: new Date(),
+    },
+  });
+
   // ---------- Packages ----------
   const packagesData = [
     {
