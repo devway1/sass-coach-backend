@@ -43,6 +43,21 @@ export function createApp() {
   // Local uploads (used when Cloudinary is not configured)
   app.use('/uploads', express.static(uploadDir));
 
+  // Root: friendly service info (also avoids an unhandled fall-through on "/")
+  app.get('/', (_req, res) =>
+    res.json({
+      success: true,
+      data: {
+        service: 'sass-coach-api',
+        status: 'ok',
+        docs: '/api/docs',
+        health: '/api/health',
+        openapi: '/api/openapi.json',
+      },
+    })
+  );
+  app.get('/favicon.ico', (_req, res) => res.status(204).end());
+
   app.get('/api/health', (_req, res) =>
     res.json({ success: true, data: { status: 'ok', service: 'sass-coach-api', time: new Date().toISOString() } })
   );
