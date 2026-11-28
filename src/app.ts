@@ -17,6 +17,10 @@ import { uploadDir } from './utils/upload';
 export function createApp() {
   const app = express();
 
+  // Behind Vercel's proxy: required so express-rate-limit accepts
+  // X-Forwarded-For instead of throwing ERR_ERL_UNEXPECTED_X_FORWARDED_FOR.
+  app.set('trust proxy', 1);
+
   app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   app.use(
     cors({
@@ -75,3 +79,10 @@ export function createApp() {
   app.use(errorHandler);
   return app;
 }
+
+// Default export: Vercel's Express framework preset detects src/app.ts as a
+// server entry point and requires the default export to be the app/server
+// itself ("The default export must be a function or server"). Without this,
+// preset-routed paths (e.g. GET /) crash with FUNCTION_INVOCATION_FAILED.
+const app = createApp();
+export default app;
