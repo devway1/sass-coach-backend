@@ -13,11 +13,28 @@ if (hasCloudinary) {
   });
 }
 
-export const uploadDir = path.join(__dirname, '..', '..', 'uploads');
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+// On serverless (Vercel) the project filesystem is read-only — only /tmp is
+// writable, and the directory must be created lazily (never at import time,
+// which crashes the function on cold start). Locally, use server/uploads.
+const isServerless = !!process.env.VERCEL;
+export const uploadDir = isServerless
+  ? path.join('/tmp', 'sass-coach-uploads')
+  : path.join(__dirname, '..', '..', 'uploads');
+
+export function ensureUploadDir(): void {
+  try {
+    if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+  } catch {
+    // Non-fatal: Cloudinary path does not need the local dir; local storeFile
+    // will surface a real error only if a local upload is actually attempted.
+  }
+}
 
 const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, uploadDir),
+  destination: (_req, _file, cb) => {
+    ensureUploadDir();
+    cb(null, uploadDir);
+  },
   filename: (_req, file, cb) => {
     const ext = path.extname(file.originalname || '');
     cb(null, `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
