@@ -55,7 +55,11 @@ export const conversationsService = {
       where: { traineeId_coachId: { traineeId, coachId } },
       create: { traineeId, coachId },
       update: {},
-      include: { messages: { orderBy: { createdAt: 'asc' } } },
+      include: {
+        trainee: { select: { id: true, fullName: true, avatarUrl: true } },
+        coach: { select: { id: true, fullName: true, avatarUrl: true } },
+        messages: { orderBy: { createdAt: 'asc' } },
+      },
     });
     return conv;
   },
