@@ -140,6 +140,37 @@ export const settingsService = {
   },
 };
 
+/** Month buckets for the last 6 calendar months (oldest → newest), keyed 'YYYY-MM'. */
+function lastSixMonths(now: Date) {
+  const months: { month: string; start: Date; end: Date }[] = [];
+  for (let i = 5; i >= 0; i--) {
+    const start = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const end = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
+    months.push({
+      month: `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}`,
+      start,
+      end,
+    });
+  }
+  return months;
+}
+
+export const platformStatsService = {
+  /** Public, unauthenticated platform counters — real Prisma counts only. */
+  async publicStats() {
+    const [totalUsers, traineesCount, coachesCount, successStoriesCount, blogPostsCount, packagesCount] =
+      await Promise.all([
+        prisma.user.count(),
+        prisma.user.count({ where: { role: 'TRAINEE' } }),
+        prisma.user.count({ where: { role: 'COACH' } }),
+        prisma.successStory.count({ where: { isPublished: true } }),
+        prisma.blogPost.count({ where: { isPublished: true } }),
+        prisma.package.count({ where: { isActive: true } }),
+      ]);
+    return { totalUsers, traineesCount, coachesCount, successStoriesCount, blogPostsCount, packagesCount };
+  },
+};
+
 export const adminService = {
   async stats() {
     const now = new Date();
@@ -207,7 +238,28 @@ export const adminService = {
       prisma.nutritionPlan.count({ where: { coachId: coach.id } }),
       prisma.checkIn.count({ where: { traineeId: { in: traineeIds } } }),
     ]);
-    return { traineesCount: traineeIds.length, workoutPlans, nutritionPlans, checkInsCount };
+
+    // Monthly series (last 6 months, zero-filled): new trainees assigned to
+    // this coach per month + this coach's confirmed-payment revenue per month
+    // (same scoping as coachRevenue: payments of this coach's trainees).
+    const monthlySeries: { month: string; clients: number; revenue: number }[] = [];
+    for (const m of lastSixMonths(new Date())) {
+      const [clients, revAgg] = await Promise.all([
+        prisma.traineeProfile.count({
+          where: { coachId: coach.id, createdAt: { gte: m.start, lt: m.end } },
+        }),
+        prisma.payment.aggregate({
+          where: {
+            traineeId: { in: traineeIds }, status: 'CONFIRMED',
+            createdAt: { gte: m.start, lt: m.end },
+          },
+          _sum: { amount: true },
+        }),
+      ]);
+      monthlySeries.push({ month: m.month, clients, revenue: revAgg._sum.amount || 0 });
+    }
+
+    return { traineesCount: traineeIds.length, workoutPlans, nutritionPlans, checkInsCount, monthlySeries };
   },
 
   async coachRevenue(coach: AuthUser) {
@@ -224,6 +276,57 @@ export const adminService = {
       orderBy: { createdAt: 'desc' }, take: 50,
       include: { subscription: { include: { package: true } } },
     });
-    return { totalRevenue: agg._sum.amount || 0, confirmedPayments: agg._count, payments };
+
+    // Monthly series (last 6 months, zero-filled): this coach's CONFIRMED
+    // payments grouped by month — same trainee scoping as the totals above.
+    const monthlySeries: { month: string; revenue: number; payments: number }[] = [];
+    for (const m of lastSixMonths(new Date())) {
+      const monthAgg = await prisma.payment.aggregate({
+        where: {
+          traineeId: { in: traineeIds }, status: 'CONFIRMED',
+          createdAt: { gte: m.start, lt: m.end },
+        },
+        _sum: { amount: true }, _count: true,
+      });
+      monthlySeries.push({ month: m.month, revenue: monthAgg._sum.amount || 0, payments: monthAgg._count });
+    }
+
+    return { totalRevenue: agg._sum.amount || 0, confirmedPayments: agg._count, payments, monthlySeries };
+  },
+
+  /** Per-coach performance for admins. No ratings model exists → rating is null. */
+  async coachesPerformance() {
+    const coaches = await prisma.user.findMany({
+      where: { role: 'COACH' },
+      select: { id: true, fullName: true, avatarUrl: true },
+      orderBy: { fullName: 'asc' },
+    });
+    const result: {
+      id: string;
+      name: string;
+      avatarUrl: string | null;
+      traineesCount: number;
+      confirmedRevenue: number;
+      rating: null;
+    }[] = [];
+    for (const coach of coaches) {
+      const trainees = await prisma.traineeProfile.findMany({
+        where: { coachId: coach.id }, select: { userId: true },
+      });
+      const traineeIds = trainees.map((t) => t.userId);
+      const agg = await prisma.payment.aggregate({
+        where: { traineeId: { in: traineeIds }, status: 'CONFIRMED' },
+        _sum: { amount: true },
+      });
+      result.push({
+        id: coach.id,
+        name: coach.fullName,
+        avatarUrl: coach.avatarUrl,
+        traineesCount: traineeIds.length,
+        confirmedRevenue: agg._sum.amount || 0,
+        rating: null,
+      });
+    }
+    return result;
   },
 };

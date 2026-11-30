@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { achievementsService, adminService, blogService, settingsService, storiesService } from '../services/content.service';
+import { achievementsService, adminService, blogService, platformStatsService, settingsService, storiesService } from '../services/content.service';
 import { created, ok } from '../utils/respond';
 import { ListQuery } from '../validators/schemas';
 
@@ -38,8 +38,13 @@ export const settingsController = {
   setMany: async (req: Request, res: Response) => ok(res, await settingsService.setMany(req.body)),
 };
 
+export const platformController = {
+  publicStats: async (_req: Request, res: Response) => ok(res, await platformStatsService.publicStats()),
+};
+
 export const adminController = {
   stats: async (_req: Request, res: Response) => ok(res, await adminService.stats()),
   coachAnalytics: async (req: Request, res: Response) => ok(res, await adminService.coachAnalytics(req.user!)),
   coachRevenue: async (req: Request, res: Response) => ok(res, await adminService.coachRevenue(req.user!)),
+  coachesPerformance: async (_req: Request, res: Response) => ok(res, await adminService.coachesPerformance()),
 };

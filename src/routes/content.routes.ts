@@ -4,6 +4,7 @@ import {
   achievementsController,
   adminController,
   blogController,
+  platformController,
   settingsController,
   storiesController,
 } from '../controllers/content.controller';
@@ -75,8 +76,12 @@ router.get('/settings', asyncHandler(settingsController.getAll));
 router.get('/settings/:key', asyncHandler(settingsController.get));
 router.put('/settings', authenticate, authorize(...ADMIN_ROLES), validate(settingsSchema), asyncHandler(settingsController.setMany));
 
+// Public platform stats (no auth — real counters for marketing pages)
+router.get('/stats', asyncHandler(platformController.publicStats));
+
 // Admin & coach analytics
 router.get('/admin/stats', authenticate, authorize(...ADMIN_ROLES), asyncHandler(adminController.stats));
+router.get('/admin/coaches/performance', authenticate, authorize(...ADMIN_ROLES), asyncHandler(adminController.coachesPerformance));
 router.get('/coach/analytics', authenticate, authorize('COACH'), asyncHandler(adminController.coachAnalytics));
 router.get('/coach/revenue', authenticate, authorize('COACH'), asyncHandler(adminController.coachRevenue));
 
