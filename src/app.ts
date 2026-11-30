@@ -26,7 +26,13 @@ export function createApp() {
   app.use(
     cors({
       origin: (origin, cb) => {
-        if (!origin || config.corsOrigins.includes(origin)) return cb(null, true);
+        if (!origin) return cb(null, true);
+        // '*' must be honoured explicitly: a bare includes() check treats it
+        // as a literal origin string and silently rejects every browser
+        // origin (no Access-Control-Allow-Origin header → preflight fails).
+        if (config.corsOrigins.includes('*') || config.corsOrigins.includes(origin)) {
+          return cb(null, true);
+        }
         return cb(null, false);
       },
       credentials: true,

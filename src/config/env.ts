@@ -4,7 +4,7 @@ dotenv.config();
 export const config = {
   port: Number(process.env.PORT || 4000),
   nodeEnv: process.env.NODE_ENV || 'development',
-  corsOrigins: (process.env.CORS_ORIGIN || 'http://localhost:3000')
+  corsOrigins: (process.env.CORS_ORIGIN || 'http://localhost:3000,https://sass-coach.vercel.app')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean),
