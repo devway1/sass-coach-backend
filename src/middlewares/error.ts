@@ -17,6 +17,12 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
   if ((err as any)?.code === 'P2025') {
     return res.status(404).json({ success: false, error: 'العنصر غير موجود', code: 'NOT_FOUND' });
   }
+  if ((err as any)?.name === 'MulterError') {
+    if ((err as any).code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).json({ success: false, error: 'الملف كبير جداً — الحد الأقصى 10MB', code: 'FILE_TOO_LARGE' });
+    }
+    return res.status(400).json({ success: false, error: 'خطأ في رفع الملف', code: 'UPLOAD_ERROR' });
+  }
   logger.error('Unhandled error', err);
   return res.status(500).json({ success: false, error: 'حدث خطأ داخلي في الخادم', code: 'INTERNAL_ERROR' });
 }

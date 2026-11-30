@@ -41,12 +41,14 @@ const storage = multer.diskStorage({
   },
 });
 
+import { AppError } from './errors';
+
 export const upload = multer({
   storage,
   limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     if (/^image\//.test(file.mimetype) || file.mimetype === 'application/pdf') cb(null, true);
-    else cb(new Error('نوع الملف غير مدعوم'));
+    else cb(new AppError(400, 'نوع الملف غير مدعوم — الصور و PDF فقط', 'VALIDATION_ERROR'));
   },
 });
 
