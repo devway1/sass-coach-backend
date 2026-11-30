@@ -51,7 +51,7 @@ router.delete('/contact/:id', authenticate, authorize(...ADMIN_ROLES), asyncHand
 // Blog
 router.get('/blog', optionalAuth, validate(listQuerySchema, 'query'), asyncHandler(blogController.listPublic));
 router.get('/blog/admin/all', authenticate, authorize(...ADMIN_ROLES), validate(listQuerySchema, 'query'), asyncHandler(blogController.listAdmin));
-router.get('/blog/:slug', asyncHandler(blogController.getBySlug));
+router.get('/blog/:slug', optionalAuth, asyncHandler(blogController.getBySlug));
 router.post('/blog', authenticate, authorize(...STAFF_ROLES), validate(blogPostSchema), asyncHandler(blogController.create));
 router.patch('/blog/:id', authenticate, authorize(...STAFF_ROLES), validate(blogPostPatchSchema), asyncHandler(blogController.update));
 router.delete('/blog/:id', authenticate, authorize(...ADMIN_ROLES), asyncHandler(blogController.remove));

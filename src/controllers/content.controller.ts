@@ -8,7 +8,8 @@ export const blogController = {
     ok(res, await blogService.listPublic(req.query as unknown as ListQuery)),
   listAdmin: async (req: Request, res: Response) =>
     ok(res, await blogService.listAdmin(req.query as unknown as ListQuery)),
-  getBySlug: async (req: Request, res: Response) => ok(res, await blogService.getBySlug(req.params.slug)),
+  getBySlug: async (req: Request, res: Response) =>
+    ok(res, await blogService.getBySlug(req.params.slug, (req as any).user ?? null)),
   create: async (req: Request, res: Response) => created(res, await blogService.create(req.user!.id, req.body)),
   update: async (req: Request, res: Response) => ok(res, await blogService.update(req.params.id, req.body)),
   remove: async (req: Request, res: Response) => ok(res, await blogService.remove(req.params.id)),

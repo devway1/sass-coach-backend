@@ -1,6 +1,6 @@
 import { prisma } from '../config/prisma';
 import { addMonths, calcDiscount, slugify } from '../utils/calc';
-import { badRequest, notFound } from '../utils/errors';
+import { badRequest, conflict, notFound } from '../utils/errors';
 import { AuthUser } from '../utils/types';
 import { isAdmin, notify, pageResult, paginate } from '../utils/helpers';
 import { ListQuery } from '../validators/schemas';
@@ -20,6 +20,14 @@ export const packagesService = {
     return prisma.package.update({ where: { id }, data: input });
   },
   async remove(id: string) {
+    // Deleting a package with subscriptions/payments used to hit the FK
+    // constraint and surface as a bare 500 INTERNAL_ERROR.
+    const [subs, pays] = await Promise.all([
+      prisma.subscription.count({ where: { packageId: id } }),
+      prisma.payment.count({ where: { subscription: { packageId: id } } }),
+    ]);
+    if (subs > 0 || pays > 0)
+      throw conflict('لا يمكن حذف الباقة — توجد اشتراكات أو مدفوعات مرتبطة بها. أوقف الباقة بدلاً من حذفها');
     await prisma.package.delete({ where: { id } });
     return { deleted: true };
   },
@@ -41,7 +49,16 @@ export const couponsService = {
     });
   },
   async remove(id: string) {
+    // Same FK-guard as packages: a coupon referenced by subscriptions or
+    // payments must fail with a clear 409, not a 500.
+    const [subs, pays] = await Promise.all([
+      prisma.subscription.count({ where: { couponId: id } }),
+      prisma.payment.count({ where: { couponId: id } }),
+    ]);
+    if (subs > 0 || pays > 0)
+      throw conflict('لا يمكن حذف الكوبون — توجد اشتراكات أو مدفوعات مرتبطة به. أوقف الكوبون بدلاً من حذفه');
     await prisma.coupon.delete({ where: { id } });
+    return { deleted: true };
     return { deleted: true };
   },
   async validate(code: string, amount: number) {

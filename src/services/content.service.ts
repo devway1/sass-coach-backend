@@ -1,6 +1,7 @@
 import { prisma } from '../config/prisma';
 import { slugify } from '../utils/calc';
-import { AuthUser } from '../utils/types';
+import { notFound } from '../utils/errors';
+import { AuthUser, STAFF_ROLES } from '../utils/types';
 import { pageResult, paginate } from '../utils/helpers';
 import { ListQuery } from '../validators/schemas';
 
@@ -34,7 +35,14 @@ export const blogService = {
     ]);
     return pageResult(items, total, query.page, query.limit);
   },
-  async getBySlug(slug: string) {
+  // Public slug read: unpublished (draft) posts are visible to staff only.
+  // Previously any unpublished post was readable by direct URL (and its view
+  // counter incremented) even though the public list correctly hid it.
+  async getBySlug(slug: string, caller?: AuthUser | null) {
+    const existing = await prisma.blogPost.findUnique({ where: { slug } });
+    if (!existing) throw notFound('المقال غير موجود');
+    const isStaff = !!caller && STAFF_ROLES.includes(caller.role);
+    if (!existing.isPublished && !isStaff) throw notFound('المقال غير موجود');
     const post = await prisma.blogPost.update({
       where: { slug },
       data: { views: { increment: 1 } },
