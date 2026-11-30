@@ -93,6 +93,7 @@ export const updateMeSchema = z.object({
 
 export const adminCreateUserSchema = registerSchema.extend({
   role: z.enum(ROLES).default('TRAINEE'),
+  coachId: optionalString.nullable(),
   bio: optionalString,
   specializations: z.array(z.string()).optional(),
   certifications: z.array(z.string()).optional(),
