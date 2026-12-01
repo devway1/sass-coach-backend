@@ -10,6 +10,7 @@ import { openApiSpec } from './openapi';
 import authRoutes from './routes/auth.routes';
 import billingRoutes from './routes/billing.routes';
 import contentRoutes from './routes/content.routes';
+import libraryRoutes from './routes/library.routes';
 import plansRoutes from './routes/plans.routes';
 import uploadsRoutes from './routes/uploads.routes';
 import usersRoutes from './routes/users.routes';
@@ -81,6 +82,7 @@ export function createApp() {
   app.use('/api', billingRoutes);
   app.use('/api', plansRoutes);
   app.use('/api/uploads', uploadsRoutes);
+  app.use('/api', libraryRoutes);
   app.use('/api', contentRoutes);
 
   app.use('/api', notFoundHandler);

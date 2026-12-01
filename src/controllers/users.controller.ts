@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { coachesService, traineesService, usersService } from '../services/users.service';
+import { profileService } from '../services/profile.service';
 import { created, ok } from '../utils/respond';
 import { ListQuery } from '../validators/schemas';
 
@@ -13,8 +14,11 @@ export const usersController = {
 
 export const coachesController = {
   listPublic: async (_req: Request, res: Response) => ok(res, await coachesService.listPublic()),
-  updateMyProfile: async (req: Request, res: Response) =>
-    ok(res, await coachesService.updateProfile(req.user!.id, req.body)),
+  updateMyProfile: async (req: Request, res: Response) => {
+    // A coach must never grant himself the «تطوير المكتبة» permission.
+    const { canDevelopLibrary: _stripped, ...safe } = req.body || {};
+    return ok(res, await coachesService.updateProfile(req.user!.id, safe));
+  },
   updateProfile: async (req: Request, res: Response) =>
     ok(res, await coachesService.updateProfile(req.params.id, req.body)),
   myTrainees: async (req: Request, res: Response) => ok(res, await coachesService.myTrainees(req.user!.id)),
@@ -30,4 +34,7 @@ export const traineesController = {
     ok(res, await traineesService.progress(req.user!, req.params.id)),
   myProgress: async (req: Request, res: Response) =>
     ok(res, await traineesService.progress(req.user!, req.user!.id)),
+  myCompleteness: async (req: Request, res: Response) =>
+    ok(res, await profileService.myCompleteness(req.user!.id)),
+  pledge: async (req: Request, res: Response) => ok(res, await profileService.pledge(req.user!.id)),
 };

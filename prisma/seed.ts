@@ -311,13 +311,17 @@ async function main() {
 
   // ---------- Achievements ----------
   const achievements = [
-    { title: 'البداية القوية', description: 'أكمل أول أسبوع من البرنامج', icon: 'flame', type: 'streak', conditionValue: 1, points: 50 },
-    { title: 'أول 5 كيلو', description: 'اخسر أول 5 كجم من وزنك', icon: 'trophy', type: 'weight', conditionValue: 5, points: 100 },
-    { title: 'الملتزم', description: 'أرسل 4 متابعات أسبوعية متتالية', icon: 'medal', type: 'milestone', conditionValue: 4, points: 150 },
+    { title: 'البداية القوية', description: 'أكمل أول أسبوع من البرنامج', icon: 'flame', type: 'first_week', conditionValue: 1, points: 50 },
+    { title: 'أول 5 كيلو', description: 'اخسر أول 5 كجم من وزنك', icon: 'trophy', type: 'weight_loss_kg', conditionValue: 5, points: 100 },
+    { title: 'الملتزم', description: 'أرسل 4 متابعات أسبوعية متتالية', icon: 'medal', type: 'checkin_streak', conditionValue: 4, points: 150 },
+    { title: 'عشرة كيلو نزول', description: 'اخسر 10 كجم من وزنك', icon: 'trophy', type: 'weight_loss_kg', conditionValue: 10, points: 250 },
+    { title: 'ثماني متابعات', description: 'أكمل 8 متابعات أسبوعية في المجمل', icon: 'star', type: 'checkins_total', conditionValue: 8, points: 200 },
+    { title: 'أول 5 كيلو زيادة', description: 'اكتسب 5 كجم من الكتلة العضلية', icon: 'medal', type: 'weight_gain_kg', conditionValue: 5, points: 100 },
   ];
   for (const a of achievements) {
     const found = await prisma.achievement.findFirst({ where: { title: a.title } });
     if (!found) await prisma.achievement.create({ data: a });
+    else await prisma.achievement.update({ where: { id: found.id }, data: a });
   }
 
   // ---------- Success story ----------

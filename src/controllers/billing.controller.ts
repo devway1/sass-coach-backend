@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { couponsService, packagesService, paymentsService, subscriptionsService } from '../services/billing.service';
 import { created, ok } from '../utils/respond';
+import { storeFile } from '../utils/upload';
 import { ListQuery } from '../validators/schemas';
 
 export const packagesController = {
@@ -24,6 +25,8 @@ export const subscriptionsController = {
   list: async (req: Request, res: Response) =>
     ok(res, await subscriptionsService.list(req.user!, req.query as unknown as ListQuery)),
   cancel: async (req: Request, res: Response) => ok(res, await subscriptionsService.cancel(req.user!, req.params.id)),
+  switchPlan: async (req: Request, res: Response) =>
+    ok(res, await subscriptionsService.switchPlan(req.user!, req.params.id, req.body)),
 };
 
 export const paymentsController = {
@@ -31,4 +34,12 @@ export const paymentsController = {
     ok(res, await paymentsService.list(req.user!, req.query as unknown as ListQuery)),
   confirm: async (req: Request, res: Response) =>
     ok(res, await paymentsService.confirm(req.user!, req.params.id, req.body)),
+  reject: async (req: Request, res: Response) =>
+    ok(res, await paymentsService.reject(req.user!, req.params.id, req.body.reason)),
+  uploadProof: async (req: Request, res: Response) => {
+    if (!req.file) return res.status(400).json({ success: false, error: 'لم يتم رفع أي ملف' });
+    const baseUrl = `${req.protocol}://${req.get('host')}`;
+    const url = await storeFile(req.file, baseUrl);
+    return ok(res, await paymentsService.uploadProof(req.user!, req.params.id, url, req.body?.method));
+  },
 };

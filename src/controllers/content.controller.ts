@@ -37,6 +37,7 @@ export const achievementsController = {
 
 export const settingsController = {
   getAll: async (_req: Request, res: Response) => ok(res, await settingsService.getAll()),
+  getPublic: async (_req: Request, res: Response) => ok(res, await settingsService.getPublic()),
   get: async (req: Request, res: Response) => ok(res, await settingsService.get(req.params.key)),
   setMany: async (req: Request, res: Response) => ok(res, await settingsService.setMany(req.body)),
 };

@@ -55,6 +55,16 @@ export const resetPasswordSchema = z.object({
   password: z.string().min(8),
 });
 
+export const notificationPrefsSchema = z.object({
+  email: z.boolean().optional(),
+  workoutReminders: z.boolean().optional(),
+  nutritionReminders: z.boolean().optional(),
+  coachMessages: z.boolean().optional(),
+  achievements: z.boolean().optional(),
+  weeklyReport: z.boolean().optional(),
+  offers: z.boolean().optional(),
+});
+
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1),
   newPassword: z.string().min(8),
@@ -114,6 +124,9 @@ export const coachProfileSchema = z.object({
   certifications: z.array(z.string()).optional(),
   experienceYears: z.coerce.number().int().min(0).optional(),
   isAcceptingClients: z.boolean().optional(),
+  // «تطوير المكتبة» permission — honoured only on the admin route; the
+  // coach self-service route strips it (a coach cannot grant it to himself).
+  canDevelopLibrary: z.boolean().optional(),
 });
 
 export const assignCoachSchema = z.object({ coachId: z.string().min(1) });
@@ -151,8 +164,14 @@ export const validateCouponSchema = z.object({
 export const createSubscriptionSchema = z.object({
   traineeId: z.string().optional(), // defaults to the caller when TRAINEE
   packageId: z.string().min(1),
+  coachId: optionalString, // the coach the trainee chose during subscription
   couponCode: optionalString,
-  method: optionalString,
+  method: z.enum(['VODAFONE_CASH', 'INSTAPAY']).optional(),
+});
+
+export const switchSubscriptionSchema = z.object({
+  packageId: z.string().min(1).optional(),
+  coachId: optionalString.nullable(),
 });
 
 export const confirmPaymentSchema = z.object({
@@ -161,8 +180,27 @@ export const confirmPaymentSchema = z.object({
   notes: optionalString,
 });
 
+export const rejectPaymentSchema = z.object({
+  reason: z.string().trim().min(2, 'سبب الرفض مطلوب'),
+});
+
+export const MUSCLE_GROUPS = ['chest', 'back', 'arms', 'legs', 'shoulders', 'abs'] as const;
+
+export const libraryExerciseSchema = z.object({
+  nameAr: z.string().min(1),
+  nameEn: z.string().min(1),
+  muscleGroup: z.enum(MUSCLE_GROUPS),
+  imageStartUrl: optionalString.nullable(),
+  imageEndUrl: optionalString.nullable(),
+  videoUrl: optionalString.nullable(),
+  wgerId: z.coerce.number().int().optional().nullable(),
+  isActive: z.boolean().optional(),
+});
+export const libraryExercisePatchSchema = libraryExerciseSchema.partial();
+
 export const exerciseSchema = z.object({
   name: z.string().min(1),
+  libraryExerciseId: optionalString.nullable(),
   sets: z.coerce.number().int().min(1).default(3),
   reps: z.string().default('10'),
   restSeconds: z.coerce.number().int().min(0).default(60),
@@ -185,6 +223,7 @@ export const workoutPlanSchema = z.object({
   traineeId: z.string().min(1),
   title: z.string().min(2),
   description: optionalString,
+  pdfUrl: optionalString.nullable(),
   status: z.enum(['DRAFT', 'ACTIVE', 'ARCHIVED']).default('ACTIVE'),
   daysPerWeek: z.coerce.number().int().min(1).max(7).default(4),
   startDate: z.string().datetime().optional(),
@@ -218,6 +257,7 @@ export const nutritionPlanSchema = z.object({
   traineeId: z.string().min(1),
   title: z.string().min(2),
   description: optionalString,
+  pdfUrl: optionalString.nullable(),
   status: z.enum(['DRAFT', 'ACTIVE', 'ARCHIVED']).default('ACTIVE'),
   totalCalories: z.coerce.number().int().default(0),
   proteinG: z.coerce.number().default(0),
@@ -311,6 +351,9 @@ export const notificationSchema = z.object({
   title: z.string().min(1),
   message: z.string().min(1),
   type: z.enum(['INFO', 'SUCCESS', 'WARNING', 'ERROR']).default('INFO'),
+  category: z
+    .enum(['system', 'payment', 'messages', 'achievements', 'campaigns', 'workout', 'nutrition', 'weekly_report'])
+    .default('campaigns'),
   actionUrl: optionalString,
 });
 

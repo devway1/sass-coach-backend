@@ -12,6 +12,7 @@ import {
 } from '../utils/crypto';
 import { badRequest, conflict, notFound, unauthorized } from '../utils/errors';
 import { toPublicUser } from '../utils/helpers';
+import { mergeNotifPrefs } from '../utils/profile';
 import { sendMail, passwordResetEmail, welcomeEmail } from '../utils/mailer';
 import { logger } from '../utils/logger';
 
@@ -208,6 +209,20 @@ export const authService = {
       traineeProfile: user.traineeProfile,
       coachProfile: user.coachProfile,
     };
+  },
+
+  /** Notification preferences (backend-persisted; gate delivery per category). */
+  async getNotificationPrefs(userId: string) {
+    const user = await prisma.user.findUnique({ where: { id: userId }, select: { notificationPrefs: true } });
+    if (!user) throw notFound('المستخدم غير موجود');
+    return mergeNotifPrefs(user.notificationPrefs);
+  },
+
+  async updateNotificationPrefs(userId: string, input: any) {
+    const current = await this.getNotificationPrefs(userId);
+    const next = mergeNotifPrefs({ ...current, ...input });
+    await prisma.user.update({ where: { id: userId }, data: { notificationPrefs: next as any } });
+    return next;
   },
 
   async updateMe(userId: string, input: any) {

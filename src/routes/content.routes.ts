@@ -38,6 +38,8 @@ router.post('/conversations/:id/messages', authenticate, validate(messageSchema)
 
 // Notifications
 router.get('/notifications', authenticate, asyncHandler(notificationsController.list));
+router.get('/notifications/mine', authenticate, asyncHandler(notificationsController.list));
+router.get('/notifications/unread-count', authenticate, asyncHandler(notificationsController.unreadCount));
 router.post('/notifications', authenticate, authorize(...ADMIN_ROLES), validate(notificationSchema), asyncHandler(notificationsController.create));
 router.post('/notifications/read-all', authenticate, asyncHandler(notificationsController.markAllRead));
 router.patch('/notifications/:id/read', authenticate, asyncHandler(notificationsController.markRead));
@@ -74,6 +76,7 @@ router.get('/achievements/trainee/:traineeId', authenticate, authorize(...STAFF_
 
 // Platform settings
 router.get('/settings', asyncHandler(settingsController.getAll));
+router.get('/settings/public', asyncHandler(settingsController.getPublic));
 router.get('/settings/:key', asyncHandler(settingsController.get));
 router.put('/settings', authenticate, authorize(...ADMIN_ROLES), validate(settingsSchema), asyncHandler(settingsController.setMany));
 

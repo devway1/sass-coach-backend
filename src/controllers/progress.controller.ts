@@ -5,6 +5,7 @@ import { storeFile } from '../utils/upload';
 import { progressPhotosService as photos } from '../services/progress.service';
 
 export const checkInsController = {
+  eligibility: async (req: Request, res: Response) => ok(res, await checkInsService.eligibility(req.user!)),
   list: async (req: Request, res: Response) =>
     ok(res, await checkInsService.list(req.user!, req.query.traineeId as string | undefined)),
   create: async (req: Request, res: Response) => created(res, await checkInsService.create(req.user!, req.body)),

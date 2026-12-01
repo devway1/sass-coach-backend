@@ -2,7 +2,8 @@ import { prisma } from '../config/prisma';
 import { slugify } from '../utils/calc';
 import { notFound } from '../utils/errors';
 import { AuthUser, STAFF_ROLES } from '../utils/types';
-import { pageResult, paginate } from '../utils/helpers';
+import { notify, pageResult, paginate } from '../utils/helpers';
+import { cairoWeekMonday } from '../utils/time';
 import { ListQuery } from '../validators/schemas';
 
 export const blogService = {
@@ -109,11 +110,122 @@ export const achievementsService = {
     return { deleted: true };
   },
   async myAchievements(userId: string) {
-    return prisma.traineeAchievement.findMany({
+    // Auto-earn first so the list (and points) reflect the trainee's real
+    // check-in data, then return earned rows + every definition with its
+    // earned state and progress toward the criterion.
+    const state = await this.evaluate(userId);
+    const earned = await prisma.traineeAchievement.findMany({
       where: { traineeId: userId },
       include: { achievement: true },
       orderBy: { earnedAt: 'desc' },
     });
+    return {
+      earned,
+      totalPoints: state.totalPoints,
+      definitions: state.definitions,
+      newlyEarned: state.newlyEarned,
+    };
+  },
+
+  /**
+   * Auto-earn evaluation (spec item 20). Criteria are interpreted from
+   * Achievement.type + conditionValue against the trainee's REAL data:
+   *   first_week      → at least 1 check-in
+   *   weight_loss_kg  → first→latest check-in weight drop ≥ value (FAT_LOSS / BODY_RECOMPOSITION)
+   *   weight_gain_kg  → first→latest check-in weight gain ≥ value (MUSCLE_GAIN)
+   *   checkin_streak  → ≥ value consecutive Africa/Cairo weeks with check-ins
+   *   checkins_total  → ≥ value check-ins in total
+   * Any other type stays manual-award only (coach award endpoint). Newly
+   * earned rows are created here and notified (category 'achievements').
+   */
+  async evaluate(traineeId: string) {
+    const [definitions, earnedRows, checkIns, profile] = await Promise.all([
+      prisma.achievement.findMany({ orderBy: { points: 'asc' } }),
+      prisma.traineeAchievement.findMany({ where: { traineeId }, include: { achievement: true } }),
+      prisma.checkIn.findMany({ where: { traineeId }, orderBy: { createdAt: 'asc' } }),
+      prisma.traineeProfile.findUnique({ where: { userId: traineeId } }),
+    ]);
+    const earnedIds = new Set(earnedRows.map((r) => r.achievementId));
+
+    const firstWeight = checkIns.length ? checkIns[0].weight : profile?.currentWeight ?? null;
+    const lastWeight = checkIns.length ? checkIns[checkIns.length - 1].weight : profile?.currentWeight ?? null;
+    const weightDelta =
+      firstWeight != null && lastWeight != null ? lastWeight - firstWeight : 0;
+
+    // Longest run of consecutive Cairo weeks that contain a check-in.
+    const mondays = [...new Set(checkIns.map((c) => cairoWeekMonday(c.createdAt)))].sort((a, b) => a - b);
+    let streak = 0;
+    let run = 0;
+    let prev: number | null = null;
+    for (const m of mondays) {
+      run = prev !== null && m - prev === 7 * 24 * 60 * 60 * 1000 ? run + 1 : 1;
+      streak = Math.max(streak, run);
+      prev = m;
+    }
+
+    const goal = profile?.goal;
+    const progressOf = (def: any): { current: number; target: number; met: boolean } => {
+      const target = def.conditionValue || 0;
+      switch (def.type) {
+        case 'first_week': {
+          const current = checkIns.length > 0 ? 1 : 0;
+          return { current, target: 1, met: current >= 1 };
+        }
+        case 'weight_loss_kg': {
+          const current = goal === 'FAT_LOSS' || goal === 'BODY_RECOMPOSITION' ? Math.max(0, -weightDelta) : 0;
+          return { current: Math.round(current * 10) / 10, target, met: current >= target && target > 0 };
+        }
+        case 'weight_gain_kg': {
+          const current = goal === 'MUSCLE_GAIN' ? Math.max(0, weightDelta) : 0;
+          return { current: Math.round(current * 10) / 10, target, met: current >= target && target > 0 };
+        }
+        case 'checkin_streak':
+          return { current: streak, target, met: streak >= target && target > 0 };
+        case 'checkins_total':
+          return { current: checkIns.length, target, met: checkIns.length >= target && target > 0 };
+        default:
+          return { current: 0, target, met: false };
+      }
+    };
+
+    const newlyEarned: any[] = [];
+    for (const def of definitions) {
+      if (earnedIds.has(def.id)) continue;
+      if (!progressOf(def).met) continue;
+      const row = await prisma.traineeAchievement.upsert({
+        where: { traineeId_achievementId: { traineeId, achievementId: def.id } },
+        create: { traineeId, achievementId: def.id },
+        update: {},
+        include: { achievement: true },
+      });
+      newlyEarned.push(row);
+      earnedIds.add(def.id);
+      await notify(
+        traineeId,
+        'إنجاز جديد 🏆',
+        `حصلت على إنجاز «${def.title}» (+${def.points} نقطة)`,
+        'SUCCESS',
+        '/dashboard/achievements',
+        'achievements'
+      );
+    }
+
+    const allEarned = await prisma.traineeAchievement.findMany({
+      where: { traineeId },
+      include: { achievement: true },
+    });
+    const totalPoints = allEarned.reduce((s, r) => s + (r.achievement?.points || 0), 0);
+    const earnedAtById = new Map(allEarned.map((r) => [r.achievementId, r.earnedAt]));
+    return {
+      totalPoints,
+      newlyEarned,
+      definitions: definitions.map((def) => ({
+        ...def,
+        earned: earnedIds.has(def.id),
+        earnedAt: earnedAtById.get(def.id) ?? null,
+        progress: progressOf(def),
+      })),
+    };
   },
   async award(traineeId: string, achievementId: string) {
     // A missing trainee/achievement used to surface as a 500 (Prisma FK
@@ -124,12 +236,26 @@ export const achievementsService = {
     ]);
     if (!trainee || trainee.role !== 'TRAINEE') throw notFound('المتدرب غير موجود');
     if (!achievement) throw notFound('الإنجاز غير موجود');
-    return prisma.traineeAchievement.upsert({
+    const already = await prisma.traineeAchievement.findUnique({
+      where: { traineeId_achievementId: { traineeId, achievementId } },
+    });
+    const row = await prisma.traineeAchievement.upsert({
       where: { traineeId_achievementId: { traineeId, achievementId } },
       create: { traineeId, achievementId },
       update: {},
       include: { achievement: true },
     });
+    if (!already) {
+      await notify(
+        traineeId,
+        'إنجاز جديد 🏆',
+        `منحك مدربك إنجاز «${row.achievement.title}» (+${row.achievement.points} نقطة)`,
+        'SUCCESS',
+        '/dashboard/achievements',
+        'achievements'
+      );
+    }
+    return row;
   },
   /** Earned achievements of one trainee, for staff (coach/admin) views. */
   async forTrainee(traineeId: string) {
@@ -143,10 +269,21 @@ export const achievementsService = {
   },
 };
 
+/** Keys safe to expose publicly (owner payment numbers for the subscription page). */
+export const PUBLIC_SETTING_KEYS = ['payment_vodafone_number', 'payment_instapay_number'];
+
 export const settingsService = {
   async getAll() {
     const rows = await prisma.platformSetting.findMany();
     const out: Record<string, unknown> = {};
+    for (const r of rows) out[r.key] = r.value;
+    return out;
+  },
+  /** Public subset: ONLY the whitelisted keys above — never the full settings map. */
+  async getPublic() {
+    const rows = await prisma.platformSetting.findMany({ where: { key: { in: PUBLIC_SETTING_KEYS } } });
+    const out: Record<string, unknown> = {};
+    for (const k of PUBLIC_SETTING_KEYS) out[k] = null;
     for (const r of rows) out[r.key] = r.value;
     return out;
   },

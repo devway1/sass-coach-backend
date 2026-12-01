@@ -15,6 +15,10 @@ export const authController = {
   changePassword: async (req: Request, res: Response) =>
     ok(res, await authService.changePassword(req.user!.id, req.body.currentPassword, req.body.newPassword)),
   me: async (req: Request, res: Response) => ok(res, await authService.me(req.user!.id)),
+  getNotificationPrefs: async (req: Request, res: Response) =>
+    ok(res, await authService.getNotificationPrefs(req.user!.id)),
+  updateNotificationPrefs: async (req: Request, res: Response) =>
+    ok(res, await authService.updateNotificationPrefs(req.user!.id, req.body)),
   updateMe: async (req: Request, res: Response) => ok(res, await authService.updateMe(req.user!.id, req.body)),
   uploadAvatar: async (req: Request, res: Response) => {
     if (!req.file) return res.status(400).json({ success: false, error: 'لم يتم رفع أي ملف' });

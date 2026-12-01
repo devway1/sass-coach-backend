@@ -9,6 +9,7 @@ import {
   changePasswordSchema,
   forgotPasswordSchema,
   loginSchema,
+  notificationPrefsSchema,
   refreshSchema,
   registerSchema,
   resetPasswordSchema,
@@ -33,6 +34,8 @@ router.post('/forgot-password', authLimiter, validate(forgotPasswordSchema), asy
 router.post('/reset-password', authLimiter, validate(resetPasswordSchema), asyncHandler(authController.resetPassword));
 router.post('/change-password', authenticate, validate(changePasswordSchema), asyncHandler(authController.changePassword));
 router.get('/me', authenticate, asyncHandler(authController.me));
+router.get('/me/notification-prefs', authenticate, asyncHandler(authController.getNotificationPrefs));
+router.patch('/me/notification-prefs', authenticate, validate(notificationPrefsSchema), asyncHandler(authController.updateNotificationPrefs));
 router.patch('/me', authenticate, validate(updateMeSchema), asyncHandler(authController.updateMe));
 router.post('/me/avatar', authenticate, upload.single('avatar'), asyncHandler(authController.uploadAvatar));
 

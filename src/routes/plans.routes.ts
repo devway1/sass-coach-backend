@@ -33,6 +33,7 @@ router.patch('/nutrition-plans/:id', authenticate, authorize(...STAFF_ROLES), va
 router.delete('/nutrition-plans/:id', authenticate, authorize(...STAFF_ROLES), asyncHandler(nutritionPlansController.remove));
 
 // Check-ins
+router.get('/check-ins/eligibility', authenticate, authorize('TRAINEE'), asyncHandler(checkInsController.eligibility));
 router.get('/check-ins', authenticate, asyncHandler(checkInsController.list));
 router.post('/check-ins', authenticate, authorize('TRAINEE'), validate(checkInSchema), asyncHandler(checkInsController.create));
 router.post('/check-ins/:id/feedback', authenticate, authorize(...STAFF_ROLES), validate(checkInFeedbackSchema), asyncHandler(checkInsController.feedback));

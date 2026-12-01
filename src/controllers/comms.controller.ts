@@ -13,6 +13,7 @@ export const conversationsController = {
 
 export const notificationsController = {
   list: async (req: Request, res: Response) => ok(res, await notificationsService.list(req.user!.id)),
+  unreadCount: async (req: Request, res: Response) => ok(res, await notificationsService.unreadCount(req.user!.id)),
   create: async (req: Request, res: Response) => created(res, await notificationsService.create(req.body)),
   markRead: async (req: Request, res: Response) =>
     ok(res, await notificationsService.markRead(req.user!.id, req.params.id)),

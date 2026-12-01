@@ -4,6 +4,7 @@ import { authenticate, authorize } from '../middlewares/auth';
 import { asyncHandler } from '../middlewares/error';
 import { validate } from '../middlewares/validate';
 import { ADMIN_ROLES } from '../utils/types';
+import { upload } from '../utils/upload';
 import {
   confirmPaymentSchema,
   couponPatchSchema,
@@ -12,6 +13,8 @@ import {
   listQuerySchema,
   packagePatchSchema,
   packageSchema,
+  rejectPaymentSchema,
+  switchSubscriptionSchema,
   validateCouponSchema,
 } from '../validators/schemas';
 
@@ -35,9 +38,12 @@ router.post('/coupons/validate', authenticate, validate(validateCouponSchema), a
 router.post('/subscriptions', authenticate, validate(createSubscriptionSchema), asyncHandler(subscriptionsController.create));
 router.get('/subscriptions', authenticate, validate(listQuerySchema, 'query'), asyncHandler(subscriptionsController.list));
 router.post('/subscriptions/:id/cancel', authenticate, asyncHandler(subscriptionsController.cancel));
+router.patch('/subscriptions/:id/switch', authenticate, validate(switchSubscriptionSchema), asyncHandler(subscriptionsController.switchPlan));
 
 // Payments
 router.get('/payments', authenticate, validate(listQuerySchema, 'query'), asyncHandler(paymentsController.list));
 router.post('/payments/:id/confirm', authenticate, authorize(...ADMIN_ROLES), validate(confirmPaymentSchema), asyncHandler(paymentsController.confirm));
+router.post('/payments/:id/reject', authenticate, authorize(...ADMIN_ROLES), validate(rejectPaymentSchema), asyncHandler(paymentsController.reject));
+router.post('/payments/:id/proof', authenticate, upload.single('proof'), asyncHandler(paymentsController.uploadProof));
 
 export default router;

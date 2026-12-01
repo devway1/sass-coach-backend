@@ -3,6 +3,7 @@ import { hashPassword } from '../utils/crypto';
 import { conflict, forbidden, notFound } from '../utils/errors';
 import { AuthUser } from '../utils/types';
 import { assertTraineeAccess, getUserOr404, pageResult, paginate, toPublicUser } from '../utils/helpers';
+import { profileCompleteness } from '../utils/profile';
 import { ListQuery } from '../validators/schemas';
 
 export const usersService = {
@@ -148,7 +149,13 @@ export const coachesService = {
       include: { user: true },
       orderBy: { createdAt: 'desc' },
     });
-    return profiles.map((p) => ({ ...toPublicUser(p.user), traineeProfile: p }));
+    // «بيانات ناقصة» flag: the coach sees which trainees still owe profile
+    // data (completeness < 100%) so he can chase it (spec item 7).
+    return profiles.map((p) => ({
+      ...toPublicUser(p.user),
+      traineeProfile: p,
+      dataCompleteness: profileCompleteness(p),
+    }));
   },
 
   async assignTrainee(coachId: string, traineeId: string) {

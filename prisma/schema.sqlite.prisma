@@ -38,6 +38,8 @@ model User {
   resetTokenHash   String?
   resetTokenExpiry DateTime?
   lastLoginAt      DateTime?
+  lastSeenAt       DateTime?
+  notificationPrefs Json?
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
 
@@ -46,6 +48,7 @@ model User {
   coachProfile       CoachProfile?
   refreshTokens      RefreshToken[]
   subscriptions      Subscription[]      @relation("TraineeSubscriptions")
+  subscriptionsAsCoach Subscription[]    @relation("SubscriptionCoach")
   payments           Payment[]           @relation("TraineePayments")
   workoutPlansAsTrainee WorkoutPlan[]    @relation("WorkoutPlanTrainee")
   workoutPlansAsCoach   WorkoutPlan[]    @relation("WorkoutPlanCoach")
@@ -107,6 +110,7 @@ model TraineeProfile {
   availableEquipment Json?
   coachId            String?
   startDate          DateTime?
+  dataPledge         Boolean       @default(false)
   createdAt          DateTime      @default(now())
   updatedAt          DateTime      @updatedAt
 
@@ -126,6 +130,7 @@ model CoachProfile {
   experienceYears    Int      @default(0)
   rating             Float    @default(0)
   isAcceptingClients Boolean  @default(true)
+  canDevelopLibrary  Boolean  @default(false)
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
@@ -173,6 +178,7 @@ model Subscription {
   traineeId String
   packageId String
   couponId  String?
+  coachId   String?
   status    String @default("PENDING")
   startDate DateTime?
   endDate   DateTime?
@@ -181,11 +187,13 @@ model Subscription {
   updatedAt DateTime           @updatedAt
 
   trainee  User     @relation("TraineeSubscriptions", fields: [traineeId], references: [id], onDelete: Cascade)
+  coach    User?    @relation("SubscriptionCoach", fields: [coachId], references: [id], onDelete: SetNull)
   package  Package  @relation(fields: [packageId], references: [id], onDelete: Restrict)
   payments Payment[]
 
   @@index([traineeId])
   @@index([status])
+  @@index([coachId])
 }
 
 model Payment {
@@ -200,6 +208,8 @@ model Payment {
   method        String?
   provider      String?
   providerRef   String?
+  proofImageUrl String?
+  rejectionReason String?
   notes         String?
   confirmedAt   DateTime?
   createdAt     DateTime      @default(now())
@@ -220,6 +230,7 @@ model WorkoutPlan {
   coachId     String
   title       String
   description String?
+  pdfUrl      String?
   status      String @default("ACTIVE")
   daysPerWeek Int        @default(4)
   startDate   DateTime?
@@ -252,6 +263,7 @@ model WorkoutDay {
 model Exercise {
   id           String  @id @default(cuid())
   dayId        String
+  libraryExerciseId String?
   name         String
   sets         Int     @default(3)
   reps         String  @default("10")
@@ -263,8 +275,29 @@ model Exercise {
   sortOrder    Int     @default(0)
 
   day WorkoutDay @relation(fields: [dayId], references: [id], onDelete: Cascade)
+  libraryExercise LibraryExercise? @relation(fields: [libraryExerciseId], references: [id], onDelete: SetNull)
 
   @@index([dayId])
+}
+
+// Single-reference exercise library (imported from wger; admin-managed).
+model LibraryExercise {
+  id            String   @id @default(cuid())
+  nameAr        String
+  nameEn        String
+  muscleGroup   String
+  imageStartUrl String?
+  imageEndUrl   String?
+  videoUrl      String?
+  wgerId        Int?     @unique
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  planExercises Exercise[]
+
+  @@index([muscleGroup])
+  @@index([isActive])
 }
 
 model NutritionPlan {
@@ -273,6 +306,7 @@ model NutritionPlan {
   coachId       String
   title         String
   description   String?
+  pdfUrl        String?
   status        String @default("ACTIVE")
   totalCalories Int        @default(0)
   proteinG      Float      @default(0)
@@ -461,6 +495,7 @@ model Notification {
   title     String
   message   String
   type      String @default("INFO")
+  category  String           @default("system")
   actionUrl String?
   isRead    Boolean          @default(false)
   createdAt DateTime         @default(now())

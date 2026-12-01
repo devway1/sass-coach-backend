@@ -85,6 +85,21 @@ export const subscriptionsService = {
     const pkg = await prisma.package.findUnique({ where: { id: input.packageId } });
     if (!pkg || !pkg.isActive) throw notFound('الباقة غير موجودة أو غير مفعّلة');
 
+    // The trainee chooses his coach during subscription (spec item 14/15).
+    // The coach must exist, be a COACH, be active, and be accepting clients.
+    let coachId: string | undefined;
+    if (input.coachId) {
+      const coach = await prisma.user.findUnique({
+        where: { id: input.coachId },
+        include: { coachProfile: true },
+      });
+      if (!coach || coach.role !== 'COACH' || !coach.isActive) throw notFound('المدرب غير موجود');
+      if (coach.coachProfile && !coach.coachProfile.isAcceptingClients) {
+        throw badRequest('هذا المدرب لا يستقبل عملاء جدد حالياً');
+      }
+      coachId = coach.id;
+    }
+
     let coupon: any = null;
     let discount = 0;
     if (input.couponCode) {
@@ -95,7 +110,8 @@ export const subscriptionsService = {
     }
 
     const subscription = await prisma.subscription.create({
-      data: { traineeId, packageId: pkg.id, couponId: coupon?.id, status: 'PENDING' },
+      data: { traineeId, packageId: pkg.id, couponId: coupon?.id, coachId, status: 'PENDING' },
+      include: { package: true, coach: { select: { id: true, fullName: true, avatarUrl: true } } },
     });
     const payment = await prisma.payment.create({
       data: {
@@ -105,6 +121,61 @@ export const subscriptionsService = {
       },
     });
     return { subscription, payment };
+  },
+
+  /**
+   * Switch the package/coach of a PENDING subscription. Allowed only while
+   * no payment proof is under review: once a proof is uploaded (payment
+   * PENDING with proofImageUrl) the choice is locked until the owner
+   * rejects it — a rejection frees the switch again (spec item 14).
+   */
+  async switchPlan(caller: AuthUser, id: string, input: any) {
+    const sub = await prisma.subscription.findUnique({
+      where: { id },
+      include: { payments: { orderBy: { createdAt: 'desc' }, take: 1 } },
+    });
+    if (!sub) throw notFound('الاشتراك غير موجود');
+    if (!isAdmin(caller) && sub.traineeId !== caller.id) throw notFound('الاشتراك غير موجود');
+    if (sub.status !== 'PENDING') throw badRequest('لا يمكن تغيير خطة اشتراك مفعّل');
+    const payment = sub.payments[0];
+    if (payment?.proofImageUrl && payment.status === 'PENDING') {
+      throw conflict('لا يمكنك تغيير الخطة بعد رفع إثبات الدفع — انتظر مراجعة الإدارة أو اطلب إلغاء الطلب');
+    }
+
+    const data: any = {};
+    let pkg: any = null;
+    if (input.packageId) {
+      pkg = await prisma.package.findUnique({ where: { id: input.packageId } });
+      if (!pkg || !pkg.isActive) throw notFound('الباقة غير موجودة أو غير مفعّلة');
+      data.packageId = pkg.id;
+    }
+    if (input.coachId !== undefined) {
+      if (input.coachId === null) {
+        data.coachId = null;
+      } else {
+        const coach = await prisma.user.findUnique({
+          where: { id: input.coachId },
+          include: { coachProfile: true },
+        });
+        if (!coach || coach.role !== 'COACH' || !coach.isActive) throw notFound('المدرب غير موجود');
+        if (coach.coachProfile && !coach.coachProfile.isAcceptingClients) {
+          throw badRequest('هذا المدرب لا يستقبل عملاء جدد حالياً');
+        }
+        data.coachId = coach.id;
+      }
+    }
+    const updated = await prisma.subscription.update({
+      where: { id },
+      data,
+      include: { package: true, coach: { select: { id: true, fullName: true, avatarUrl: true } }, payments: true },
+    });
+    if (pkg && payment) {
+      await prisma.payment.update({
+        where: { id: payment.id },
+        data: { amount: Math.max(0, pkg.price - payment.discountAmount), currency: pkg.currency },
+      });
+    }
+    return updated;
   },
 
   async list(caller: AuthUser, query: ListQuery) {
@@ -117,7 +188,10 @@ export const subscriptionsService = {
       prisma.subscription.count({ where }),
       prisma.subscription.findMany({
         where, skip, take, orderBy: { createdAt: 'desc' },
-        include: { package: true, trainee: true, payments: true },
+        include: {
+          package: true, trainee: true, payments: true,
+          coach: { select: { id: true, fullName: true, avatarUrl: true } },
+        },
       }),
     ]);
     return pageResult(
@@ -148,7 +222,15 @@ export const paymentsService = {
       prisma.payment.count({ where }),
       prisma.payment.findMany({
         where, skip, take, orderBy: { createdAt: 'desc' },
-        include: { trainee: true, subscription: { include: { package: true } }, coupon: true },
+        include: {
+          trainee: true, coupon: true,
+          subscription: {
+            include: {
+              package: true,
+              coach: { select: { id: true, fullName: true, avatarUrl: true } },
+            },
+          },
+        },
       }),
     ]);
     return pageResult(
@@ -185,14 +267,74 @@ export const paymentsService = {
         where: { id: payment.subscriptionId },
         data: { status: 'ACTIVE', startDate: start, endDate: end },
       });
+      // Confirmation is what assigns the chosen coach to the trainee — and
+      // therefore what unlocks trainee↔coach chat (spec item 14).
+      if (payment.subscription.coachId) {
+        await prisma.traineeProfile.upsert({
+          where: { userId: payment.traineeId },
+          create: { userId: payment.traineeId, coachId: payment.subscription.coachId },
+          update: { coachId: payment.subscription.coachId },
+        });
+      }
       if (payment.couponId) {
         await prisma.coupon.update({
           where: { id: payment.couponId },
           data: { usedCount: { increment: 1 } },
         });
       }
-      await notify(payment.traineeId, 'تم تفعيل اشتراكك', 'تم تأكيد الدفع وتفعيل اشتراكك بنجاح', 'SUCCESS', '/dashboard');
+      await notify(payment.traineeId, 'تم تفعيل اشتراكك', 'تم تأكيد الدفع وتفعيل اشتراكك بنجاح', 'SUCCESS', '/dashboard/subscription', 'payment');
     }
+    return updated;
+  },
+
+  /**
+   * Trainee uploads the payment proof (Vodafone Cash / InstaPay screenshot).
+   * Allowed while the payment is PENDING, and again after a rejection
+   * (FAILED) — re-uploading clears the rejection and re-opens the review.
+   * This never confirms anything; only the owner confirms.
+   */
+  async uploadProof(caller: AuthUser, paymentId: string, proofImageUrl: string, method?: string) {
+    const payment = await prisma.payment.findUnique({ where: { id: paymentId } });
+    if (!payment) throw notFound('عملية الدفع غير موجودة');
+    if (!isAdmin(caller) && payment.traineeId !== caller.id) throw notFound('عملية الدفع غير موجودة');
+    if (payment.status === 'CONFIRMED') throw badRequest('تم تأكيد هذه العملية من قبل');
+    if (method && !['VODAFONE_CASH', 'INSTAPAY'].includes(method)) {
+      throw badRequest('طريقة دفع غير مدعومة');
+    }
+    return prisma.payment.update({
+      where: { id: paymentId },
+      data: {
+        proofImageUrl,
+        status: 'PENDING',
+        rejectionReason: null,
+        ...(method ? { method } : {}),
+      },
+    });
+  },
+
+  /**
+   * Owner rejection — REQUIRES a reason, which the trainee sees in his
+   * subscription section. The payment becomes FAILED; the subscription
+   * STAYS PENDING so the trainee can re-upload a corrected proof (or
+   * switch plans) without starting over (documented choice, spec item 14).
+   */
+  async reject(caller: AuthUser, paymentId: string, reason: string) {
+    const payment = await prisma.payment.findUnique({ where: { id: paymentId } });
+    if (!payment) throw notFound('عملية الدفع غير موجودة');
+    if (payment.status === 'CONFIRMED') throw badRequest('لا يمكن رفض عملية دفع مؤكدة');
+    if (payment.status !== 'PENDING') throw badRequest('هذه العملية ليست بانتظار المراجعة');
+    const updated = await prisma.payment.update({
+      where: { id: paymentId },
+      data: { status: 'FAILED', rejectionReason: reason },
+    });
+    await notify(
+      payment.traineeId,
+      'تم رفض إثبات الدفع',
+      `راجع سبب الرفض وأعد رفع الإثبات: ${reason}`,
+      'ERROR',
+      '/dashboard/subscription',
+      'payment'
+    );
     return updated;
   },
 };

@@ -31,6 +31,8 @@ router.patch('/coaches/:id/profile', authenticate, authorize(...ADMIN_ROLES), va
 router.post('/coaches/:id/assign', authenticate, authorize(...STAFF_ROLES), validate(assignTraineeSchema), asyncHandler(coachesController.assignTrainee));
 
 // ---- Trainees ----
+router.get('/trainees/me/completeness', authenticate, authorize('TRAINEE'), asyncHandler(traineesController.myCompleteness));
+router.patch('/trainees/me/pledge', authenticate, authorize('TRAINEE'), asyncHandler(traineesController.pledge));
 router.get('/trainees/me/progress', authenticate, authorize('TRAINEE'), asyncHandler(traineesController.myProgress));
 router.get('/trainees/:id/progress', authenticate, authorize(...STAFF_ROLES, 'TRAINEE'), asyncHandler(traineesController.progress));
 

@@ -1,7 +1,8 @@
 import { prisma } from '../config/prisma';
 import { badRequest, forbidden, notFound } from '../utils/errors';
 import { AuthUser } from '../utils/types';
-import { isAdmin } from '../utils/helpers';
+import { isAdmin, notify } from '../utils/helpers';
+import { categoryAllowed, mergeNotifPrefs } from '../utils/profile';
 
 async function assertParticipant(caller: AuthUser, conversationId: string) {
   const conv = await prisma.conversation.findUnique({ where: { id: conversationId } });
@@ -9,6 +10,21 @@ async function assertParticipant(caller: AuthUser, conversationId: string) {
   if (isAdmin(caller)) return conv;
   if (conv.traineeId !== caller.id && conv.coachId !== caller.id) throw forbidden();
   return conv;
+}
+
+/**
+ * Chat with a coach unlocks only after the owner confirms the payment:
+ * confirmation assigns the coach on the trainee profile (TraineeProfile.coachId).
+ * Until then, neither side can open or write in the conversation.
+ */
+export async function assertChatUnlocked(traineeId: string, coachId: string) {
+  const profile = await prisma.traineeProfile.findUnique({ where: { userId: traineeId } });
+  if (profile?.coachId === coachId) return;
+  const active = await prisma.subscription.findFirst({
+    where: { traineeId, coachId, status: 'ACTIVE' },
+  });
+  if (active) return;
+  throw forbidden('التواصل مع المدرب يتاح بعد تأكيد الدفع وتفعيل اشتراكك');
 }
 
 export const conversationsService = {
@@ -23,8 +39,8 @@ export const conversationsService = {
       where,
       orderBy: { lastMessageAt: 'desc' },
       include: {
-        trainee: { select: { id: true, fullName: true, avatarUrl: true } },
-        coach: { select: { id: true, fullName: true, avatarUrl: true } },
+        trainee: { select: { id: true, fullName: true, avatarUrl: true, lastSeenAt: true } },
+        coach: { select: { id: true, fullName: true, avatarUrl: true, lastSeenAt: true } },
         messages: { orderBy: { createdAt: 'desc' }, take: 1 },
       },
     });
@@ -51,13 +67,14 @@ export const conversationsService = {
     }
     if (caller.role === 'COACH') coachId = caller.id;
     if (!traineeId || !coachId) throw badRequest('يجب تحديد المتدرب والمدرب');
+    if (!isAdmin(caller)) await assertChatUnlocked(traineeId, coachId);
     const conv = await prisma.conversation.upsert({
       where: { traineeId_coachId: { traineeId, coachId } },
       create: { traineeId, coachId },
       update: {},
       include: {
-        trainee: { select: { id: true, fullName: true, avatarUrl: true } },
-        coach: { select: { id: true, fullName: true, avatarUrl: true } },
+        trainee: { select: { id: true, fullName: true, avatarUrl: true, lastSeenAt: true } },
+        coach: { select: { id: true, fullName: true, avatarUrl: true, lastSeenAt: true } },
         messages: { orderBy: { createdAt: 'asc' } },
       },
     });
@@ -66,6 +83,11 @@ export const conversationsService = {
 
   async messages(caller: AuthUser, conversationId: string) {
     const conv = await assertParticipant(caller, conversationId);
+    // Include fresh lastSeenAt for both parties (chat header «آخر ظهور»).
+    const [trainee, coach] = await Promise.all([
+      prisma.user.findUnique({ where: { id: conv.traineeId }, select: { id: true, fullName: true, avatarUrl: true, lastSeenAt: true } }),
+      prisma.user.findUnique({ where: { id: conv.coachId }, select: { id: true, fullName: true, avatarUrl: true, lastSeenAt: true } }),
+    ]);
     const messages = await prisma.message.findMany({
       where: { conversationId },
       orderBy: { createdAt: 'asc' },
@@ -75,11 +97,12 @@ export const conversationsService = {
       where: { conversationId, isRead: false, senderId: { not: caller.id } },
       data: { isRead: true },
     });
-    return { conversation: conv, messages };
+    return { conversation: { ...conv, trainee, coach }, messages };
   },
 
   async send(caller: AuthUser, conversationId: string, input: any) {
     const conv = await assertParticipant(caller, conversationId);
+    if (!isAdmin(caller)) await assertChatUnlocked(conv.traineeId, conv.coachId);
     const message = await prisma.message.create({
       data: {
         conversationId, senderId: caller.id,
@@ -91,9 +114,9 @@ export const conversationsService = {
       data: { lastMessageAt: new Date() },
     });
     const otherId = conv.traineeId === caller.id ? conv.coachId : conv.traineeId;
-    await prisma.notification.create({
-      data: { userId: otherId, title: 'رسالة جديدة', message: 'لديك رسالة جديدة', type: 'INFO', actionUrl: '/dashboard/messages' },
-    }).catch(() => undefined);
+    const other = await prisma.user.findUnique({ where: { id: otherId }, select: { role: true } });
+    const actionUrl = other?.role === 'COACH' ? '/coach/dashboard/messages' : '/dashboard/messages';
+    await notify(otherId, 'رسالة جديدة', 'لديك رسالة جديدة', 'INFO', actionUrl, 'messages');
     return message;
   },
 };
@@ -116,7 +139,33 @@ export const notificationsService = {
     return { ok: true };
   },
   async create(input: any) {
-    return prisma.notification.create({ data: input });
+    // Admin-created notifications default to the campaigns category and
+    // honour the recipient's preferences (offers/email toggles).
+    const category: string = input.category || 'campaigns';
+    const recipient = await prisma.user.findUnique({
+      where: { id: input.userId },
+      select: { notificationPrefs: true },
+    });
+    if (!recipient) throw notFound('المستخدم غير موجود');
+    if (!categoryAllowed(category, mergeNotifPrefs(recipient.notificationPrefs))) {
+      return { skipped: true, reason: 'PREFS_DISABLED', category };
+    }
+    const created = await prisma.notification.create({ data: { ...input, category } });
+    if (category === 'campaigns') {
+      const prefs = mergeNotifPrefs(recipient.notificationPrefs);
+      if (prefs.email) {
+        const full = await prisma.user.findUnique({ where: { id: input.userId }, select: { email: true } });
+        if (full) {
+          const { sendMail } = await import('../utils/mailer');
+          await sendMail(full.email, input.title, `<div dir="rtl" style="font-family:sans-serif"><h2>${input.title}</h2><p>${input.message}</p></div>`);
+        }
+      }
+    }
+    return created;
+  },
+  async unreadCount(userId: string) {
+    const unread = await prisma.notification.count({ where: { userId, isRead: false } });
+    return { unread };
   },
 };
 
