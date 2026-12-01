@@ -23,7 +23,7 @@ async function assertCanDevelop(caller: AuthUser) {
 }
 
 export const libraryService = {
-  async list(caller: AuthUser, query: { search?: string; muscleGroup?: string; all?: string }) {
+  async list(caller: AuthUser, query: { search?: string; muscleGroup?: string; all?: string; page?: string; limit?: string }) {
     const manager = await canDevelopLibrary(caller);
     const where: any = {};
     if (!manager || query.all !== '1') where.isActive = true;
@@ -33,16 +33,22 @@ export const libraryService = {
     const rows = await prisma.libraryExercise.findMany({
       where,
       orderBy: [{ muscleGroup: 'asc' }, { nameEn: 'asc' }],
-      take: 2000,
+      take: 5000,
     });
     const q = (query.search || '').trim().toLowerCase();
-    const items = (q
+    const filtered = q
       ? rows.filter(
           (r) => r.nameAr.toLowerCase().includes(q) || r.nameEn.toLowerCase().includes(q)
         )
-      : rows
-    ).slice(0, 500);
-    return { items, canManage: manager, total: items.length };
+      : rows;
+    // Real pagination: `total` is the true filtered count (never a capped
+    // slice length), and every row is reachable through page/limit.
+    const total = filtered.length;
+    const limit = Math.min(1000, Math.max(1, Number(query.limit) || 200));
+    const pages = Math.max(1, Math.ceil(total / limit));
+    const page = Math.min(pages, Math.max(1, Number(query.page) || 1));
+    const items = filtered.slice((page - 1) * limit, page * limit);
+    return { items, canManage: manager, total, page, limit, pages };
   },
 
   async create(caller: AuthUser, input: any) {

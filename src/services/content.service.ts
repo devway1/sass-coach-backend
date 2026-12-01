@@ -400,20 +400,41 @@ export const adminService = {
       }),
     ]);
 
-    // Monthly revenue series (last 6 months, confirmed payments only)
-    const monthlyRevenue: { month: string; revenue: number }[] = [];
+    // Monthly revenue series (last 6 months, confirmed payments only).
+    // Each payment is bucketed by the month it was CONFIRMED (confirmedAt),
+    // falling back to its creation month for legacy rows without a
+    // confirmation timestamp — revenue belongs to when it was confirmed,
+    // not when the pending record happened to be created. Buckets are UTC
+    // year-months so the series is identical on every host timezone, and
+    // the six buckets always sum to the confirmed total inside the window.
+    const monthKeys: string[] = [];
+    const monthLabels: string[] = [];
     for (let i = 5; i >= 0; i--) {
-      const start = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      const end = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
-      const agg = await prisma.payment.aggregate({
-        where: { status: 'CONFIRMED', createdAt: { gte: start, lt: end } },
-        _sum: { amount: true },
-      });
-      monthlyRevenue.push({
-        month: start.toLocaleDateString('ar-EG', { month: 'long' }),
-        revenue: agg._sum.amount || 0,
-      });
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+      monthKeys.push(`${d.getUTCFullYear()}-${d.getUTCMonth()}`);
+      monthLabels.push(d.toLocaleDateString('ar-EG', { month: 'long', timeZone: 'UTC' }));
     }
+    const windowStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5, 1));
+    const confirmedInWindow = await prisma.payment.findMany({
+      where: {
+        status: 'CONFIRMED',
+        OR: [
+          { confirmedAt: { gte: windowStart } },
+          { confirmedAt: null, createdAt: { gte: windowStart } },
+        ],
+      },
+      select: { amount: true, createdAt: true, confirmedAt: true },
+    });
+    const monthSums = new Map<string, number>();
+    for (const p of confirmedInWindow) {
+      const effective = p.confirmedAt ?? p.createdAt;
+      const key = `${effective.getUTCFullYear()}-${effective.getUTCMonth()}`;
+      monthSums.set(key, (monthSums.get(key) || 0) + p.amount);
+    }
+    const monthlyRevenue: { month: string; revenue: number }[] = monthKeys.map((key, idx) => ({
+      month: monthLabels[idx],
+      revenue: monthSums.get(key) || 0,
+    }));
 
     const packageDistribution = await prisma.subscription.groupBy({
       by: ['packageId'],

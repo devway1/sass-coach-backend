@@ -149,13 +149,17 @@ async function main() {
     {
       name: 'الاحترافية', slug: 'pro', price: 499, durationMonths: 1, sortOrder: 2,
       description: 'الأكثر شيوعاً - مثالية للنتائج السريعة',
-      features: ['نظام غذائي مخصص متكامل', 'برنامج تدريبي احترافي', 'متابعة أسبوعية', 'تحليل صور التقدم', 'مراسلة مباشرة مع المدرب', 'تعديلات غير محدودة', 'قياسات تفصيلية'],
+      // NOTE: 'weeklyFollowUp' is a machine-readable marker (not a display
+      // bullet) — the check-in gate reads it from features[]. This upsert
+      // overwrites features on every seed/deploy, so the marker MUST live
+      // here or every deploy silently disables weekly check-ins again.
+      features: ['نظام غذائي مخصص متكامل', 'برنامج تدريبي احترافي', 'متابعة أسبوعية', 'تحليل صور التقدم', 'مراسلة مباشرة مع المدرب', 'تعديلات غير محدودة', 'قياسات تفصيلية', 'weeklyFollowUp'],
       isPopular: true,
     },
     {
       name: 'النخبة', slug: 'elite', price: 799, durationMonths: 1, sortOrder: 3,
       description: 'للمحترفين والرياضيين الجادين',
-      features: ['كل مزايا الاحترافية', 'استشارات تغذية أسبوعية', 'برنامج تدريب متقدم', 'دعم 7 أيام 24 ساعة', 'مكالمات مرئية أسبوعية', 'تتبع الماكرو التفصيلي'],
+      features: ['كل مزايا الاحترافية', 'استشارات تغذية أسبوعية', 'برنامج تدريب متقدم', 'دعم 7 أيام 24 ساعة', 'مكالمات مرئية أسبوعية', 'تتبع الماكرو التفصيلي', 'weeklyFollowUp'],
       isPopular: false,
     },
   ];
