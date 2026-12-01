@@ -70,6 +70,7 @@ router.post('/achievements', authenticate, authorize(...ADMIN_ROLES), validate(a
 router.patch('/achievements/:id', authenticate, authorize(...ADMIN_ROLES), validate(achievementPatchSchema), asyncHandler(achievementsController.update));
 router.delete('/achievements/:id', authenticate, authorize(...ADMIN_ROLES), asyncHandler(achievementsController.remove));
 router.post('/achievements/:id/award', authenticate, authorize(...STAFF_ROLES), validate(awardAchievementSchema), asyncHandler(achievementsController.award));
+router.get('/achievements/trainee/:traineeId', authenticate, authorize(...STAFF_ROLES), asyncHandler(achievementsController.forTrainee));
 
 // Platform settings
 router.get('/settings', asyncHandler(settingsController.getAll));

@@ -116,11 +116,29 @@ export const achievementsService = {
     });
   },
   async award(traineeId: string, achievementId: string) {
+    // A missing trainee/achievement used to surface as a 500 (Prisma FK
+    // failure inside the upsert) — validate first for a clean 404.
+    const [trainee, achievement] = await Promise.all([
+      prisma.user.findUnique({ where: { id: traineeId }, select: { id: true, role: true } }),
+      prisma.achievement.findUnique({ where: { id: achievementId }, select: { id: true } }),
+    ]);
+    if (!trainee || trainee.role !== 'TRAINEE') throw notFound('المتدرب غير موجود');
+    if (!achievement) throw notFound('الإنجاز غير موجود');
     return prisma.traineeAchievement.upsert({
       where: { traineeId_achievementId: { traineeId, achievementId } },
       create: { traineeId, achievementId },
       update: {},
       include: { achievement: true },
+    });
+  },
+  /** Earned achievements of one trainee, for staff (coach/admin) views. */
+  async forTrainee(traineeId: string) {
+    const trainee = await prisma.user.findUnique({ where: { id: traineeId }, select: { id: true, role: true } });
+    if (!trainee || trainee.role !== 'TRAINEE') throw notFound('المتدرب غير موجود');
+    return prisma.traineeAchievement.findMany({
+      where: { traineeId },
+      include: { achievement: true },
+      orderBy: { earnedAt: 'desc' },
     });
   },
 };
