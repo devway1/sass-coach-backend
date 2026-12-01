@@ -10,20 +10,30 @@ import {
   signRefreshToken,
   verifyRefreshToken,
 } from '../utils/crypto';
-import { badRequest, conflict, notFound, unauthorized } from '../utils/errors';
+import { badRequest, conflict, forbidden, notFound, unauthorized } from '../utils/errors';
 import { toPublicUser } from '../utils/helpers';
 import { mergeNotifPrefs } from '../utils/profile';
-import { sendMail, passwordResetEmail, welcomeEmail } from '../utils/mailer';
+import { sendMail, passwordResetEmail, welcomeEmail, verifyEmailMail, otpEmail } from '../utils/mailer';
+import { getBoolSetting, getSetting } from '../utils/settings';
+import { logActivity } from '../utils/activity';
 import { logger } from '../utils/logger';
 
 const REFRESH_COOKIE = 'sass_refresh';
 
-function setRefreshCookie(res: Response, token: string) {
+/** Session lifetime: the admin security tab's «عمر الجلسة» (hours) wins;
+ *  otherwise the REFRESH_TOKEN_DAYS env default applies. */
+async function sessionLifetimeMs(): Promise<number> {
+  const hours = Number(await getSetting('sessionLifetimeHours', 0)) || 0;
+  if (hours > 0) return hours * 60 * 60 * 1000;
+  return config.jwt.refreshDays * 24 * 60 * 60 * 1000;
+}
+
+async function setRefreshCookie(res: Response, token: string) {
   res.cookie(REFRESH_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
     secure: config.nodeEnv === 'production',
-    maxAge: config.jwt.refreshDays * 24 * 60 * 60 * 1000,
+    maxAge: await sessionLifetimeMs(),
     path: '/api/auth',
   });
 }
@@ -31,19 +41,29 @@ function setRefreshCookie(res: Response, token: string) {
 async function issueTokens(user: { id: string; email: string; role: any }, res: Response) {
   const jti = randomToken(16);
   const refreshToken = signRefreshToken({ sub: user.id, jti });
-  const expiresAt = new Date(Date.now() + config.jwt.refreshDays * 24 * 60 * 60 * 1000);
+  const expiresAt = new Date(Date.now() + (await sessionLifetimeMs()));
   await prisma.refreshToken.create({
     data: { userId: user.id, tokenHash: sha256(refreshToken), expiresAt },
   });
-  setRefreshCookie(res, refreshToken);
+  await setRefreshCookie(res, refreshToken);
   const accessToken = signAccessToken({ sub: user.id, email: user.email, role: user.role });
   return { accessToken, refreshToken };
 }
 
 export const authService = {
   async register(input: any, res: Response) {
+    // «السماح بتسجيل عملاء جدد» (admin settings → users tab) gates this.
+    if (!(await getBoolSetting('registrationEnabled', true))) {
+      throw forbidden('التسجيل مغلق حالياً من إدارة المنصة');
+    }
     const existing = await prisma.user.findUnique({ where: { email: input.email } });
     if (existing) throw conflict('هذا البريد الإلكتروني مسجل من قبل');
+
+    // «طلب تأكيد البريد الإلكتروني»: when ON, the account starts unverified,
+    // a confirmation link is emailed, and NO session is issued until the
+    // address is confirmed. When OFF, accounts are verified at creation.
+    const verificationRequired = await getBoolSetting('emailVerificationRequired', false);
+    const verifyToken = verificationRequired ? randomToken(32) : null;
 
     const passwordHash = await hashPassword(input.password);
     const {
@@ -61,6 +81,10 @@ export const authService = {
         phone: userFields.phone,
         passwordHash,
         role: 'TRAINEE',
+        emailVerified: !verificationRequired,
+        ...(verifyToken
+          ? { verifyTokenHash: sha256(verifyToken), verifyTokenExpiry: new Date(Date.now() + 24 * 60 * 60 * 1000) }
+          : {}),
         traineeProfile: {
           create: {
             age, gender, country, city, currentWeight, targetWeight, height, bodyFatPercentage,
@@ -91,10 +115,32 @@ export const authService = {
       }
     }
 
+    if (verificationRequired && verifyToken) {
+      const link = `${config.appUrl}/auth/verify-email?token=${verifyToken}`;
+      const mail = verifyEmailMail(user.fullName, link);
+      await sendMail(user.email, mail.subject, mail.html);
+      if (config.nodeEnv !== 'production') logger.info(`[dev] verify link for ${user.email}: ${link}`);
+      return { requiresVerification: true, email: user.email };
+    }
+
     const mail = welcomeEmail(user.fullName);
     await sendMail(user.email, mail.subject, mail.html);
     const tokens = await issueTokens(user, res);
     return { user: toPublicUser(user), profile: user.traineeProfile, ...tokens };
+  },
+
+  async verifyEmail(token: string) {
+    const user = await prisma.user.findFirst({
+      where: { verifyTokenHash: sha256(token), verifyTokenExpiry: { gt: new Date() } },
+    });
+    if (!user) throw badRequest('رابط التأكيد غير صالح أو منتهي الصلاحية');
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { emailVerified: true, verifyTokenHash: null, verifyTokenExpiry: null },
+    });
+    const mail = welcomeEmail(user.fullName);
+    await sendMail(user.email, mail.subject, mail.html);
+    return { verified: true };
   },
 
   async login(email: string, password: string, res: Response) {
@@ -106,7 +152,51 @@ export const authService = {
       throw unauthorized('البريد الإلكتروني أو كلمة المرور غير صحيحة');
     }
     if (!user.isActive) throw unauthorized('هذا الحساب معطّل، تواصل مع الإدارة');
+    // Email-confirmation gate (only bites accounts created while the
+    // setting was ON — enabling it grandfathers existing accounts).
+    if ((await getBoolSetting('emailVerificationRequired', false)) && !user.emailVerified) {
+      throw forbidden('حسابك غير مؤكد بعد — فعّل بريدك الإلكتروني من رابط التأكيد المرسل إليك ثم سجّل الدخول');
+    }
+    // «مصادقة ثنائية» for admin accounts: email a one-time code; the
+    // session is issued only after POST /auth/verify-otp succeeds.
+    const isAdminRole = user.role === 'ADMIN' || user.role === 'SUPER_ADMIN';
+    if (isAdminRole && (await getBoolSetting('adminTwoFactor', false))) {
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { otpHash: sha256(`${user.id}:${code}`), otpExpiry: new Date(Date.now() + 10 * 60 * 1000) },
+      });
+      const mail = otpEmail(user.fullName, code);
+      await sendMail(user.email, mail.subject, mail.html);
+      if (config.nodeEnv !== 'production') logger.info(`[dev] login OTP for ${user.email}: ${code}`);
+      return { requiresOtp: true, userId: user.id, email: user.email };
+    }
     await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
+    await logActivity({ id: user.id, fullName: user.fullName }, 'auth.login');
+    const tokens = await issueTokens(user, res);
+    return {
+      user: toPublicUser(user),
+      profile: user.traineeProfile ?? user.coachProfile ?? null,
+      ...tokens,
+    };
+  },
+
+  async verifyOtp(userId: string, code: string, res: Response) {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      include: { traineeProfile: true, coachProfile: true },
+    });
+    if (!user || !user.otpHash || !user.otpExpiry || user.otpExpiry < new Date()) {
+      throw badRequest('انتهت صلاحية رمز التحقق — سجّل الدخول من جديد لطلب رمز آخر');
+    }
+    if (sha256(`${user.id}:${String(code).trim()}`) !== user.otpHash) {
+      throw badRequest('رمز التحقق غير صحيح');
+    }
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { otpHash: null, otpExpiry: null, lastLoginAt: new Date() },
+    });
+    await logActivity({ id: user.id, fullName: user.fullName }, 'auth.login.otp');
     const tokens = await issueTokens(user, res);
     return {
       user: toPublicUser(user),

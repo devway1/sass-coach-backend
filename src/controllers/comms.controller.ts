@@ -15,6 +15,8 @@ export const notificationsController = {
   list: async (req: Request, res: Response) => ok(res, await notificationsService.list(req.user!.id)),
   unreadCount: async (req: Request, res: Response) => ok(res, await notificationsService.unreadCount(req.user!.id)),
   create: async (req: Request, res: Response) => created(res, await notificationsService.create(req.body)),
+  broadcast: async (req: Request, res: Response) => created(res, await notificationsService.broadcast(req.body)),
+  remove: async (req: Request, res: Response) => ok(res, await notificationsService.remove(req.user!, req.params.id)),
   markRead: async (req: Request, res: Response) =>
     ok(res, await notificationsService.markRead(req.user!.id, req.params.id)),
   markAllRead: async (req: Request, res: Response) => ok(res, await notificationsService.markAllRead(req.user!.id)),

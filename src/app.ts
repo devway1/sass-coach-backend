@@ -15,6 +15,30 @@ import plansRoutes from './routes/plans.routes';
 import uploadsRoutes from './routes/uploads.routes';
 import usersRoutes from './routes/users.routes';
 import { uploadDir } from './utils/upload';
+import { getBoolSetting } from './utils/settings';
+import { verifyAccessToken } from './utils/crypto';
+
+/** «وضع الصيانة» (admin settings → general tab): while ON, the API refuses
+ *  everyone except admins — public visitors and signed-in non-admin users
+ *  alike. Login + the public settings stay reachable so the owner can get
+ *  in and switch it back off. */
+const MAINTENANCE_OPEN_PATHS = ['/api/health', '/api/settings/public', '/api/auth/login', '/api/auth/verify-otp', '/api/docs', '/api/openapi.json'];
+async function maintenanceGate(req: express.Request, res: express.Response, next: express.NextFunction) {
+  try {
+    if (req.path.startsWith('/uploads') || MAINTENANCE_OPEN_PATHS.some((p) => req.path.startsWith(p))) return next();
+    if (!(await getBoolSetting('maintenanceMode', false))) return next();
+    const header = req.headers.authorization;
+    if (header?.startsWith('Bearer ')) {
+      try {
+        const payload = verifyAccessToken(header.slice(7));
+        if (payload.role === 'ADMIN' || payload.role === 'SUPER_ADMIN') return next();
+      } catch { /* fall through to 503 */ }
+    }
+    return res.status(503).json({ success: false, error: 'المنصة في وضع الصيانة حالياً — نعمل على تحسينها، حاول مرة أخرى قريباً' });
+  } catch {
+    return next();
+  }
+}
 
 export function createApp() {
   const app = express();
@@ -76,6 +100,8 @@ export function createApp() {
 
   app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec as any));
   app.get('/api/openapi.json', (_req, res) => res.json(openApiSpec));
+
+  app.use(maintenanceGate);
 
   app.use('/api/auth', authRoutes);
   app.use('/api', usersRoutes);

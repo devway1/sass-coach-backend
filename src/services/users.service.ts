@@ -4,7 +4,17 @@ import { conflict, forbidden, notFound } from '../utils/errors';
 import { AuthUser } from '../utils/types';
 import { assertTraineeAccess, getUserOr404, pageResult, paginate, toPublicUser } from '../utils/helpers';
 import { profileCompleteness } from '../utils/profile';
+import { getBoolSetting } from '../utils/settings';
+import { logActivity } from '../utils/activity';
 import { ListQuery } from '../validators/schemas';
+
+const TRAINEE_PROFILE_FIELDS = [
+  'age', 'gender', 'country', 'city', 'currentWeight', 'targetWeight', 'height',
+  'bodyFatPercentage', 'goal', 'activityLevel', 'chronicDiseases', 'injuries',
+  'surgeries', 'medications', 'foodAllergies', 'workplace', 'sleepHours',
+  'mealsPerDay', 'waterLiters', 'stressLevel', 'currentlyTraining',
+  'trainingYears', 'trainingLocation', 'availableEquipment',
+] as const;
 
 export const usersService = {
   async list(query: ListQuery) {
@@ -44,11 +54,16 @@ export const usersService = {
     return { ...toPublicUser(user), traineeProfile: user.traineeProfile, coachProfile: user.coachProfile };
   },
 
-  async create(input: any) {
+  async create(input: any, actor?: AuthUser | null) {
     const existing = await prisma.user.findUnique({ where: { email: input.email } });
     if (existing) throw conflict('هذا البريد الإلكتروني مسجل من قبل');
-    const passwordHash = await hashPassword(input.password);
     const role = input.role || 'TRAINEE';
+    // «السماح بإضافة مدربين جدد» (admin settings → users tab): while OFF,
+    // coach onboarding is closed platform-wide, including this endpoint.
+    if (role === 'COACH' && !(await getBoolSetting('coachCreationEnabled', true))) {
+      throw forbidden('إضافة مدربين جدد موقوفة حالياً من إعدادات المنصة');
+    }
+    const passwordHash = await hashPassword(input.password);
     const user = await prisma.user.create({
       data: {
         email: input.email, fullName: input.fullName, phone: input.phone, passwordHash, role,
@@ -89,6 +104,9 @@ export const usersService = {
       },
       include: { traineeProfile: true, coachProfile: true },
     });
+    if (actor) {
+      await logActivity({ id: actor.id, fullName: (actor as any).fullName ?? null }, 'user.create', { userId: user.id, role });
+    }
     return { ...toPublicUser(user), traineeProfile: user.traineeProfile, coachProfile: user.coachProfile };
   },
 
@@ -106,19 +124,37 @@ export const usersService = {
       where: { id }, data,
       include: { traineeProfile: true, coachProfile: true },
     });
-    if (input.coachId !== undefined && user.traineeProfile) {
-      await prisma.traineeProfile.update({
+    // Trainee profile fields (incl. lifestyle) persist through the same call.
+    const profileData: Record<string, unknown> = {};
+    for (const f of TRAINEE_PROFILE_FIELDS) {
+      if (input[f] !== undefined) profileData[f] = input[f];
+    }
+    if (input.coachId !== undefined) profileData.coachId = input.coachId;
+    let traineeProfile = user.traineeProfile;
+    if (Object.keys(profileData).length > 0 && user.role === 'TRAINEE') {
+      traineeProfile = await prisma.traineeProfile.upsert({
         where: { userId: id },
-        data: { coachId: input.coachId },
+        create: { userId: id, ...(profileData as any) },
+        update: profileData as any,
       });
     }
-    return { ...toPublicUser(user), traineeProfile: user.traineeProfile, coachProfile: user.coachProfile };
+    await logActivity(
+      { id: caller.id, fullName: (caller as any).fullName ?? null },
+      'user.update',
+      { userId: id, fields: Object.keys({ ...data, ...profileData }) },
+    );
+    return { ...toPublicUser(user), traineeProfile, coachProfile: user.coachProfile };
   },
 
   async remove(caller: AuthUser, id: string) {
     if (caller.id === id) throw forbidden('لا يمكنك حذف حسابك');
     await getUserOr404(id);
     await prisma.user.delete({ where: { id } });
+    await logActivity(
+      { id: caller.id, fullName: (caller as any).fullName ?? null },
+      'user.delete',
+      { userId: id },
+    );
     return { deleted: true };
   },
 };

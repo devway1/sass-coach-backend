@@ -3,6 +3,7 @@ import { addMonths, calcDiscount, slugify } from '../utils/calc';
 import { badRequest, conflict, notFound } from '../utils/errors';
 import { AuthUser } from '../utils/types';
 import { isAdmin, notify, pageResult, paginate } from '../utils/helpers';
+import { logActivity } from '../utils/activity';
 import { ListQuery } from '../validators/schemas';
 
 export const packagesService = {
@@ -284,6 +285,7 @@ export const paymentsService = {
       }
       await notify(payment.traineeId, 'تم تفعيل اشتراكك', 'تم تأكيد الدفع وتفعيل اشتراكك بنجاح', 'SUCCESS', '/dashboard/subscription', 'payment');
     }
+    await logActivity({ id: caller.id, fullName: (caller as any).fullName ?? null }, 'payment.confirm', { paymentId, amount: payment.amount });
     return updated;
   },
 
@@ -335,6 +337,7 @@ export const paymentsService = {
       '/dashboard/subscription',
       'payment'
     );
+    await logActivity({ id: caller.id, fullName: (caller as any).fullName ?? null }, 'payment.reject', { paymentId, amount: payment.amount });
     return updated;
   },
 };

@@ -7,7 +7,7 @@ import { ListQuery } from '../validators/schemas';
 export const usersController = {
   list: async (req: Request, res: Response) => ok(res, await usersService.list(req.query as unknown as ListQuery)),
   getById: async (req: Request, res: Response) => ok(res, await usersService.getById(req.user!, req.params.id)),
-  create: async (req: Request, res: Response) => created(res, await usersService.create(req.body)),
+  create: async (req: Request, res: Response) => created(res, await usersService.create(req.body, req.user ?? null)),
   update: async (req: Request, res: Response) => ok(res, await usersService.update(req.user!, req.params.id, req.body)),
   remove: async (req: Request, res: Response) => ok(res, await usersService.remove(req.user!, req.params.id)),
 };

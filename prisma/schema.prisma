@@ -96,8 +96,11 @@ model User {
   isActive         Boolean   @default(true)
   emailVerified    Boolean   @default(false)
   verifyTokenHash  String?
+  verifyTokenExpiry DateTime?
   resetTokenHash   String?
   resetTokenExpiry DateTime?
+  otpHash          String?
+  otpExpiry        DateTime?
   lastLoginAt      DateTime?
   lastSeenAt       DateTime?
   notificationPrefs Json?
@@ -582,4 +585,17 @@ model PlatformSetting {
   key       String   @unique
   value     Json
   updatedAt DateTime @updatedAt
+}
+
+/** Security activity log — rows are written only while the «تسجيل الأنشطة»
+ *  setting (activityLogging) is enabled in the admin security tab. */
+model ActivityLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actorName String?
+  action    String
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }

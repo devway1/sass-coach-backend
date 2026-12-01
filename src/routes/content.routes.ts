@@ -18,6 +18,7 @@ import {
   awardAchievementSchema,
   blogPostPatchSchema,
   blogPostSchema,
+  broadcastNotificationSchema,
   contactMessageSchema,
   conversationSchema,
   listQuerySchema,
@@ -41,8 +42,10 @@ router.get('/notifications', authenticate, asyncHandler(notificationsController.
 router.get('/notifications/mine', authenticate, asyncHandler(notificationsController.list));
 router.get('/notifications/unread-count', authenticate, asyncHandler(notificationsController.unreadCount));
 router.post('/notifications', authenticate, authorize(...ADMIN_ROLES), validate(notificationSchema), asyncHandler(notificationsController.create));
+router.post('/notifications/broadcast', authenticate, authorize(...ADMIN_ROLES), validate(broadcastNotificationSchema), asyncHandler(notificationsController.broadcast));
 router.post('/notifications/read-all', authenticate, asyncHandler(notificationsController.markAllRead));
 router.patch('/notifications/:id/read', authenticate, asyncHandler(notificationsController.markRead));
+router.delete('/notifications/:id', authenticate, asyncHandler(notificationsController.remove));
 
 // Contact messages
 router.post('/contact', validate(contactMessageSchema), asyncHandler(contactController.create));
@@ -75,16 +78,18 @@ router.post('/achievements/:id/award', authenticate, authorize(...STAFF_ROLES), 
 router.get('/achievements/trainee/:traineeId', authenticate, authorize(...STAFF_ROLES), asyncHandler(achievementsController.forTrainee));
 
 // Platform settings
-router.get('/settings', asyncHandler(settingsController.getAll));
+router.get('/settings', optionalAuth, asyncHandler(settingsController.getAll));
 router.get('/settings/public', asyncHandler(settingsController.getPublic));
-router.get('/settings/:key', asyncHandler(settingsController.get));
+router.get('/settings/:key', optionalAuth, asyncHandler(settingsController.get));
 router.put('/settings', authenticate, authorize(...ADMIN_ROLES), validate(settingsSchema), asyncHandler(settingsController.setMany));
+router.post('/settings/test-email', authenticate, authorize(...ADMIN_ROLES), asyncHandler(settingsController.testEmail));
 
 // Public platform stats (no auth — real counters for marketing pages)
 router.get('/stats', asyncHandler(platformController.publicStats));
 
 // Admin & coach analytics
 router.get('/admin/stats', authenticate, authorize(...ADMIN_ROLES), asyncHandler(adminController.stats));
+router.get('/admin/activity-log', authenticate, authorize(...ADMIN_ROLES), asyncHandler(adminController.activityLog));
 router.get('/admin/coaches/performance', authenticate, authorize(...ADMIN_ROLES), asyncHandler(adminController.coachesPerformance));
 router.get('/coach/analytics', authenticate, authorize('COACH'), asyncHandler(adminController.coachAnalytics));
 router.get('/coach/revenue', authenticate, authorize('COACH'), asyncHandler(adminController.coachRevenue));

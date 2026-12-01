@@ -46,6 +46,13 @@ export const loginSchema = z.object({
   password: z.string().min(1),
 });
 
+export const verifyEmailSchema = z.object({ token: z.string().min(10) });
+
+export const verifyOtpSchema = z.object({
+  userId: z.string().min(1),
+  code: z.string().min(4).max(10),
+});
+
 export const refreshSchema = z.object({ refreshToken: z.string().optional() }).passthrough();
 
 export const forgotPasswordSchema = z.object({ email: z.string().email() });
@@ -116,6 +123,32 @@ export const adminUpdateUserSchema = z.object({
   role: z.enum(ROLES).optional(),
   isActive: z.boolean().optional(),
   coachId: optionalString.nullable(),
+  // Trainee profile fields (incl. lifestyle) — persisted via a profile upsert
+  // in usersService.update so the admin clients edit dialog is fully real.
+  age: optionalNumber,
+  gender: z.enum(GENDERS).optional(),
+  country: optionalString,
+  city: optionalString,
+  currentWeight: optionalNumber,
+  targetWeight: optionalNumber,
+  height: optionalNumber,
+  bodyFatPercentage: optionalNumber,
+  goal: z.enum(GOALS).optional(),
+  activityLevel: z.enum(ACTIVITY).optional(),
+  chronicDiseases: optionalString,
+  injuries: optionalString,
+  surgeries: optionalString,
+  medications: optionalString,
+  foodAllergies: optionalString,
+  workplace: optionalString,
+  sleepHours: optionalNumber,
+  mealsPerDay: z.coerce.number().int().optional(),
+  waterLiters: optionalNumber,
+  stressLevel: optionalString,
+  currentlyTraining: z.boolean().optional(),
+  trainingYears: optionalNumber,
+  trainingLocation: optionalString,
+  availableEquipment: z.array(z.string()).optional(),
 });
 
 export const coachProfileSchema = z.object({
@@ -348,6 +381,18 @@ export const awardAchievementSchema = z.object({ traineeId: z.string().min(1) })
 
 export const notificationSchema = z.object({
   userId: z.string().min(1),
+  title: z.string().min(1),
+  message: z.string().min(1),
+  type: z.enum(['INFO', 'SUCCESS', 'WARNING', 'ERROR']).default('INFO'),
+  category: z
+    .enum(['system', 'payment', 'messages', 'achievements', 'campaigns', 'workout', 'nutrition', 'weekly_report'])
+    .default('campaigns'),
+  actionUrl: optionalString,
+});
+
+export const broadcastNotificationSchema = z.object({
+  audience: z.enum(['all', 'trainees', 'coaches', 'user']),
+  userId: optionalString,
   title: z.string().min(1),
   message: z.string().min(1),
   type: z.enum(['INFO', 'SUCCESS', 'WARNING', 'ERROR']).default('INFO'),

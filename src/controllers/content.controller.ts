@@ -36,10 +36,23 @@ export const achievementsController = {
 };
 
 export const settingsController = {
-  getAll: async (_req: Request, res: Response) => ok(res, await settingsService.getAll()),
+  getAll: async (req: Request, res: Response) => ok(res, await settingsService.getAll((req as any).user ?? null)),
   getPublic: async (_req: Request, res: Response) => ok(res, await settingsService.getPublic()),
-  get: async (req: Request, res: Response) => ok(res, await settingsService.get(req.params.key)),
-  setMany: async (req: Request, res: Response) => ok(res, await settingsService.setMany(req.body)),
+  get: async (req: Request, res: Response) => ok(res, await settingsService.get(req.params.key, (req as any).user ?? null)),
+  setMany: async (req: Request, res: Response) => ok(res, await settingsService.setMany(req.body, req.user ?? null)),
+  /** Sends a real test email to the signed-in admin through the CURRENT
+   *  mailer resolution (settings SMTP → env → console) so the «البريد» tab
+   *  can prove its configuration end-to-end. */
+  testEmail: async (req: Request, res: Response) => {
+    const { sendMail, mailerStatus } = await import('../utils/mailer');
+    const status = await mailerStatus();
+    const result = await sendMail(
+      req.user!.email,
+      'بريد تجريبي — SASS-Coach',
+      '<div dir="rtl" style="font-family:sans-serif"><h2>تم إعداد البريد بنجاح</h2><p>هذه رسالة تجريبية من إعدادات منصة SASS-Coach للتأكد أن قناة الإرسال تعمل.</p></div>',
+    );
+    return ok(res, { ...result, configured: status.configured, host: (status as any).host ?? null });
+  },
 };
 
 export const platformController = {
@@ -51,4 +64,10 @@ export const adminController = {
   coachAnalytics: async (req: Request, res: Response) => ok(res, await adminService.coachAnalytics(req.user!)),
   coachRevenue: async (req: Request, res: Response) => ok(res, await adminService.coachRevenue(req.user!)),
   coachesPerformance: async (_req: Request, res: Response) => ok(res, await adminService.coachesPerformance()),
+  /** Latest security activity-log rows for the admin security tab. */
+  activityLog: async (_req: Request, res: Response) => {
+    const { prisma } = await import('../config/prisma');
+    const items = await prisma.activityLog.findMany({ orderBy: { createdAt: 'desc' }, take: 30 });
+    return ok(res, { items });
+  },
 };

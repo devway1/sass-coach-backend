@@ -269,14 +269,32 @@ export const achievementsService = {
   },
 };
 
-/** Keys safe to expose publicly (owner payment numbers for the subscription page). */
-export const PUBLIC_SETTING_KEYS = ['payment_vodafone_number', 'payment_instapay_number'];
+/** Keys safe to expose publicly: owner payment numbers (subscription page)
+ *  + the general platform identity/contact values the public footer and
+ *  contact page render + the public behaviour flags those pages honour. */
+export const PUBLIC_SETTING_KEYS = [
+  'payment_vodafone_number', 'payment_instapay_number',
+  'siteName', 'platformName', 'supportEmail', 'supportPhone', 'phone',
+  'city', 'address', 'description', 'platformDescription',
+  'maintenanceMode', 'registrationEnabled',
+];
+
+/** Keys that must never leave the server in a settings response. */
+const SECRET_SETTING_KEYS = ['smtp_pass'];
 
 export const settingsService = {
-  async getAll() {
+  /** Full map for admins (secrets masked); the public subset for everyone
+   *  else — GET /settings used to return everything to anonymous callers. */
+  async getAll(caller?: AuthUser | null) {
+    const isAdminCaller = !!caller && (caller.role === 'ADMIN' || caller.role === 'SUPER_ADMIN');
+    if (!isAdminCaller) return this.getPublic();
     const rows = await prisma.platformSetting.findMany();
     const out: Record<string, unknown> = {};
     for (const r of rows) out[r.key] = r.value;
+    if (typeof out.smtp_pass === 'string' && out.smtp_pass) {
+      out.smtp_pass_set = true;
+      out.smtp_pass = '';
+    }
     return out;
   },
   /** Public subset: ONLY the whitelisted keys above — never the full settings map. */
@@ -287,19 +305,45 @@ export const settingsService = {
     for (const r of rows) out[r.key] = r.value;
     return out;
   },
-  async get(key: string) {
+  async get(key: string, caller?: AuthUser | null) {
+    const isAdminCaller = !!caller && (caller.role === 'ADMIN' || caller.role === 'SUPER_ADMIN');
+    if (!isAdminCaller && !PUBLIC_SETTING_KEYS.includes(key)) return { key, value: null };
+    if (SECRET_SETTING_KEYS.includes(key)) return { key, value: null };
     const row = await prisma.platformSetting.findUnique({ where: { key } });
     return row ? { key: row.key, value: row.value } : { key, value: null };
   },
-  async setMany(values: Record<string, unknown>) {
-    for (const [key, value] of Object.entries(values)) {
+  async setMany(values: Record<string, unknown>, actor?: AuthUser | null) {
+    // Turning «طلب تأكيد البريد» ON applies to NEW registrations only:
+    // existing accounts are grandfathered as verified so nobody is locked out.
+    if (values.emailVerificationRequired === true || values.emailVerificationRequired === 'true') {
+      const prev = await prisma.platformSetting.findUnique({ where: { key: 'emailVerificationRequired' } });
+      if (prev?.value !== true && prev?.value !== 'true') {
+        await prisma.user.updateMany({ where: { emailVerified: false }, data: { emailVerified: true } });
+      }
+    }
+    // An empty smtp_pass in the payload means "keep the stored one" (the GET
+    // masks it), so only overwrite when a real value was typed.
+    const entries = Object.entries(values).filter(
+      ([k, v]) => !(k === 'smtp_pass' && (v === '' || v === null || v === undefined)),
+    );
+    for (const [key, value] of entries) {
       await prisma.platformSetting.upsert({
         where: { key },
         create: { key, value: value as any },
         update: { value: value as any },
       });
     }
-    return this.getAll();
+    const { invalidateSettingsCache } = await import('../utils/settings');
+    invalidateSettingsCache();
+    if (actor) {
+      const { logActivity } = await import('../utils/activity');
+      await logActivity(
+        { id: actor.id, fullName: (actor as any).fullName ?? null },
+        'settings.update',
+        { keys: entries.map(([k]) => k) },
+      );
+    }
+    return this.getAll(actor);
   },
 };
 

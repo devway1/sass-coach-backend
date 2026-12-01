@@ -167,6 +167,38 @@ export const notificationsService = {
     const unread = await prisma.notification.count({ where: { userId, isRead: false } });
     return { unread };
   },
+  /** Campaign composer: one call, server-side fan-out through create() so
+   *  every recipient's notification preferences gate delivery per category. */
+  async broadcast(input: any) {
+    const where: any = { isActive: true };
+    if (input.audience === 'trainees') where.role = 'TRAINEE';
+    else if (input.audience === 'coaches') where.role = 'COACH';
+    else if (input.audience === 'user') where.id = input.userId;
+    const recipients = await prisma.user.findMany({ where, select: { id: true } });
+    let sent = 0;
+    let skipped = 0;
+    for (const r of recipients) {
+      const result: any = await this.create({
+        userId: r.id,
+        title: input.title,
+        message: input.message,
+        type: input.type || 'INFO',
+        category: input.category || 'campaigns',
+        actionUrl: input.actionUrl,
+      });
+      if (result?.skipped) skipped++;
+      else sent++;
+    }
+    return { total: recipients.length, sent, skipped };
+  },
+  /** Delete a notification — its owner, or an admin cleaning the feed. */
+  async remove(caller: AuthUser, id: string) {
+    const n = await prisma.notification.findUnique({ where: { id } });
+    if (!n) throw notFound('الإشعار غير موجود');
+    if (n.userId !== caller.id && !isAdmin(caller)) throw forbidden();
+    await prisma.notification.delete({ where: { id } });
+    return { deleted: true };
+  },
 };
 
 export const contactService = {

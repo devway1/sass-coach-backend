@@ -14,6 +14,8 @@ import {
   registerSchema,
   resetPasswordSchema,
   updateMeSchema,
+  verifyEmailSchema,
+  verifyOtpSchema,
 } from '../validators/schemas';
 
 const router = Router();
@@ -28,6 +30,8 @@ const authLimiter = rateLimit({
 
 router.post('/register', authLimiter, validate(registerSchema), asyncHandler(authController.register));
 router.post('/login', authLimiter, validate(loginSchema), asyncHandler(authController.login));
+router.post('/verify-email', authLimiter, validate(verifyEmailSchema), asyncHandler(authController.verifyEmail));
+router.post('/verify-otp', authLimiter, validate(verifyOtpSchema), asyncHandler(authController.verifyOtp));
 router.post('/refresh', validate(refreshSchema), asyncHandler(authController.refresh));
 router.post('/logout', asyncHandler(authController.logout));
 router.post('/forgot-password', authLimiter, validate(forgotPasswordSchema), asyncHandler(authController.forgotPassword));

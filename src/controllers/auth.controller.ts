@@ -7,6 +7,9 @@ import { prisma } from '../config/prisma';
 export const authController = {
   register: async (req: Request, res: Response) => created(res, await authService.register(req.body, res)),
   login: async (req: Request, res: Response) => ok(res, await authService.login(req.body.email, req.body.password, res)),
+  verifyEmail: async (req: Request, res: Response) => ok(res, await authService.verifyEmail(req.body.token)),
+  verifyOtp: async (req: Request, res: Response) =>
+    ok(res, await authService.verifyOtp(req.body.userId, req.body.code, res)),
   refresh: async (req: Request, res: Response) => ok(res, await authService.refresh(req, res)),
   logout: async (req: Request, res: Response) => ok(res, await authService.logout(req, res)),
   forgotPassword: async (req: Request, res: Response) => ok(res, await authService.forgotPassword(req.body.email)),
