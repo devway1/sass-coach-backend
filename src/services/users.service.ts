@@ -133,6 +133,33 @@ export const coachesService = {
     return coaches.map((c) => ({ ...toPublicUser(c), coachProfile: c.coachProfile }));
   },
 
+  /** Public coach detail for the coach-choice details page (spec item 15). */
+  async getPublicById(coachId: string) {
+    const coach = await prisma.user.findUnique({
+      where: { id: coachId },
+      include: { coachProfile: true },
+    });
+    if (!coach || coach.role !== 'COACH' || !coach.isActive) throw notFound('المدرب غير موجود');
+    const traineesCount = await prisma.traineeProfile.count({ where: { coachId } });
+    return { ...toPublicUser(coach), coachProfile: coach.coachProfile, traineesCount };
+  },
+
+  /**
+   * Published success stories of trainees assigned to this coach — the only
+   * «people he trained» a choosing trainee may see (spec item 15).
+   */
+  async publicStories(coachId: string) {
+    const coach = await prisma.user.findUnique({ where: { id: coachId }, select: { id: true, role: true } });
+    if (!coach || coach.role !== 'COACH') throw notFound('المدرب غير موجود');
+    const profiles = await prisma.traineeProfile.findMany({ where: { coachId }, select: { userId: true } });
+    const ids = profiles.map((p) => p.userId);
+    if (!ids.length) return [];
+    return prisma.successStory.findMany({
+      where: { isPublished: true, traineeId: { in: ids } },
+      orderBy: [{ isFeatured: 'desc' }, { createdAt: 'desc' }],
+    });
+  },
+
   async updateProfile(coachId: string, input: any) {
     const data: any = { ...input };
     const profile = await prisma.coachProfile.upsert({

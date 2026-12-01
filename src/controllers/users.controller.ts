@@ -14,6 +14,8 @@ export const usersController = {
 
 export const coachesController = {
   listPublic: async (_req: Request, res: Response) => ok(res, await coachesService.listPublic()),
+  getPublic: async (req: Request, res: Response) => ok(res, await coachesService.getPublicById(req.params.id)),
+  publicStories: async (req: Request, res: Response) => ok(res, await coachesService.publicStories(req.params.id)),
   updateMyProfile: async (req: Request, res: Response) => {
     // A coach must never grant himself the «تطوير المكتبة» permission.
     const { canDevelopLibrary: _stripped, ...safe } = req.body || {};

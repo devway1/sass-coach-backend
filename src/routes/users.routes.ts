@@ -23,6 +23,8 @@ router.delete('/users/:id', authenticate, authorize('SUPER_ADMIN', 'ADMIN'), asy
 
 // ---- Coaches ----
 router.get('/coaches', asyncHandler(coachesController.listPublic));
+router.get('/coaches/:id/public', asyncHandler(coachesController.getPublic));
+router.get('/coaches/:id/stories', asyncHandler(coachesController.publicStories));
 router.get('/coaches/me/trainees', authenticate, authorize('COACH'), asyncHandler(coachesController.myTrainees));
 router.patch('/coaches/me/profile', authenticate, authorize('COACH'), validate(coachProfileSchema), asyncHandler(coachesController.updateMyProfile));
 router.post('/coaches/me/assign', authenticate, authorize('COACH'), validate(assignTraineeSchema), asyncHandler(coachesController.assignToMe));
