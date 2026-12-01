@@ -141,7 +141,9 @@ export const coachesService = {
     });
     if (!coach || coach.role !== 'COACH' || !coach.isActive) throw notFound('المدرب غير موجود');
     const traineesCount = await prisma.traineeProfile.count({ where: { coachId } });
-    return { ...toPublicUser(coach), coachProfile: coach.coachProfile, traineesCount };
+    // Public page: never expose the coach's email/phone or internal fields.
+    const { email, phone, resetTokenExpiry, lastLoginAt, notificationPrefs, ...pub } = toPublicUser(coach) as any;
+    return { ...pub, coachProfile: coach.coachProfile, traineesCount };
   },
 
   /**
