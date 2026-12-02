@@ -9,6 +9,9 @@ import { ListQuery } from '../validators/schemas';
 export const blogService = {
   async listPublic(query: ListQuery) {
     const where: any = { isPublished: true };
+    // Category filter for the public blog page's category buttons
+    // (full-sweep 2026-12-02 — the buttons existed but filtered nothing).
+    if ((query as any).category) where.category = (query as any).category;
     if (query.search) {
       where.OR = [
         { title: { contains: query.search, mode: 'insensitive' } },
@@ -283,6 +286,9 @@ export const PUBLIC_SETTING_KEYS = [
   'siteName', 'platformName', 'supportEmail', 'supportPhone', 'phone',
   'city', 'address', 'description', 'platformDescription',
   'maintenanceMode', 'registrationEnabled',
+  // Social links (full-sweep 2026-12-02): owner-set in admin settings → عام;
+  // the contact page renders real links only for networks the owner filled.
+  'socialInstagram', 'socialTwitter', 'socialWhatsapp',
 ];
 
 /** Keys that must never leave the server in a settings response. */
