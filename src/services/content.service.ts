@@ -2,7 +2,7 @@ import { prisma } from '../config/prisma';
 import { slugify } from '../utils/calc';
 import { notFound } from '../utils/errors';
 import { AuthUser, STAFF_ROLES } from '../utils/types';
-import { notify, pageResult, paginate } from '../utils/helpers';
+import { assertTraineeAccess, notify, pageResult, paginate } from '../utils/helpers';
 import { cairoWeekMonday } from '../utils/time';
 import { ListQuery } from '../validators/schemas';
 
@@ -227,7 +227,11 @@ export const achievementsService = {
       })),
     };
   },
-  async award(traineeId: string, achievementId: string) {
+  async award(caller: AuthUser, traineeId: string, achievementId: string) {
+    // RBAC (coach audit): a coach may award only HIS OWN trainees — the
+    // route's STAFF_ROLES gate alone let any coach award any trainee.
+    // Admins are unrestricted (assertTraineeAccess handles both).
+    await assertTraineeAccess(caller, traineeId);
     // A missing trainee/achievement used to surface as a 500 (Prisma FK
     // failure inside the upsert) — validate first for a clean 404.
     const [trainee, achievement] = await Promise.all([
@@ -258,7 +262,9 @@ export const achievementsService = {
     return row;
   },
   /** Earned achievements of one trainee, for staff (coach/admin) views. */
-  async forTrainee(traineeId: string) {
+  async forTrainee(caller: AuthUser, traineeId: string) {
+    // Same RBAC as award(): coaches see only their own trainees.
+    await assertTraineeAccess(caller, traineeId);
     const trainee = await prisma.user.findUnique({ where: { id: traineeId }, select: { id: true, role: true } });
     if (!trainee || trainee.role !== 'TRAINEE') throw notFound('المتدرب غير موجود');
     return prisma.traineeAchievement.findMany({

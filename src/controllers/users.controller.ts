@@ -28,7 +28,7 @@ export const coachesController = {
   assignTrainee: async (req: Request, res: Response) =>
     ok(res, await coachesService.assignTrainee(req.params.id, req.body.traineeId)),
   assignToMe: async (req: Request, res: Response) =>
-    ok(res, await coachesService.assignTrainee(req.user!.id, req.body.traineeId)),
+    ok(res, await coachesService.assignToMe(req.user!, req.body.traineeId)),
 };
 
 export const traineesController = {

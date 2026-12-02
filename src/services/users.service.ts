@@ -233,6 +233,30 @@ export const coachesService = {
     });
     return profile;
   },
+
+  /**
+   * Coach self-assign (POST /coaches/me/assign) — guarded (coach audit):
+   * assignment follows the platform model (the trainee CHOOSES his coach
+   * at subscription; the owner confirms payment). A coach may therefore
+   * only claim a trainee who already chose him — a subscription naming
+   * him in PENDING or ACTIVE status — or one already assigned to him
+   * (idempotent). Anything else is a cross-coach steal and is refused.
+   * The admin path (assignTrainee above) stays unrestricted.
+   */
+  async assignToMe(caller: AuthUser, traineeId: string) {
+    const trainee = await getUserOr404(traineeId);
+    if (trainee.role !== 'TRAINEE') throw notFound('المتدرب غير موجود');
+    const profile = await prisma.traineeProfile.findUnique({ where: { userId: traineeId } });
+    if (profile?.coachId === caller.id) return profile;
+    const chosen = await prisma.subscription.findFirst({
+      where: { traineeId, coachId: caller.id, status: { in: ['PENDING', 'ACTIVE'] } },
+      select: { id: true },
+    });
+    if (!chosen) {
+      throw forbidden('لا يمكنك إسناد متدرب لم يخترْك في اشتراكه — الإسناد يتم باختيار المتدرب وتأكيد الإدارة');
+    }
+    return this.assignTrainee(caller.id, traineeId);
+  },
 };
 
 export const traineesService = {

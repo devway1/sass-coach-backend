@@ -24,6 +24,8 @@ datasource db {
 
 
 
+
+
 model User {
   id               String    @id @default(cuid())
   email            String    @unique
@@ -515,19 +517,19 @@ model Notification {
  * snapshotted from the trainee's ACTIVE subscription at creation time, so the
  * request stays routed to the coach who received it even if the trainee later
  * switches coaches. One PENDING request per (trainee, planType) is enforced in
- * the service layer. (SQLite mirror: enums are plain strings, as elsewhere.)
+ * the service layer.
  */
 model PlanChangeRequest {
-  id            String    @id @default(cuid())
+  id            String                  @id @default(cuid())
   traineeId     String
   coachId       String
   planType      String
   planId        String
   message       String
-  status        String    @default("PENDING")
+  status        String @default("PENDING")
   coachResponse String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
   resolvedAt    DateTime?
 
   trainee User @relation("PlanChangeTrainee", fields: [traineeId], references: [id], onDelete: Cascade)

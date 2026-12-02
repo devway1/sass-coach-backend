@@ -30,9 +30,9 @@ export const achievementsController = {
   remove: async (req: Request, res: Response) => ok(res, await achievementsService.remove(req.params.id)),
   mine: async (req: Request, res: Response) => ok(res, await achievementsService.myAchievements(req.user!.id)),
   award: async (req: Request, res: Response) =>
-    created(res, await achievementsService.award(req.body.traineeId, req.params.id)),
+    created(res, await achievementsService.award(req.user!, req.body.traineeId, req.params.id)),
   forTrainee: async (req: Request, res: Response) =>
-    ok(res, await achievementsService.forTrainee(req.params.traineeId)),
+    ok(res, await achievementsService.forTrainee(req.user!, req.params.traineeId)),
 };
 
 export const settingsController = {
