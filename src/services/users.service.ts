@@ -240,13 +240,156 @@ export const coachesService = {
       include: { user: true },
       orderBy: { createdAt: 'desc' },
     });
+    const ids = profiles.map((p) => p.userId);
+    // Directory aggregates (trainee directory page): each trainee's current
+    // subscription, latest plan of each kind, and last check-in — batched,
+    // first-per-trainee wins (lists are createdAt-desc).
+    const [subs, wps, nps, cis] = ids.length
+      ? await Promise.all([
+          prisma.subscription.findMany({
+            where: { traineeId: { in: ids } },
+            include: { package: { select: { name: true } } },
+            orderBy: { createdAt: 'desc' },
+          }),
+          prisma.workoutPlan.findMany({
+            where: { traineeId: { in: ids } },
+            select: { id: true, traineeId: true, status: true },
+            orderBy: { createdAt: 'desc' },
+          }),
+          prisma.nutritionPlan.findMany({
+            where: { traineeId: { in: ids } },
+            select: { id: true, traineeId: true, status: true },
+            orderBy: { createdAt: 'desc' },
+          }),
+          prisma.checkIn.findMany({
+            where: { traineeId: { in: ids } },
+            select: { traineeId: true, createdAt: true },
+            orderBy: { createdAt: 'desc' },
+          }),
+        ])
+      : [[], [], [], []];
+    const firstBy = <T extends { traineeId: string }>(rows: T[]) => {
+      const m = new Map<string, T>();
+      for (const r of rows) if (!m.has(r.traineeId)) m.set(r.traineeId, r);
+      return m;
+    };
+    const subBy = firstBy(subs);
+    const wpBy = firstBy(wps);
+    const npBy = firstBy(nps);
+    const ciBy = firstBy(cis);
     // «بيانات ناقصة» flag: the coach sees which trainees still owe profile
     // data (completeness < 100%) so he can chase it (spec item 7).
-    return profiles.map((p) => ({
-      ...toPublicUser(p.user),
-      traineeProfile: p,
-      dataCompleteness: profileCompleteness(p),
-    }));
+    return profiles.map((p) => {
+      const sub = subBy.get(p.userId);
+      const wp = wpBy.get(p.userId);
+      const np = npBy.get(p.userId);
+      const ci = ciBy.get(p.userId);
+      return {
+        ...toPublicUser(p.user),
+        traineeProfile: p,
+        dataCompleteness: profileCompleteness(p),
+        currentSubscription: sub
+          ? {
+              id: sub.id,
+              status: sub.status,
+              packageName: sub.package?.name ?? null,
+              startDate: sub.startDate,
+              endDate: sub.endDate,
+            }
+          : null,
+        workoutPlan: wp ? { id: wp.id, status: wp.status } : null,
+        nutritionPlan: np ? { id: np.id, status: np.status } : null,
+        lastCheckInAt: ci?.createdAt ?? null,
+      };
+    });
+  },
+
+  /**
+   * One trainee's full file for the coach's trainee-details page: profile,
+   * subscription history (with cancellation provenance), all plans, and
+   * activity counters. Access: the trainee is (or was) HIS — assigned via
+   * profile or named him on a subscription; anyone else is a 404.
+   */
+  async myTraineeDetail(coachId: string, traineeId: string) {
+    const trainee = await prisma.user.findUnique({
+      where: { id: traineeId },
+      include: { traineeProfile: true },
+    });
+    if (!trainee || trainee.role !== 'TRAINEE') throw notFound('المتدرب غير موجود');
+    const isHis =
+      trainee.traineeProfile?.coachId === coachId ||
+      (await prisma.subscription.findFirst({
+        where: { traineeId, coachId },
+        select: { id: true },
+      })) !== null;
+    if (!isHis) throw notFound('المتدرب غير موجود');
+
+    const [subscriptions, workoutPlans, nutritionPlans, checkInsCount, lastCheckIn, photosCount, pendingRequests] =
+      await Promise.all([
+        prisma.subscription.findMany({
+          where: { traineeId },
+          include: {
+            package: { select: { name: true, price: true, currency: true } },
+            coach: { select: { fullName: true } },
+            cancelledBy: { select: { fullName: true } },
+          },
+          orderBy: { createdAt: 'desc' },
+        }),
+        prisma.workoutPlan.findMany({
+          where: { traineeId },
+          select: {
+            id: true, title: true, status: true, startDate: true, endDate: true,
+            pdfUrl: true, createdAt: true, _count: { select: { days: true } },
+          },
+          orderBy: { createdAt: 'desc' },
+        }),
+        prisma.nutritionPlan.findMany({
+          where: { traineeId },
+          select: {
+            id: true, title: true, status: true, startDate: true, endDate: true,
+            pdfUrl: true, createdAt: true, _count: { select: { meals: true } },
+          },
+          orderBy: { createdAt: 'desc' },
+        }),
+        prisma.checkIn.count({ where: { traineeId } }),
+        prisma.checkIn.findFirst({
+          where: { traineeId },
+          orderBy: { createdAt: 'desc' },
+          select: { id: true, createdAt: true, weekNumber: true },
+        }),
+        prisma.progressPhoto.count({ where: { traineeId } }),
+        prisma.planChangeRequest.count({ where: { traineeId, status: 'PENDING' } }),
+      ]);
+
+    return {
+      ...toPublicUser(trainee),
+      traineeProfile: trainee.traineeProfile,
+      dataCompleteness: trainee.traineeProfile ? profileCompleteness(trainee.traineeProfile) : 0,
+      subscriptions: subscriptions.map((sub) => ({
+        id: sub.id,
+        status: sub.status,
+        packageName: sub.package?.name ?? null,
+        price: sub.package?.price ?? null,
+        currency: sub.package?.currency ?? null,
+        coachName: sub.coach?.fullName ?? null,
+        isMySubscription: sub.coachId === coachId,
+        startDate: sub.startDate,
+        endDate: sub.endDate,
+        createdAt: sub.createdAt,
+        cancelledAt: sub.cancelledAt,
+        cancelledByRole: sub.cancelledByRole,
+        cancelledByName: sub.cancelledBy?.fullName ?? null,
+        cancellationReason: sub.cancellationReason,
+      })),
+      workoutPlans,
+      nutritionPlans,
+      stats: {
+        checkInsCount,
+        lastCheckIn,
+        progressPhotosCount: photosCount,
+        pendingChangeRequests: pendingRequests,
+      },
+    };
   },
 
   async assignTrainee(coachId: string, traineeId: string) {

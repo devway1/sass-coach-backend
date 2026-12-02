@@ -24,6 +24,7 @@ export const coachesController = {
   updateProfile: async (req: Request, res: Response) =>
     ok(res, await coachesService.updateProfile(req.params.id, req.body)),
   myTrainees: async (req: Request, res: Response) => ok(res, await coachesService.myTrainees(req.user!.id)),
+  myTraineeDetail: async (req: Request, res: Response) => ok(res, await coachesService.myTraineeDetail(req.user!.id, req.params.id)),
   traineesOf: async (req: Request, res: Response) => ok(res, await coachesService.myTrainees(req.params.id)),
   assignTrainee: async (req: Request, res: Response) =>
     ok(res, await coachesService.assignTrainee(req.params.id, req.body.traineeId)),

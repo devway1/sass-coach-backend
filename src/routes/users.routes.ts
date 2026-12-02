@@ -26,6 +26,7 @@ router.get('/coaches', asyncHandler(coachesController.listPublic));
 router.get('/coaches/:id/public', asyncHandler(coachesController.getPublic));
 router.get('/coaches/:id/stories', asyncHandler(coachesController.publicStories));
 router.get('/coaches/me/trainees', authenticate, authorize('COACH'), asyncHandler(coachesController.myTrainees));
+router.get('/coaches/me/trainees/:id', authenticate, authorize('COACH'), asyncHandler(coachesController.myTraineeDetail));
 router.patch('/coaches/me/profile', authenticate, authorize('COACH'), validate(coachProfileSchema), asyncHandler(coachesController.updateMyProfile));
 router.post('/coaches/me/assign', authenticate, authorize('COACH'), validate(assignTraineeSchema), asyncHandler(coachesController.assignToMe));
 router.get('/coaches/:id/trainees', authenticate, authorize(...ADMIN_ROLES), asyncHandler(coachesController.traineesOf));
