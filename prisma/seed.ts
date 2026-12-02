@@ -334,6 +334,8 @@ async function main() {
     await prisma.successStory.create({
       data: {
         traineeId: trainee1.id, clientName: 'محمد العتيبي',
+        beforePhoto: 'https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=800',
+        afterPhoto: 'https://images.pexels.com/photos/1229356/pexels-photo-1229356.jpeg?auto=compress&cs=tinysrgb&w=800',
         beforeWeight: 95, afterWeight: 86, durationWeeks: 8,
         story: 'خسرت 9 كيلو في 8 أسابيع مع متابعة أسبوعية وخطة مخصصة.',
         goal: 'حرق الدهون', isFeatured: true, isPublished: true,
