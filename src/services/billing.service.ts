@@ -83,6 +83,12 @@ export const subscriptionsService = {
    */
   async create(caller: AuthUser, input: any) {
     const traineeId = caller.role === 'TRAINEE' ? caller.id : input.traineeId || caller.id;
+    // Coach choice is MANDATORY in the trainee self-service flow (Ahmed's
+    // fixes round, item 4): a trainee cannot subscribe without picking his
+    // coach. Admin-created subscriptions keep the coach optional.
+    if (caller.role === 'TRAINEE' && !input.coachId) {
+      throw badRequest('اختيار المدرب إلزامي — اختر مدربك قبل إتمام الاشتراك');
+    }
     const pkg = await prisma.package.findUnique({ where: { id: input.packageId } });
     if (!pkg || !pkg.isActive) throw notFound('الباقة غير موجودة أو غير مفعّلة');
 
@@ -141,6 +147,19 @@ export const subscriptionsService = {
     const payment = sub.payments[0];
     if (payment?.proofImageUrl && payment.status === 'PENDING') {
       throw conflict('لا يمكنك تغيير الخطة بعد رفع إثبات الدفع — انتظر مراجعة الإدارة أو اطلب إلغاء الطلب');
+    }
+
+    // Coach choice is MANDATORY for the trainee himself (fixes round item 4):
+    // the «بدون اختيار مدرب الآن» path is gone — a switch that would leave the
+    // subscription coach-less is rejected. Admins keep the old flexibility.
+    if (!isAdmin(caller)) {
+      if (input.coachId === null) {
+        throw badRequest('اختيار المدرب إلزامي — لا يمكن إتمام الاشتراك بدون مدرب');
+      }
+      const effectiveCoachId = input.coachId !== undefined ? input.coachId : sub.coachId;
+      if (!effectiveCoachId) {
+        throw badRequest('اختيار المدرب إلزامي — اختر مدربك قبل حفظ التغيير');
+      }
     }
 
     const data: any = {};

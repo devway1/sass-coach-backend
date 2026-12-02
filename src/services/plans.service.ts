@@ -6,11 +6,174 @@ import { assertCanAuthorPlan, assertTraineeAccess, isAdmin } from '../utils/help
 const workoutInclude = {
   days: {
     orderBy: [{ weekNumber: 'asc' as const }, { dayNumber: 'asc' as const }],
-    include: { exercises: { orderBy: { sortOrder: 'asc' as const } } },
+    include: {
+      exercises: {
+        orderBy: { sortOrder: 'asc' as const },
+        include: {
+          libraryExercise: {
+            select: { id: true, nameAr: true, nameEn: true, imageStartUrl: true, imageEndUrl: true, videoUrl: true },
+          },
+        },
+      },
+    },
   },
   trainee: { select: { id: true, fullName: true, email: true } },
   coach: { select: { id: true, fullName: true, email: true } },
 };
+
+/**
+ * Legacy plan exercises (written before the shared library existed) carry no
+ * imageUrl and no libraryExerciseId — the trainee training page showed them
+ * imageless (fixes round item 2a). On READ we resolve an image for them,
+ * without mutating any stored data:
+ *   1. the linked library exercise's image (libraryExerciseId), else
+ *   2. an exact normalized name match against the library (nameAr / nameEn),
+ *      else
+ *   3. a curated alias from Egyptian gym slang (what coaches actually type,
+ *      e.g. «بنش برس») to the canonical library English name.
+ * Only library rows WITH an image are indexed, and an exercise's own stored
+ * imageUrl always wins. Unmatched names (مشاية، يوغا، سوبر سيت…) stay
+ * imageless — a missing image is better than a wrong one.
+ */
+const AR_EXERCISE_ALIASES: Record<string, string[]> = {
+  'بنش برس': ['Bench Press'],
+  'بنش برس بالبار': ['Bench Press'],
+  'ضغط صدر بالبار': ['Bench Press'],
+  'بنش دمبل': ['Benchpress Dumbbells'],
+  'ضغط دمبل': ['Benchpress Dumbbells'],
+  'ضغط مائل دمبل': ['Incline Bench Press - Dumbbell'],
+  'ضغط مائل بالدمبل': ['Incline Bench Press - Dumbbell'],
+  'ضغط دمبل مائل': ['Incline Bench Press - Dumbbell'],
+  'ضغط صدر دمبل مائل': ['Incline Bench Press - Dumbbell'],
+  'سكوات': ['Barbell Full Squat', 'Smith machine squat'],
+  'سكوات بالبار': ['Barbell Full Squat', 'Smith machine squat'],
+  'فرونت سكوات': ['Front Squats', 'Dumbbell Front Squat'],
+  'سكوات بكاس الدمبل': ['Dumbbell Goblet Squat'],
+  'ديدليفت': ['Deadlifts'],
+  'ديدليفت روماني': ['Romanian Deadlift', 'Dumbbell Romanian Deadlift'],
+  'ديدليفت دمبل خفيف': ['Dumbbell Romanian Deadlift'],
+  'لات بول داون': ['Modified pulldown'],
+  'سحب علوي واسع': ['Modified pulldown'],
+  'لات بول داون قبضه ضيقه': ['Close-grip Lat Pull Down'],
+  'بلانك': ['Plank'],
+  'كرانش': ['Crunches'],
+  'لنجز': ['Lunges'],
+  'لنجز ثابت': ['Lunges'],
+  'لنجز بالمشي': ['Dumbbell Lunges Walking', 'Lunges'],
+  'لنجز بلغاري': ['Bulgarian split squats left', 'Bulgarian Squat with Dumbbells'],
+  'هيب ثرست': ['Dumbbell Hip Thrust'],
+  'ليج بريس': ['Leg Press'],
+  'ليج كيرل': ['Leg Curl', 'Leg Curls (laying)'],
+  'ليج اكستنشن': ['Leg Extension'],
+  'عقله': ['Pull-ups'],
+  'عقله واسعه': ['Pull-ups'],
+  'عقله مرجحه': ['Pull-ups'],
+  'ديبس': ['Dips'],
+  'ديبس مرجح': ['Dips'],
+  'تجديف': ['Bent Over Rowing'],
+  'تجديف بالبار': ['Bent Over Rowing'],
+  'تجديف بالدمبل': ['Bent Over Dumbbell Rows (Single Arm)', 'One Arm Bent Row'],
+  'تجديف دمبل بيد واحده': ['One Arm Bent Row', 'Bent Over Dumbbell Rows (Single Arm)'],
+  'تجديف كيبل': ['Seated Cable Row'],
+  'تجديف بالكيبل جالس': ['Seated Cable Row'],
+  'تجديف t-bar': ['Rowing, T-bar'],
+  'باي بالبار': ['Biceps Curls With Barbell'],
+  'بايسبس دمبل': ['Biceps Curls With Dumbbell'],
+  'باي بالدمبل متناوب': ['Alternating Biceps Curls With Dumbbell', 'Alternating bicep curls'],
+  'باي بالمطرقه': ['Hammer Curls'],
+  'بريتشر كيرل': ['Preacher Curls'],
+  'تراي بالحبل': ['Tricep Rope Pushdowns'],
+  'ترايسبس بالحبل': ['Tricep Rope Pushdowns'],
+  'ضغط كتف': ['Shoulder Press, Dumbbells', 'Shoulder Press, on Machine'],
+  'ضغط كتف بالبار': ['Shoulder Press, Barbell'],
+  'ضغط كتف بالدمبل جالس': ['Shoulder Press, Dumbbells'],
+  'ضغط كتف واقفه': ['Shoulder Press, Barbell'],
+  'ضغط عسكري': ['Shoulder Press, Barbell'],
+  'ضغط كتف عسكري': ['Shoulder Press, Barbell'],
+  'رفرفه جانبيه': ['Lateral Raises'],
+  'رفرفه خلفيه': ['Rear Delt Raises', 'Cable Rear Delt Fly'],
+  'فيس بول': ['TRX/Rings Face Pull', 'Face pulls with yellow/green band'],
+  'سمانه': ['Calf Press Using Leg Press Machine'],
+  'سمانه واقف': ['Calf Press Using Leg Press Machine'],
+  'سمانه جالس وواقف': ['Calf Press Using Leg Press Machine'],
+  'بطن معلق': ['Leg raises pull up bar'],
+  'ستيب': ['Step-ups'],
+  'ستيب اب': ['Step-ups'],
+};
+
+function normalizeExerciseName(s: string): string {
+  return (s || '')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+type LibraryImageRow = { id: string; nameAr: string; nameEn: string; imageStartUrl: string | null; imageEndUrl: string | null; videoUrl: string | null };
+let libraryIndexCache: { at: number; byEn: Map<string, LibraryImageRow>; byAr: Map<string, LibraryImageRow> } | null = null;
+
+async function getLibraryImageIndex() {
+  if (libraryIndexCache && Date.now() - libraryIndexCache.at < 5 * 60 * 1000) return libraryIndexCache;
+  const rows = await prisma.libraryExercise.findMany({
+    where: { isActive: true, imageStartUrl: { not: null } },
+    select: { id: true, nameAr: true, nameEn: true, imageStartUrl: true, imageEndUrl: true, videoUrl: true },
+  });
+  const byEn = new Map<string, LibraryImageRow>();
+  const byAr = new Map<string, LibraryImageRow>();
+  for (const r of rows as LibraryImageRow[]) {
+    const en = normalizeExerciseName(r.nameEn);
+    if (en && !byEn.has(en)) byEn.set(en, r);
+    const ar = normalizeExerciseName(r.nameAr);
+    if (ar && !byAr.has(ar)) byAr.set(ar, r);
+  }
+  libraryIndexCache = { at: Date.now(), byEn, byAr };
+  return libraryIndexCache;
+}
+
+/** Response-level enrichment only — never writes to the database. */
+async function enrichWorkoutPlanImages<T extends { days?: any[] }>(plans: T[]): Promise<T[]> {
+  let needed = false;
+  for (const p of plans) {
+    for (const d of p?.days || []) {
+      for (const e of d.exercises || []) {
+        if (!e.imageUrl && !e.libraryExercise?.imageStartUrl) needed = true;
+      }
+    }
+  }
+  if (!needed) return plans;
+  const idx = await getLibraryImageIndex();
+  for (const p of plans) {
+    for (const d of p?.days || []) {
+      for (const e of d.exercises || []) {
+        if (e.imageUrl) continue;
+        if (e.libraryExercise?.imageStartUrl) {
+          e.imageUrl = e.libraryExercise.imageStartUrl;
+          continue;
+        }
+        const key = normalizeExerciseName(e.name);
+        let hit = idx.byAr.get(key) || idx.byEn.get(key);
+        if (!hit) {
+          const candidates = AR_EXERCISE_ALIASES[key];
+          if (candidates) {
+            for (const c of candidates) {
+              const h = idx.byEn.get(normalizeExerciseName(c));
+              if (h) { hit = h; break; }
+            }
+          }
+        }
+        if (hit) {
+          e.imageUrl = hit.imageStartUrl;
+          if (!e.libraryExerciseId) e.libraryExerciseId = hit.id;
+          if (!e.libraryExercise) e.libraryExercise = hit;
+        }
+      }
+    }
+  }
+  return plans;
+}
 
 const nutritionInclude = {
   meals: {
@@ -97,20 +260,22 @@ export const workoutPlansService = {
       await assertTraineeAccess(caller, traineeId);
       where.traineeId = traineeId;
     }
-    return prisma.workoutPlan.findMany({ where, include: workoutInclude, orderBy: { createdAt: 'desc' } });
+    const plans = await prisma.workoutPlan.findMany({ where, include: workoutInclude, orderBy: { createdAt: 'desc' } });
+    return enrichWorkoutPlanImages(plans);
   },
 
   async getById(caller: AuthUser, id: string) {
     const plan = await prisma.workoutPlan.findUnique({ where: { id }, include: workoutInclude });
     if (!plan) throw notFound('الخطة التدريبية غير موجودة');
     await assertPlanAccess(caller, plan);
-    return plan;
+    const [enriched] = await enrichWorkoutPlanImages([plan]);
+    return enriched;
   },
 
   async create(caller: AuthUser, input: any) {
     await assertCanAuthorPlan(caller, input.traineeId);
     const { days, ...rest } = input;
-    return prisma.workoutPlan.create({
+    const created = await prisma.workoutPlan.create({
       data: {
         ...rest,
         coachId: caller.role === 'COACH' ? caller.id : input.coachId || caller.id,
@@ -127,6 +292,8 @@ export const workoutPlansService = {
       },
       include: workoutInclude,
     });
+    const [enriched] = await enrichWorkoutPlanImages([created]);
+    return enriched;
   },
 
   async update(caller: AuthUser, id: string, input: any) {
@@ -147,7 +314,9 @@ export const workoutPlansService = {
         })),
       };
     }
-    return prisma.workoutPlan.update({ where: { id }, data, include: workoutInclude });
+    const updated = await prisma.workoutPlan.update({ where: { id }, data, include: workoutInclude });
+    const [enriched] = await enrichWorkoutPlanImages([updated]);
+    return enriched;
   },
 
   async remove(caller: AuthUser, id: string) {
