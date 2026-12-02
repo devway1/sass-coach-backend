@@ -17,13 +17,20 @@ async function assertParticipant(caller: AuthUser, conversationId: string) {
  * confirmation assigns the coach on the trainee profile (TraineeProfile.coachId).
  * Until then, neither side can open or write in the conversation.
  */
-export async function assertChatUnlocked(traineeId: string, coachId: string) {
+/** Non-throwing twin of assertChatUnlocked — flags conversations as locked
+ *  in list/detail responses so the UI can disable the composer while the
+ *  history stays readable. */
+export async function isChatUnlocked(traineeId: string, coachId: string): Promise<boolean> {
   const profile = await prisma.traineeProfile.findUnique({ where: { userId: traineeId } });
-  if (profile?.coachId === coachId) return;
+  if (profile?.coachId === coachId) return true;
   const active = await prisma.subscription.findFirst({
     where: { traineeId, coachId, status: 'ACTIVE' },
   });
-  if (active) return;
+  return !!active;
+}
+
+export async function assertChatUnlocked(traineeId: string, coachId: string) {
+  if (await isChatUnlocked(traineeId, coachId)) return;
   throw forbidden('التواصل مع المدرب يتاح بعد تأكيد الدفع وتفعيل اشتراكك');
 }
 
@@ -50,6 +57,10 @@ export const conversationsService = {
         unreadCount: await prisma.message.count({
           where: { conversationId: c.id, isRead: false, senderId: { not: caller.id } },
         }),
+        // Locked = no active link to this coach (subscription cancelled /
+        // never activated). History stays listed and readable; sending is
+        // rejected by send() and the UI disables the composer.
+        locked: !(await isChatUnlocked(c.traineeId, c.coachId)),
       }))
     );
     return withUnread;
@@ -97,7 +108,7 @@ export const conversationsService = {
       where: { conversationId, isRead: false, senderId: { not: caller.id } },
       data: { isRead: true },
     });
-    return { conversation: { ...conv, trainee, coach }, messages };
+    return { conversation: { ...conv, trainee, coach, locked: !(await isChatUnlocked(conv.traineeId, conv.coachId)) }, messages };
   },
 
   async send(caller: AuthUser, conversationId: string, input: any) {

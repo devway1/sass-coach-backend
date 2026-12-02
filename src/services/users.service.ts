@@ -293,7 +293,13 @@ export const traineesService = {
       prisma.checkIn.findMany({ where: { traineeId }, orderBy: { createdAt: 'asc' } }),
       prisma.progressPhoto.findMany({ where: { traineeId }, orderBy: { createdAt: 'desc' } }),
       prisma.subscription.findMany({
-        where: { traineeId }, include: { package: true }, orderBy: { createdAt: 'desc' },
+        where: { traineeId },
+        include: {
+          package: true,
+          coach: { select: { id: true, fullName: true } },
+          cancelledBy: { select: { id: true, fullName: true } },
+        },
+        orderBy: { createdAt: 'desc' },
       }),
     ]);
     const weights = checkIns.map((c) => ({ date: c.createdAt, week: c.weekNumber, weight: c.weight, bodyFat: c.bodyFat }));

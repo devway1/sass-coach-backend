@@ -211,6 +211,7 @@ export const subscriptionsService = {
         include: {
           package: true, trainee: true, payments: true,
           coach: { select: { id: true, fullName: true, avatarUrl: true } },
+          cancelledBy: { select: { id: true, fullName: true } },
         },
       }),
     ]);
@@ -220,11 +221,65 @@ export const subscriptionsService = {
     );
   },
 
-  async cancel(caller: AuthUser, id: string) {
+  /**
+   * Cancel a subscription — by the trainee (his own), the subscription's
+   * coach, or an admin. A reason is MANDATORY for every actor (owner spec):
+   * it is stored on the subscription with the actor and the timestamp, and
+   * surfaced in the trainee's history and the admin's client view.
+   * Cancelling an ACTIVE subscription also re-syncs the trainee's chat
+   * coach pointer: it moves to another ACTIVE subscription's coach or
+   * clears — which is what locks the cancelled coach's conversation
+   * (see comms.assertChatUnlocked).
+   */
+  async cancel(caller: AuthUser, id: string, input: any) {
+    const reason = typeof input?.reason === 'string' ? input.reason.trim() : '';
+    if (!reason) throw badRequest('سبب الإلغاء مطلوب — اكتب سببًا واضحًا للإلغاء');
     const sub = await prisma.subscription.findUnique({ where: { id } });
     if (!sub) throw notFound('الاشتراك غير موجود');
-    if (!isAdmin(caller) && sub.traineeId !== caller.id) throw notFound('الاشتراك غير موجود');
-    return prisma.subscription.update({ where: { id }, data: { status: 'CANCELLED' } });
+    const isOwner = sub.traineeId === caller.id;
+    const isSubCoach = !!sub.coachId && sub.coachId === caller.id;
+    if (!isAdmin(caller) && !isOwner && !isSubCoach) throw notFound('الاشتراك غير موجود');
+    if (sub.status === 'CANCELLED') throw badRequest('هذا الاشتراك ملغي بالفعل');
+    if (sub.status === 'EXPIRED') throw badRequest('هذا الاشتراك منتهي بالفعل');
+
+    const updated = await prisma.subscription.update({
+      where: { id },
+      data: {
+        status: 'CANCELLED',
+        cancelledAt: new Date(),
+        cancelledById: caller.id,
+        cancelledByRole: caller.role,
+        cancellationReason: reason,
+      },
+      include: {
+        package: true,
+        coach: { select: { id: true, fullName: true, avatarUrl: true } },
+        cancelledBy: { select: { id: true, fullName: true } },
+      },
+    });
+
+    if (sub.status === 'ACTIVE' && sub.coachId) {
+      const profile = await prisma.traineeProfile.findUnique({ where: { userId: sub.traineeId } });
+      if (profile?.coachId === sub.coachId) {
+        const other = await prisma.subscription.findFirst({
+          where: { traineeId: sub.traineeId, status: 'ACTIVE', coachId: { not: null }, id: { not: sub.id } },
+          orderBy: { createdAt: 'desc' },
+        });
+        await prisma.traineeProfile.update({
+          where: { userId: sub.traineeId },
+          data: { coachId: other?.coachId ?? null },
+        });
+      }
+    }
+
+    // Tell the other side(s) — never the actor himself.
+    if (caller.id !== sub.traineeId) {
+      await notify(sub.traineeId, 'تم إلغاء اشتراكك', `أُلغي اشتراكك. السبب: ${reason}`, 'WARNING', '/dashboard/subscription', 'payment');
+    }
+    if (sub.coachId && caller.id !== sub.coachId) {
+      await notify(sub.coachId, 'تم إلغاء اشتراك متدرب', `أُلغي اشتراك أحد متدربيك. السبب: ${reason}`, 'WARNING', '/coach/dashboard', 'payment');
+    }
+    return updated;
   },
 };
 
@@ -294,6 +349,13 @@ export const paymentsService = {
           where: { userId: payment.traineeId },
           create: { userId: payment.traineeId, coachId: payment.subscription.coachId },
           update: { coachId: payment.subscription.coachId },
+        });
+        // The new coach must appear in the trainee's chat list immediately —
+        // make sure the conversation row exists from activation time.
+        await prisma.conversation.upsert({
+          where: { traineeId_coachId: { traineeId: payment.traineeId, coachId: payment.subscription.coachId } },
+          create: { traineeId: payment.traineeId, coachId: payment.subscription.coachId },
+          update: {},
         });
       }
       if (payment.couponId) {

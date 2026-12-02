@@ -286,9 +286,13 @@ export const PUBLIC_SETTING_KEYS = [
   'siteName', 'platformName', 'supportEmail', 'supportPhone', 'phone',
   'city', 'address', 'description', 'platformDescription',
   'maintenanceMode', 'registrationEnabled',
-  // Social links (full-sweep 2026-12-02): owner-set in admin settings → عام;
-  // the contact page renders real links only for networks the owner filled.
+  // Social links (full-sweep 2026-12-02 + owner site edits): owner-set in
+  // admin settings → عام; the footer and contact page render real links only
+  // for networks the owner filled — empty means the icon never appears.
   'socialInstagram', 'socialTwitter', 'socialWhatsapp',
+  'socialFacebook', 'socialYoutube', 'socialLinkedin',
+  // Working hours shown on the contact page — owner-editable, never hardcoded.
+  'workingHours',
 ];
 
 /** Keys that must never leave the server in a settings response. */

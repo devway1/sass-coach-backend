@@ -124,6 +124,7 @@ model User {
   refreshTokens      RefreshToken[]
   subscriptions      Subscription[]      @relation("TraineeSubscriptions")
   subscriptionsAsCoach Subscription[]    @relation("SubscriptionCoach")
+  cancelledSubscriptions Subscription[]  @relation("SubscriptionCancelledBy")
   payments           Payment[]           @relation("TraineePayments")
   workoutPlansAsTrainee WorkoutPlan[]    @relation("WorkoutPlanTrainee")
   workoutPlansAsCoach   WorkoutPlan[]    @relation("WorkoutPlanCoach")
@@ -260,11 +261,18 @@ model Subscription {
   startDate DateTime?
   endDate   DateTime?
   autoRenew Boolean            @default(false)
+  // Cancellation provenance: WHO cancelled (trainee / coach / admin), WHEN
+  // and WHY — the reason is mandatory on every cancel path (owner spec).
+  cancelledAt        DateTime?
+  cancelledById      String?
+  cancelledByRole    String?
+  cancellationReason String?
   createdAt DateTime           @default(now())
   updatedAt DateTime           @updatedAt
 
   trainee  User     @relation("TraineeSubscriptions", fields: [traineeId], references: [id], onDelete: Cascade)
   coach    User?    @relation("SubscriptionCoach", fields: [coachId], references: [id], onDelete: SetNull)
+  cancelledBy User? @relation("SubscriptionCancelledBy", fields: [cancelledById], references: [id], onDelete: SetNull)
   package  Package  @relation(fields: [packageId], references: [id], onDelete: Restrict)
   payments Payment[]
 

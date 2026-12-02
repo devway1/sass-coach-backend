@@ -24,7 +24,7 @@ export const subscriptionsController = {
   create: async (req: Request, res: Response) => created(res, await subscriptionsService.create(req.user!, req.body)),
   list: async (req: Request, res: Response) =>
     ok(res, await subscriptionsService.list(req.user!, req.query as unknown as ListQuery)),
-  cancel: async (req: Request, res: Response) => ok(res, await subscriptionsService.cancel(req.user!, req.params.id)),
+  cancel: async (req: Request, res: Response) => ok(res, await subscriptionsService.cancel(req.user!, req.params.id, req.body)),
   switchPlan: async (req: Request, res: Response) =>
     ok(res, await subscriptionsService.switchPlan(req.user!, req.params.id, req.body)),
 };
