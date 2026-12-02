@@ -60,6 +60,8 @@ model User {
   checkIns           CheckIn[]           @relation("TraineeCheckIns")
   progressPhotos     ProgressPhoto[]
   notifications      Notification[]
+  planChangeRequestsAsTrainee PlanChangeRequest[] @relation("PlanChangeTrainee")
+  planChangeRequestsAsCoach   PlanChangeRequest[] @relation("PlanChangeCoach")
   blogPosts          BlogPost[]          @relation("BlogAuthor")
   successStories     SuccessStory[]
   achievements       TraineeAchievement[]
@@ -506,6 +508,34 @@ model Notification {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+/**
+ * A trainee's request to change his current plan («طلب تعديل»). The coachId is
+ * snapshotted from the trainee's ACTIVE subscription at creation time, so the
+ * request stays routed to the coach who received it even if the trainee later
+ * switches coaches. One PENDING request per (trainee, planType) is enforced in
+ * the service layer. (SQLite mirror: enums are plain strings, as elsewhere.)
+ */
+model PlanChangeRequest {
+  id            String    @id @default(cuid())
+  traineeId     String
+  coachId       String
+  planType      String
+  planId        String
+  message       String
+  status        String    @default("PENDING")
+  coachResponse String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  resolvedAt    DateTime?
+
+  trainee User @relation("PlanChangeTrainee", fields: [traineeId], references: [id], onDelete: Cascade)
+  coach   User @relation("PlanChangeCoach", fields: [coachId], references: [id], onDelete: Cascade)
+
+  @@index([traineeId])
+  @@index([coachId])
+  @@index([status])
 }
 
 model ContactMessage {

@@ -12,6 +12,7 @@ import billingRoutes from './routes/billing.routes';
 import contentRoutes from './routes/content.routes';
 import libraryRoutes from './routes/library.routes';
 import plansRoutes from './routes/plans.routes';
+import planChangesRoutes from './routes/plan-changes.routes';
 import uploadsRoutes from './routes/uploads.routes';
 import usersRoutes from './routes/users.routes';
 import { uploadDir } from './utils/upload';
@@ -107,6 +108,7 @@ export function createApp() {
   app.use('/api', usersRoutes);
   app.use('/api', billingRoutes);
   app.use('/api', plansRoutes);
+  app.use('/api', planChangesRoutes);
   app.use('/api/uploads', uploadsRoutes);
   app.use('/api', libraryRoutes);
   app.use('/api', contentRoutes);

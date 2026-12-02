@@ -412,6 +412,17 @@ export const contactMessageSchema = z.object({
 
 export const settingsSchema = z.record(z.string(), z.unknown());
 
+export const planChangeRequestCreateSchema = z.object({
+  planType: z.enum(['NUTRITION', 'WORKOUT']),
+  planId: optionalString,
+  message: z.string().trim().min(3, 'اكتب ما تريد تعديله').max(1000),
+});
+
+export const planChangeRequestResolveSchema = z.object({
+  status: z.enum(['DONE', 'DISMISSED']),
+  coachResponse: z.string().trim().max(1000).optional(),
+});
+
 export const listQuerySchema = z.object({
   search: z.string().optional(),
   page: z.coerce.number().int().min(1).default(1),
