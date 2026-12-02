@@ -159,6 +159,33 @@ export const usersService = {
   },
 };
 
+/**
+ * Whitelist serializer for UNAUTHENTICATED coach exposure (full-sweep audit
+ * 2026-12-02): the public list/detail endpoints previously returned the full
+ * user record minus password — leaking coach emails, phone numbers, OTP/reset
+ * internals and activity timestamps to anyone. Only display fields leave.
+ */
+function toPublicCoach(c: any) {
+  const p = c.coachProfile;
+  return {
+    id: c.id,
+    fullName: c.fullName,
+    avatarUrl: c.avatarUrl,
+    role: c.role,
+    createdAt: c.createdAt,
+    coachProfile: p
+      ? {
+          bio: p.bio,
+          specializations: p.specializations,
+          certifications: p.certifications,
+          experienceYears: p.experienceYears,
+          rating: p.rating,
+          isAcceptingClients: p.isAcceptingClients,
+        }
+      : null,
+  };
+}
+
 export const coachesService = {
   async listPublic() {
     const coaches = await prisma.user.findMany({
@@ -166,7 +193,7 @@ export const coachesService = {
       include: { coachProfile: true },
       orderBy: { createdAt: 'asc' },
     });
-    return coaches.map((c) => ({ ...toPublicUser(c), coachProfile: c.coachProfile }));
+    return coaches.map(toPublicCoach);
   },
 
   /** Public coach detail for the coach-choice details page (spec item 15). */
@@ -177,9 +204,8 @@ export const coachesService = {
     });
     if (!coach || coach.role !== 'COACH' || !coach.isActive) throw notFound('المدرب غير موجود');
     const traineesCount = await prisma.traineeProfile.count({ where: { coachId } });
-    // Public page: never expose the coach's email/phone or internal fields.
-    const { email, phone, resetTokenExpiry, lastLoginAt, notificationPrefs, ...pub } = toPublicUser(coach) as any;
-    return { ...pub, coachProfile: coach.coachProfile, traineesCount };
+    // Public page: whitelist only — never the coach's email/phone or internals.
+    return { ...toPublicCoach(coach), traineesCount };
   },
 
   /**
