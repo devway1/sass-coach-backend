@@ -428,15 +428,16 @@ model Meal {
 }
 
 model Food {
-  id       String @id @default(cuid())
-  mealId   String
-  name     String
-  quantity Float  @default(1)
-  unit     String @default("g")
-  calories Int    @default(0)
-  proteinG Float  @default(0)
-  carbsG   Float  @default(0)
-  fatsG    Float  @default(0)
+  id        String @id @default(cuid())
+  mealId    String
+  name      String
+  quantity  Float  @default(1)
+  unit      String @default("g")
+  calories  Int    @default(0)
+  proteinG  Float  @default(0)
+  carbsG    Float  @default(0)
+  fatsG     Float  @default(0)
+  sortOrder Int    @default(0)
 
   meal Meal @relation(fields: [mealId], references: [id], onDelete: Cascade)
 

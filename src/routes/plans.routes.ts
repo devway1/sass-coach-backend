@@ -8,6 +8,7 @@ import { upload } from '../utils/upload';
 import { STAFF_ROLES } from '../utils/types';
 import {
   checkInFeedbackSchema,
+  duplicatePlanSchema,
   checkInSchema,
   nutritionPlanPatchSchema,
   nutritionPlanSchema,
@@ -23,6 +24,7 @@ router.get('/workout-plans', authenticate, asyncHandler(workoutPlansController.l
 router.get('/workout-plans/:id', authenticate, asyncHandler(workoutPlansController.getById));
 router.post('/workout-plans', authenticate, authorize(...STAFF_ROLES), validate(workoutPlanSchema), asyncHandler(workoutPlansController.create));
 router.patch('/workout-plans/:id', authenticate, authorize(...STAFF_ROLES), validate(workoutPlanPatchSchema), asyncHandler(workoutPlansController.update));
+router.post('/workout-plans/:id/duplicate', authenticate, authorize(...STAFF_ROLES), validate(duplicatePlanSchema), asyncHandler(workoutPlansController.duplicate));
 router.delete('/workout-plans/:id', authenticate, authorize(...STAFF_ROLES), asyncHandler(workoutPlansController.remove));
 
 // Nutrition plans
@@ -30,6 +32,7 @@ router.get('/nutrition-plans', authenticate, asyncHandler(nutritionPlansControll
 router.get('/nutrition-plans/:id', authenticate, asyncHandler(nutritionPlansController.getById));
 router.post('/nutrition-plans', authenticate, authorize(...STAFF_ROLES), validate(nutritionPlanSchema), asyncHandler(nutritionPlansController.create));
 router.patch('/nutrition-plans/:id', authenticate, authorize(...STAFF_ROLES), validate(nutritionPlanPatchSchema), asyncHandler(nutritionPlansController.update));
+router.post('/nutrition-plans/:id/duplicate', authenticate, authorize(...STAFF_ROLES), validate(duplicatePlanSchema), asyncHandler(nutritionPlansController.duplicate));
 router.delete('/nutrition-plans/:id', authenticate, authorize(...STAFF_ROLES), asyncHandler(nutritionPlansController.remove));
 
 // Check-ins

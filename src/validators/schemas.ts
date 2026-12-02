@@ -252,6 +252,10 @@ export const workoutDaySchema = z.object({
   exercises: z.array(exerciseSchema).default([]),
 });
 
+export const duplicatePlanSchema = z.object({
+  traineeId: z.string().min(1, 'اختر المتدرب'),
+});
+
 export const workoutPlanSchema = z.object({
   traineeId: z.string().min(1),
   title: z.string().min(2),
@@ -273,6 +277,7 @@ export const foodSchema = z.object({
   proteinG: z.coerce.number().default(0),
   carbsG: z.coerce.number().default(0),
   fatsG: z.coerce.number().default(0),
+  sortOrder: z.coerce.number().int().default(0),
 });
 
 export const mealSchema = z.object({

@@ -178,7 +178,7 @@ async function enrichWorkoutPlanImages<T extends { days?: any[] }>(plans: T[]): 
 const nutritionInclude = {
   meals: {
     orderBy: { sortOrder: 'asc' as const },
-    include: { foods: true },
+    include: { foods: { orderBy: { sortOrder: 'asc' as const } } },
   },
   trainee: { select: { id: true, fullName: true, email: true } },
   coach: { select: { id: true, fullName: true, email: true } },
@@ -235,7 +235,9 @@ function normalizeNutritionPlan(plan: any) {
 function normalizeMealsInput(meals: any[]) {
   return (meals || []).map((m: any) => {
     const { foods, ...meal } = m;
-    return { ...meal, ...sumFoods(foods), foods: { create: foods || [] } };
+    // Food order inside a meal = array order (drag-reorder in the builder).
+    const orderedFoods = (foods || []).map((f: any, fi: number) => ({ ...f, sortOrder: fi }));
+    return { ...meal, ...sumFoods(orderedFoods), foods: { create: orderedFoods } };
   });
 }
 
@@ -254,7 +256,7 @@ function nutritionTotalsOf(meals: any[]) {
 export const workoutPlansService = {
   async list(caller: AuthUser, traineeId?: string) {
     const where: any = {};
-    if (caller.role === 'TRAINEE') where.traineeId = caller.id;
+    if (caller.role === 'TRAINEE') { where.traineeId = caller.id; where.status = 'ACTIVE'; }
     else if (caller.role === 'COACH' && !traineeId) where.coachId = caller.id;
     if (traineeId) {
       await assertTraineeAccess(caller, traineeId);
@@ -267,6 +269,9 @@ export const workoutPlansService = {
   async getById(caller: AuthUser, id: string) {
     const plan = await prisma.workoutPlan.findUnique({ where: { id }, include: workoutInclude });
     if (!plan) throw notFound('الخطة التدريبية غير موجودة');
+    // Drafts are invisible to trainees — a copied plan appears only when
+    // the coach publishes it («إظهار الخطة للمتدرب»).
+    if (caller.role === 'TRAINEE' && plan.status !== 'ACTIVE') throw notFound('الخطة التدريبية غير موجودة');
     await assertPlanAccess(caller, plan);
     const [enriched] = await enrichWorkoutPlanImages([plan]);
     return enriched;
@@ -319,6 +324,55 @@ export const workoutPlansService = {
     return enriched;
   },
 
+  /**
+   * Duplicate a plan for ANOTHER trainee (owner request): the copy keeps
+   * every day/exercise, is assigned to the target trainee and is born
+   * DRAFT — invisible to him until the coach publishes it from the
+   * builder («إظهار الخطة للمتدرب»). Dates are NOT copied (fresh plan).
+   */
+  async duplicate(caller: AuthUser, id: string, traineeId: string) {
+    const source = await prisma.workoutPlan.findUnique({ where: { id }, include: workoutInclude });
+    if (!source) throw notFound('الخطة التدريبية غير موجودة');
+    await assertPlanAccess(caller, source);
+    await assertCanAuthorPlan(caller, traineeId);
+    const created = await prisma.workoutPlan.create({
+      data: {
+        traineeId,
+        coachId: source.coachId,
+        title: source.title,
+        description: source.description,
+        pdfUrl: source.pdfUrl,
+        status: 'DRAFT',
+        daysPerWeek: source.daysPerWeek,
+        days: {
+          create: (source.days || []).map((d: any) => ({
+            dayNumber: d.dayNumber,
+            weekNumber: d.weekNumber,
+            name: d.name,
+            focus: d.focus,
+            exercises: {
+              create: (d.exercises || []).map((e: any) => ({
+                libraryExerciseId: e.libraryExerciseId,
+                name: e.name,
+                sets: e.sets,
+                reps: e.reps,
+                restSeconds: e.restSeconds,
+                notes: e.notes,
+                videoUrl: e.videoUrl,
+                imageUrl: e.imageUrl,
+                muscleGroups: e.muscleGroups ?? [],
+                sortOrder: e.sortOrder,
+              })),
+            },
+          })),
+        },
+      },
+      include: workoutInclude,
+    });
+    const [enriched] = await enrichWorkoutPlanImages([created]);
+    return enriched;
+  },
+
   async remove(caller: AuthUser, id: string) {
     const existing = await prisma.workoutPlan.findUnique({ where: { id } });
     if (!existing) throw notFound('الخطة التدريبية غير موجودة');
@@ -331,7 +385,7 @@ export const workoutPlansService = {
 export const nutritionPlansService = {
   async list(caller: AuthUser, traineeId?: string) {
     const where: any = {};
-    if (caller.role === 'TRAINEE') where.traineeId = caller.id;
+    if (caller.role === 'TRAINEE') { where.traineeId = caller.id; where.status = 'ACTIVE'; }
     else if (caller.role === 'COACH' && !traineeId) where.coachId = caller.id;
     if (traineeId) {
       await assertTraineeAccess(caller, traineeId);
@@ -344,6 +398,7 @@ export const nutritionPlansService = {
   async getById(caller: AuthUser, id: string) {
     const plan = await prisma.nutritionPlan.findUnique({ where: { id }, include: nutritionInclude });
     if (!plan) throw notFound('الخطة الغذائية غير موجودة');
+    if (caller.role === 'TRAINEE' && plan.status !== 'ACTIVE') throw notFound('الخطة الغذائية غير موجودة');
     await assertPlanAccess(caller, plan);
     return normalizeNutritionPlan(plan);
   },
@@ -385,6 +440,41 @@ export const nutritionPlansService = {
     }
     const updated = await prisma.nutritionPlan.update({ where: { id }, data, include: nutritionInclude });
     return normalizeNutritionPlan(updated);
+  },
+
+  /** Duplicate for another trainee — born DRAFT, same contract as workout. */
+  async duplicate(caller: AuthUser, id: string, traineeId: string) {
+    const source = await prisma.nutritionPlan.findUnique({ where: { id }, include: nutritionInclude });
+    if (!source) throw notFound('الخطة الغذائية غير موجودة');
+    await assertPlanAccess(caller, source);
+    await assertCanAuthorPlan(caller, traineeId);
+    const mealsInput = (source.meals || []).map((m: any) => ({
+      name: m.name,
+      time: m.time,
+      sortOrder: m.sortOrder,
+      foods: (m.foods || []).map((f: any) => ({
+        name: f.name,
+        quantity: f.quantity,
+        unit: f.unit,
+        calories: f.calories,
+        proteinG: f.proteinG,
+        carbsG: f.carbsG,
+        fatsG: f.fatsG,
+      })),
+    }));
+    const created = await prisma.nutritionPlan.create({
+      data: {
+        traineeId,
+        coachId: source.coachId,
+        title: source.title,
+        description: source.description,
+        pdfUrl: source.pdfUrl,
+        status: 'DRAFT',
+        meals: { create: normalizeMealsInput(mealsInput) },
+      },
+      include: nutritionInclude,
+    });
+    return normalizeNutritionPlan(created);
   },
 
   async remove(caller: AuthUser, id: string) {

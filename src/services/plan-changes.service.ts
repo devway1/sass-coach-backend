@@ -63,20 +63,16 @@ export const planChangeRequestsService = {
     let plan: { id: string; title: string } | null = null;
     if (body.planId) {
       const found = await delegate.findUnique({ where: { id: body.planId } });
-      if (!found || found.traineeId !== actor.id) {
+      if (!found || found.traineeId !== actor.id || found.status !== 'ACTIVE') {
         throw badRequest('الخطة المحددة غير موجودة أو لا تخصك');
       }
       plan = found;
     } else {
       plan =
-        (await delegate.findFirst({
+        await delegate.findFirst({
           where: { traineeId: actor.id, status: 'ACTIVE' },
           orderBy: { createdAt: 'desc' },
-        })) ??
-        (await delegate.findFirst({
-          where: { traineeId: actor.id },
-          orderBy: { createdAt: 'desc' },
-        }));
+        });
     }
     if (!plan) {
       throw badRequest(
