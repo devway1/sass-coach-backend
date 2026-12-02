@@ -58,7 +58,6 @@ export const planChangeRequestsService = {
       orderBy: { createdAt: 'desc' },
     });
     if (!subscription) throw forbidden('طلب التعديل متاح فقط عند وجود اشتراك نشط');
-    if (!subscription.coachId) throw badRequest('لا يوجد مدرب مرتبط باشتراكك الحالي');
 
     const delegate = planDelegate(body.planType);
     let plan: { id: string; title: string } | null = null;
@@ -87,6 +86,22 @@ export const planChangeRequestsService = {
       );
     }
 
+    // Coach derivation — server-side only, never from the client. Primary
+    // source is the ACTIVE subscription's coach; the platform also assigns
+    // coaches on the trainee profile (the source check-ins and chat use), and
+    // seeded/legacy subscriptions may carry no coachId at all — so fall back
+    // to the profile's coach, then to the coach who authored the plan itself.
+    let coachId = subscription.coachId;
+    if (!coachId) {
+      const profile = await prisma.traineeProfile.findUnique({
+        where: { userId: actor.id },
+        select: { coachId: true },
+      });
+      coachId = profile?.coachId ?? null;
+    }
+    if (!coachId) coachId = (plan as any).coachId ?? null;
+    if (!coachId) throw badRequest('لا يوجد مدرب مرتبط باشتراكك الحالي');
+
     const pending = await prisma.planChangeRequest.findFirst({
       where: { traineeId: actor.id, planType: body.planType, status: 'PENDING' },
     });
@@ -95,7 +110,7 @@ export const planChangeRequestsService = {
     const created = await prisma.planChangeRequest.create({
       data: {
         traineeId: actor.id,
-        coachId: subscription.coachId,
+        coachId,
         planType: body.planType,
         planId: plan.id,
         message: body.message,
@@ -107,7 +122,7 @@ export const planChangeRequestsService = {
       select: { fullName: true },
     });
     await notify(
-      subscription.coachId,
+      coachId,
       'طلب تعديل جديد',
       `${trainee?.fullName || 'أحد متدربيك'} طلب تعديلاً على ${PLAN_TYPE_LABELS[body.planType]}: «${body.message.slice(0, 120)}»`,
       'INFO',
