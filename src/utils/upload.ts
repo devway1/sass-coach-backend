@@ -56,7 +56,15 @@ export const upload = multer({
 export async function storeFile(file: Express.Multer.File, baseUrl: string): Promise<string> {
   if (hasCloudinary) {
     try {
-      const res = await cloudinary.uploader.upload(file.path, { folder: 'sass-coach' });
+      // PDFs MUST be stored as resource_type 'raw': Cloudinary blocks PDF
+      // delivery through the image pipeline by default (HTTP 401 "deny or
+      // ACL failure"), which made coach-uploaded plan PDFs unviewable.
+      // Raw delivery serves them publicly as application/pdf — they render
+      // inline in the trainee's viewer AND download. Images keep 'image'.
+      const res = await cloudinary.uploader.upload(file.path, {
+        folder: 'sass-coach',
+        resource_type: file.mimetype === 'application/pdf' ? 'raw' : 'image',
+      });
       fs.unlink(file.path, () => undefined);
       return res.secure_url;
     } catch (err) {
