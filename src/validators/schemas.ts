@@ -170,7 +170,7 @@ export const packageSchema = z.object({
   slug: z.string().min(2).optional(),
   description: optionalString,
   price: z.coerce.number().min(0),
-  currency: z.string().default('SAR'),
+  currency: z.string().default('EGP'),
   durationMonths: z.coerce.number().int().min(1).default(1),
   features: z.array(z.string()).default([]),
   isPopular: z.boolean().default(false),

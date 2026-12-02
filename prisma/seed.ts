@@ -167,8 +167,8 @@ async function main() {
   for (const p of packagesData) {
     pkgs[p.slug] = await prisma.package.upsert({
       where: { slug: p.slug },
-      update: { name: p.name, price: p.price, features: p.features, isPopular: p.isPopular },
-      create: { ...p, currency: 'SAR' },
+      update: { name: p.name, price: p.price, features: p.features, isPopular: p.isPopular, currency: 'EGP' },
+      create: { ...p, currency: 'EGP' },
     });
   }
 
@@ -193,7 +193,7 @@ async function main() {
     await prisma.payment.create({
       data: {
         traineeId: trainee1.id, subscriptionId: sub.id, amount: pkgs['pro'].price,
-        currency: 'SAR', status: 'CONFIRMED', method: 'bank_transfer', provider: 'manual',
+        currency: 'EGP', status: 'CONFIRMED', method: 'bank_transfer', provider: 'manual',
         confirmedAt: new Date(),
       },
     });
@@ -206,7 +206,7 @@ async function main() {
     await prisma.payment.create({
       data: {
         traineeId: trainee2.id, subscriptionId: sub2.id, amount: pkgs['basic'].price,
-        currency: 'SAR', status: 'PENDING',
+        currency: 'EGP', status: 'PENDING',
       },
     });
   }
@@ -345,7 +345,7 @@ async function main() {
   const settings: Record<string, unknown> = {
     platformName: 'SASS-Coach',
     supportEmail: 'info@sass-coach.com',
-    currency: 'SAR',
+    currency: 'EGP',
     maintenanceMode: false,
   };
   for (const [key, value] of Object.entries(settings)) {

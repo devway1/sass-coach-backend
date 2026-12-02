@@ -207,7 +207,7 @@ model Package {
   slug          String   @unique
   description   String?
   price         Float
-  currency      String   @default("SAR")
+  currency      String   @default("EGP")
   durationMonths Int     @default(1)
   features      Json?
   isPopular     Boolean  @default(false)
@@ -267,7 +267,7 @@ model Payment {
   couponId      String?
   amount        Float
   discountAmount Float        @default(0)
-  currency      String        @default("SAR")
+  currency      String        @default("EGP")
   status        PaymentStatus @default(PENDING)
   method        String?
   provider      String?

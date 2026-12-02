@@ -35,8 +35,11 @@ model User {
   isActive         Boolean   @default(true)
   emailVerified    Boolean   @default(false)
   verifyTokenHash  String?
+  verifyTokenExpiry DateTime?
   resetTokenHash   String?
   resetTokenExpiry DateTime?
+  otpHash          String?
+  otpExpiry        DateTime?
   lastLoginAt      DateTime?
   lastSeenAt       DateTime?
   notificationPrefs Json?
@@ -143,7 +146,7 @@ model Package {
   slug          String   @unique
   description   String?
   price         Float
-  currency      String   @default("SAR")
+  currency      String   @default("EGP")
   durationMonths Int     @default(1)
   features      Json?
   isPopular     Boolean  @default(false)
@@ -203,7 +206,7 @@ model Payment {
   couponId      String?
   amount        Float
   discountAmount Float        @default(0)
-  currency      String        @default("SAR")
+  currency      String        @default("EGP")
   status        String @default("PENDING")
   method        String?
   provider      String?
@@ -521,4 +524,17 @@ model PlatformSetting {
   key       String   @unique
   value     Json
   updatedAt DateTime @updatedAt
+}
+
+/** Security activity log — rows are written only while the «تسجيل الأنشطة»
+ *  setting (activityLogging) is enabled in the admin security tab. */
+model ActivityLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actorName String?
+  action    String
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
