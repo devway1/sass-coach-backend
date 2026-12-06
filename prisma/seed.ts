@@ -1,5 +1,7 @@
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import fs from 'fs';
+import path from 'path';
 
 const prisma = new PrismaClient();
 const hash = (p: string) => bcrypt.hash(p, 12);
@@ -357,6 +359,28 @@ async function main() {
       create: { key, value: value as any },
     });
   }
+
+  // ── Library replacement (Ahmed's order, Dec 2026): purge the wger import
+  // and sync the exercise library from Ahmed's own Arabic exercise library
+  // (bundled snapshot: prisma/data/ahmed-library.json, taken from the live
+  // library platform API). One-time + idempotent: the purge only removes
+  // wger rows, and the import creates only exercises whose image URL is not
+  // already present — later deploys and panel edits are never disturbed.
+  const ahmedLibrary: { nameAr: string; nameEn: string; muscleGroup: string; imageUrl: string }[] =
+    JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'ahmed-library.json'), 'utf8'));
+  const purged = await prisma.libraryExercise.deleteMany({ where: { wgerId: { not: null } } });
+  if (purged.count) console.log(`  Library: purged ${purged.count} wger exercises.`);
+  let imported = 0;
+  for (const ex of ahmedLibrary) {
+    const exists = await prisma.libraryExercise.findFirst({ where: { imageStartUrl: ex.imageUrl } });
+    if (!exists) {
+      await prisma.libraryExercise.create({
+        data: { nameAr: ex.nameAr, nameEn: ex.nameEn, muscleGroup: ex.muscleGroup, imageStartUrl: ex.imageUrl },
+      });
+      imported++;
+    }
+  }
+  if (imported) console.log(`  Library: imported ${imported} exercises from Ahmed's Arabic library.`);
 
   console.log('Seed complete.');
   console.log('  Super Admin: admin@sass-coach.com / Admin@12345');

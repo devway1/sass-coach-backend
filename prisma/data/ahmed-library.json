@@ -1,0 +1,2613 @@
+[
+ {
+  "slug": "ab-crunch-machine",
+  "nameAr": "كرنش على الجهاز",
+  "nameEn": "Ab Crunch Machine",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186477/exercises/abs/ab-crunch-machine.webp"
+ },
+ {
+  "slug": "ab-wheel-rollout",
+  "nameAr": "عجلة البطن",
+  "nameEn": "Ab Wheel Rollout",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796183715/exercises/abs/ab-wheel-rollout.webp"
+ },
+ {
+  "slug": "abductor-machine",
+  "nameAr": "جهاز فتح الفخذين",
+  "nameEn": "Abductor Machine",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186069/exercises/legs/abductor-machine.webp"
+ },
+ {
+  "slug": "adductor-machine",
+  "nameAr": "جهاز ضم الفخذين",
+  "nameEn": "Adductor Machine",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186040/exercises/legs/adductor-machine.webp"
+ },
+ {
+  "slug": "anderson-squat",
+  "nameAr": "سكوات أندرسون",
+  "nameEn": "Anderson Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194356/exercises/legs/anderson-squat.webp"
+ },
+ {
+  "slug": "archer-pull-up",
+  "nameAr": "عقلة الرامي",
+  "nameEn": "Archer Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192084/exercises/back/archer-pull-up.webp"
+ },
+ {
+  "slug": "archer-push-up",
+  "nameAr": "ضغط الرامي",
+  "nameEn": "Archer Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187002/exercises/chest/archer-push-up.webp"
+ },
+ {
+  "slug": "arnold-press",
+  "nameAr": "أرنولد برس بالدمبل",
+  "nameEn": "Arnold Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176576/exercises/shoulders/arnold-press.webp"
+ },
+ {
+  "slug": "assisted-pull-up",
+  "nameAr": "عقلة بمساعدة الجهاز",
+  "nameEn": "Assisted Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188455/exercises/back/assisted-pull-up.webp"
+ },
+ {
+  "slug": "back-extension-machine",
+  "nameAr": "مد الظهر على الجهاز",
+  "nameEn": "Back Extension Machine",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796200034/exercises/back/back-extension-machine.webp"
+ },
+ {
+  "slug": "band-pull-apart",
+  "nameAr": "شد الباند للخارج",
+  "nameEn": "Band Pull-Apart",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198475/exercises/shoulders/band-pull-apart.webp"
+ },
+ {
+  "slug": "barbell-bench-press",
+  "nameAr": "بنش برس بالبار",
+  "nameEn": "Barbell Bench Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796175109/exercises/chest/barbell-bench-press.webp"
+ },
+ {
+  "slug": "barbell-bent-over-row",
+  "nameAr": "تجديف بالبار",
+  "nameEn": "Barbell Bent-Over Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176077/exercises/back/barbell-bent-over-row.webp"
+ },
+ {
+  "slug": "barbell-curl",
+  "nameAr": "كيرل بالبار",
+  "nameEn": "Barbell Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176937/exercises/arms/barbell-curl.webp"
+ },
+ {
+  "slug": "barbell-floor-press",
+  "nameAr": "بنش أرضي بالبار",
+  "nameEn": "Barbell Floor Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185667/exercises/chest/barbell-floor-press.webp"
+ },
+ {
+  "slug": "barbell-glute-bridge",
+  "nameAr": "جسر الألوية بالبار",
+  "nameEn": "Barbell Glute Bridge",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195449/exercises/legs/barbell-glute-bridge.webp"
+ },
+ {
+  "slug": "barbell-hack-squat",
+  "nameAr": "هاك سكوات بالبار",
+  "nameEn": "Barbell Hack Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197204/exercises/legs/barbell-hack-squat.webp"
+ },
+ {
+  "slug": "barbell-high-pull",
+  "nameAr": "سحب عال بالبار",
+  "nameEn": "Barbell High Pull",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198364/exercises/shoulders/barbell-high-pull.webp"
+ },
+ {
+  "slug": "barbell-lunge",
+  "nameAr": "لانجز بالبار",
+  "nameEn": "Barbell Lunge",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187291/exercises/legs/barbell-lunge.webp"
+ },
+ {
+  "slug": "barbell-overhead-press",
+  "nameAr": "ضغط كتف بالبار",
+  "nameEn": "Barbell Overhead Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176403/exercises/shoulders/barbell-overhead-press.webp"
+ },
+ {
+  "slug": "barbell-rollout",
+  "nameAr": "رول أوت بالبار",
+  "nameEn": "Barbell Rollout",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199065/exercises/abs/barbell-rollout.webp"
+ },
+ {
+  "slug": "barbell-shrug",
+  "nameAr": "شراجز بالبار",
+  "nameEn": "Barbell Shrug",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184839/exercises/shoulders/barbell-shrug.webp"
+ },
+ {
+  "slug": "barbell-squat",
+  "nameAr": "سكوات بالبار",
+  "nameEn": "Barbell Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176210/exercises/legs/barbell-squat.webp"
+ },
+ {
+  "slug": "battle-ropes",
+  "nameAr": "حبال المعركة",
+  "nameEn": "Battle Ropes",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184112/exercises/full-body/battle-ropes.webp"
+ },
+ {
+  "slug": "bayesian-curl",
+  "nameAr": "كيرل بايزي بالكابل",
+  "nameEn": "Bayesian Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189293/exercises/arms/bayesian-curl.webp"
+ },
+ {
+  "slug": "bear-crawl",
+  "nameAr": "زحف الدب",
+  "nameEn": "Bear Crawl",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185507/exercises/full-body/bear-crawl.webp"
+ },
+ {
+  "slug": "behind-the-back-wrist-curl",
+  "nameAr": "كيرل المعصم خلف الظهر",
+  "nameEn": "Behind-the-Back Wrist Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193456/exercises/arms/behind-the-back-wrist-curl.webp"
+ },
+ {
+  "slug": "behind-the-neck-press",
+  "nameAr": "ضغط خلف الرقبة بالبار",
+  "nameEn": "Behind-the-Neck Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187614/exercises/shoulders/behind-the-neck-press.webp"
+ },
+ {
+  "slug": "behind-the-neck-pull-up",
+  "nameAr": "عقلة خلف الرقبة",
+  "nameEn": "Behind-the-Neck Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192774/exercises/back/behind-the-neck-pull-up.webp"
+ },
+ {
+  "slug": "belt-squat",
+  "nameAr": "سكوات الحزام",
+  "nameEn": "Belt Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188862/exercises/legs/belt-squat.webp"
+ },
+ {
+  "slug": "bench-dip",
+  "nameAr": "غطس على البنش",
+  "nameEn": "Bench Dip",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185180/exercises/arms/bench-dip.webp"
+ },
+ {
+  "slug": "bent-over-lateral-raise",
+  "nameAr": "رفرفة جانبي منحني",
+  "nameEn": "Bent-Over Lateral Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184807/exercises/shoulders/bent-over-lateral-raise.webp"
+ },
+ {
+  "slug": "bicycle-crunch",
+  "nameAr": "كرنش العجلة",
+  "nameEn": "Bicycle Crunch",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796183873/exercises/abs/bicycle-crunch.webp"
+ },
+ {
+  "slug": "bird-dog",
+  "nameAr": "بيرد دوج",
+  "nameEn": "Bird Dog",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188564/exercises/back/bird-dog.webp"
+ },
+ {
+  "slug": "block-pull",
+  "nameAr": "سحب من على بلوكات",
+  "nameEn": "Block Pull",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195532/exercises/legs/block-pull.webp"
+ },
+ {
+  "slug": "bodyweight-squat",
+  "nameAr": "سكوات بوزن الجسم",
+  "nameEn": "Bodyweight Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197233/exercises/legs/bodyweight-squat.webp"
+ },
+ {
+  "slug": "box-jump",
+  "nameAr": "القفز على الصندوق",
+  "nameEn": "Box Jump",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185554/exercises/full-body/box-jump.webp"
+ },
+ {
+  "slug": "box-squat",
+  "nameAr": "سكوات الصندوق",
+  "nameEn": "Box Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187419/exercises/legs/box-squat.webp"
+ },
+ {
+  "slug": "bradford-press",
+  "nameAr": "ضغط برادفورد بالبار",
+  "nameEn": "Bradford Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187648/exercises/shoulders/bradford-press.webp"
+ },
+ {
+  "slug": "bulgarian-split-squat",
+  "nameAr": "سكوات بلغاري",
+  "nameEn": "Bulgarian Split Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184588/exercises/legs/bulgarian-split-squat.webp"
+ },
+ {
+  "slug": "burpee",
+  "nameAr": "بيربي",
+  "nameEn": "Burpee",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177659/exercises/full-body/burpee.webp"
+ },
+ {
+  "slug": "bus-driver",
+  "nameAr": "باص درايفر بالطارة",
+  "nameEn": "Bus Driver",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198131/exercises/shoulders/bus-driver.webp"
+ },
+ {
+  "slug": "cable-chest-press",
+  "nameAr": "ضغط صدر بالكابل",
+  "nameEn": "Cable Chest Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189884/exercises/chest/cable-chest-press.webp"
+ },
+ {
+  "slug": "cable-concentration-curl",
+  "nameAr": "كيرل تركيز بالكابل",
+  "nameEn": "Cable Concentration Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192557/exercises/arms/cable-concentration-curl.webp"
+ },
+ {
+  "slug": "cable-crossover",
+  "nameAr": "كروس أوفر بالكابل",
+  "nameEn": "Cable Crossover",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177959/exercises/chest/cable-crossover.webp"
+ },
+ {
+  "slug": "cable-crunch",
+  "nameAr": "كرنش بالكابل",
+  "nameEn": "Cable Crunch",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177401/exercises/abs/cable-crunch.webp"
+ },
+ {
+  "slug": "cable-curl",
+  "nameAr": "كيرل بالكابل",
+  "nameEn": "Cable Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796183496/exercises/arms/cable-curl.webp"
+ },
+ {
+  "slug": "cable-external-rotation",
+  "nameAr": "التدوير الخارجي بالكابل",
+  "nameEn": "Cable External Rotation",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190923/exercises/shoulders/cable-external-rotation.webp"
+ },
+ {
+  "slug": "cable-front-raise",
+  "nameAr": "رفرفة أمامي بالكابل",
+  "nameEn": "Cable Front Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184975/exercises/shoulders/cable-front-raise.webp"
+ },
+ {
+  "slug": "cable-hammer-curl",
+  "nameAr": "هامر كيرل بالكابل",
+  "nameEn": "Cable Hammer Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187813/exercises/arms/cable-hammer-curl.webp"
+ },
+ {
+  "slug": "cable-hip-abduction",
+  "nameAr": "إبعاد الرجل بالكابل",
+  "nameEn": "Cable Hip Abduction",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195238/exercises/legs/cable-hip-abduction.webp"
+ },
+ {
+  "slug": "cable-hip-adduction",
+  "nameAr": "ضم الرجل بالكابل",
+  "nameEn": "Cable Hip Adduction",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197480/exercises/legs/cable-hip-adduction.webp"
+ },
+ {
+  "slug": "cable-internal-rotation",
+  "nameAr": "تدوير داخلي بالكابل",
+  "nameEn": "Cable Internal Rotation",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191658/exercises/shoulders/cable-internal-rotation.webp"
+ },
+ {
+  "slug": "cable-kickback",
+  "nameAr": "كيك باك بالكابل",
+  "nameEn": "Cable Kickback",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186010/exercises/legs/cable-kickback.webp"
+ },
+ {
+  "slug": "cable-lateral-raise",
+  "nameAr": "رفرفة جانبي بالكابل",
+  "nameEn": "Cable Lateral Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796180024/exercises/shoulders/cable-lateral-raise.webp"
+ },
+ {
+  "slug": "cable-oblique-twist",
+  "nameAr": "لف جانبي بالكابل",
+  "nameEn": "Cable Oblique Twist",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188058/exercises/abs/cable-oblique-twist.webp"
+ },
+ {
+  "slug": "cable-preacher-curl",
+  "nameAr": "كيرل بريتشر بالكابل",
+  "nameEn": "Cable Preacher Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191835/exercises/arms/cable-preacher-curl.webp"
+ },
+ {
+  "slug": "cable-pull-through",
+  "nameAr": "بول ثرو بالكابل",
+  "nameEn": "Cable Pull-Through",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192334/exercises/legs/cable-pull-through.webp"
+ },
+ {
+  "slug": "cable-rear-delt-fly",
+  "nameAr": "رفرفة خلفي بالكابل",
+  "nameEn": "Cable Rear Delt Fly",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187520/exercises/shoulders/cable-rear-delt-fly.webp"
+ },
+ {
+  "slug": "cable-reverse-curl",
+  "nameAr": "كيرل معكوس بالكابل",
+  "nameEn": "Cable Reverse Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199507/exercises/arms/cable-reverse-curl.webp"
+ },
+ {
+  "slug": "cable-shrug",
+  "nameAr": "شراجز بالكابل",
+  "nameEn": "Cable Shrug",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188963/exercises/shoulders/cable-shrug.webp"
+ },
+ {
+  "slug": "cable-side-bend",
+  "nameAr": "انحناء جانبي بالكابل",
+  "nameEn": "Cable Side Bend",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189705/exercises/abs/cable-side-bend.webp"
+ },
+ {
+  "slug": "cable-triceps-kickback",
+  "nameAr": "كيك باك ترايسبس بالكابل",
+  "nameEn": "Cable Triceps Kickback",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189488/exercises/arms/cable-triceps-kickback.webp"
+ },
+ {
+  "slug": "cable-upright-row",
+  "nameAr": "سحب عمودي بالكابل",
+  "nameEn": "Cable Upright Row",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186232/exercises/shoulders/cable-upright-row.webp"
+ },
+ {
+  "slug": "cable-wrist-curl",
+  "nameAr": "كيرل المعصم بالكابل",
+  "nameEn": "Cable Wrist Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193411/exercises/arms/cable-wrist-curl.webp"
+ },
+ {
+  "slug": "calf-press",
+  "nameAr": "سمانة على الليج برس",
+  "nameEn": "Calf Press on Leg Press",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190392/exercises/legs/calf-press.webp"
+ },
+ {
+  "slug": "captains-chair-leg-raise",
+  "nameAr": "رفع الرجلين على الكرسي",
+  "nameEn": "Captain's Chair Leg Raise",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189571/exercises/abs/captains-chair-leg-raise.webp"
+ },
+ {
+  "slug": "chest-dip",
+  "nameAr": "غطس الصدر على المتوازي",
+  "nameEn": "Chest Dip",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187027/exercises/chest/chest-dip.webp"
+ },
+ {
+  "slug": "chest-press-machine",
+  "nameAr": "دفع صدر بالجهاز",
+  "nameEn": "Chest Press Machine",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184195/exercises/chest/chest-press-machine.webp"
+ },
+ {
+  "slug": "chest-supported-rear-delt-raise",
+  "nameAr": "رفع كتف خلفي على بنش مائل",
+  "nameEn": "Chest-Supported Rear Delt Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198170/exercises/shoulders/chest-supported-rear-delt-raise.webp"
+ },
+ {
+  "slug": "chest-supported-row",
+  "nameAr": "تجديف بدعم الصدر",
+  "nameEn": "Chest-Supported Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796178604/exercises/back/chest-supported-row.webp"
+ },
+ {
+  "slug": "chest-to-bar-pull-up",
+  "nameAr": "عقلة للصدر",
+  "nameEn": "Chest-to-Bar Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193707/exercises/back/chest-to-bar-pull-up.webp"
+ },
+ {
+  "slug": "chin-up",
+  "nameAr": "عقلة بقبضة معكوسة",
+  "nameEn": "Chin-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796175995/exercises/back/chin-up.webp"
+ },
+ {
+  "slug": "clean-and-jerk",
+  "nameAr": "النطر بالبار",
+  "nameEn": "Clean and Jerk",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796200292/exercises/full-body/clean-and-jerk.webp"
+ },
+ {
+  "slug": "clean-and-press",
+  "nameAr": "كلين ودفع بالبار",
+  "nameEn": "Clean and Press",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177724/exercises/full-body/clean-and-press.webp"
+ },
+ {
+  "slug": "close-grip-bench-press",
+  "nameAr": "بنش برس بقبضة ضيقة",
+  "nameEn": "Close-Grip Bench Press",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185047/exercises/arms/close-grip-bench-press.webp"
+ },
+ {
+  "slug": "close-grip-lat-pulldown",
+  "nameAr": "سحب علوي قبضة ضيقة",
+  "nameEn": "Close-Grip Lat Pulldown",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185861/exercises/back/close-grip-lat-pulldown.webp"
+ },
+ {
+  "slug": "close-grip-push-up",
+  "nameAr": "ضغط بقبضة ضيقة",
+  "nameEn": "Close-Grip Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188284/exercises/chest/close-grip-push-up.webp"
+ },
+ {
+  "slug": "commando-pull-up",
+  "nameAr": "عقلة كوماندو",
+  "nameEn": "Commando Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191975/exercises/back/commando-pull-up.webp"
+ },
+ {
+  "slug": "concentration-curl",
+  "nameAr": "كيرل تركيز",
+  "nameEn": "Concentration Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177126/exercises/arms/concentration-curl.webp"
+ },
+ {
+  "slug": "copenhagen-adduction",
+  "nameAr": "كوبنهاجن للعضلة الضامة",
+  "nameEn": "Copenhagen Adduction",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197899/exercises/legs/copenhagen-adduction.webp"
+ },
+ {
+  "slug": "cossack-squat",
+  "nameAr": "سكوات كوساك",
+  "nameEn": "Cossack Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193143/exercises/legs/cossack-squat.webp"
+ },
+ {
+  "slug": "cross-body-hammer-curl",
+  "nameAr": "هامر كيرل عبر الجسم",
+  "nameEn": "Cross-Body Hammer Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191075/exercises/arms/cross-body-hammer-curl.webp"
+ },
+ {
+  "slug": "crunch",
+  "nameAr": "كرنش أرضي",
+  "nameEn": "Crunch",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177430/exercises/abs/crunch.webp"
+ },
+ {
+  "slug": "cuban-rotation",
+  "nameAr": "التدوير الكوبي بالبار",
+  "nameEn": "Cuban Rotation",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190751/exercises/shoulders/cuban-rotation.webp"
+ },
+ {
+  "slug": "curtsy-lunge",
+  "nameAr": "كيرتسي لانجز",
+  "nameEn": "Curtsy Lunge",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192974/exercises/legs/curtsy-lunge.webp"
+ },
+ {
+  "slug": "dead-bug",
+  "nameAr": "الحشرة الميتة",
+  "nameEn": "Dead Bug",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796183808/exercises/abs/dead-bug.webp"
+ },
+ {
+  "slug": "deadlift",
+  "nameAr": "ديدليفت بالبار",
+  "nameEn": "Deadlift",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177582/exercises/full-body/deadlift.webp"
+ },
+ {
+  "slug": "decline-barbell-bench-press",
+  "nameAr": "بنش انحدار بالبار",
+  "nameEn": "Decline Barbell Bench Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796175961/exercises/chest/decline-barbell-bench-press.webp"
+ },
+ {
+  "slug": "decline-cable-chest-press",
+  "nameAr": "ضغط صدر منحدر بالكابل",
+  "nameEn": "Decline Cable Chest Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196309/exercises/chest/decline-cable-chest-press.webp"
+ },
+ {
+  "slug": "decline-cable-fly",
+  "nameAr": "تفتيح منحدر بالكابل",
+  "nameEn": "Decline Cable Fly",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186862/exercises/chest/decline-cable-fly.webp"
+ },
+ {
+  "slug": "decline-chest-press-machine",
+  "nameAr": "ضغط صدر منحدر على الجهاز",
+  "nameEn": "Decline Chest Press Machine",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196416/exercises/chest/decline-chest-press-machine.webp"
+ },
+ {
+  "slug": "decline-crunch",
+  "nameAr": "كرنش منحدر",
+  "nameEn": "Decline Crunch",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796183678/exercises/abs/decline-crunch.webp"
+ },
+ {
+  "slug": "decline-dumbbell-bench-press",
+  "nameAr": "بنش انحدار بالدمبل",
+  "nameEn": "Decline Dumbbell Bench Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177884/exercises/chest/decline-dumbbell-bench-press.webp"
+ },
+ {
+  "slug": "decline-dumbbell-fly",
+  "nameAr": "تفتيح منحدر بالدمبل",
+  "nameEn": "Decline Dumbbell Fly",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189853/exercises/chest/decline-dumbbell-fly.webp"
+ },
+ {
+  "slug": "decline-leg-raise",
+  "nameAr": "رفع الرجلين على بنش منحدر",
+  "nameEn": "Decline Leg Raise",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199113/exercises/abs/decline-leg-raise.webp"
+ },
+ {
+  "slug": "decline-push-up",
+  "nameAr": "ضغط منحدر",
+  "nameEn": "Decline Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188223/exercises/chest/decline-push-up.webp"
+ },
+ {
+  "slug": "decline-sit-up",
+  "nameAr": "سيت أب على المنحدر",
+  "nameEn": "Decline Sit-Up",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189640/exercises/abs/decline-sit-up.webp"
+ },
+ {
+  "slug": "decline-smith-machine-press",
+  "nameAr": "بنش منحدر على السميث",
+  "nameEn": "Decline Smith Machine Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191234/exercises/chest/decline-smith-machine-press.webp"
+ },
+ {
+  "slug": "deficit-deadlift",
+  "nameAr": "ديدليفت من ارتفاع منخفض",
+  "nameEn": "Deficit Deadlift",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195476/exercises/legs/deficit-deadlift.webp"
+ },
+ {
+  "slug": "deficit-push-up",
+  "nameAr": "ضغط بعمق زائد",
+  "nameEn": "Deficit Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196562/exercises/chest/deficit-push-up.webp"
+ },
+ {
+  "slug": "devils-press",
+  "nameAr": "ديفلز برس بالدمبل",
+  "nameEn": "Devil's Press",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185480/exercises/full-body/devils-press.webp"
+ },
+ {
+  "slug": "diamond-push-up",
+  "nameAr": "ضغط الماسة",
+  "nameEn": "Diamond Push-Up",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185147/exercises/arms/diamond-push-up.webp"
+ },
+ {
+  "slug": "donkey-calf-raise",
+  "nameAr": "سمانة الحمار",
+  "nameEn": "Donkey Calf Raise",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190547/exercises/legs/donkey-calf-raise.webp"
+ },
+ {
+  "slug": "drag-curl",
+  "nameAr": "دراج كيرل",
+  "nameEn": "Drag Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187786/exercises/arms/drag-curl.webp"
+ },
+ {
+  "slug": "dragon-flag",
+  "nameAr": "دراجون فلاج",
+  "nameEn": "Dragon Flag",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198858/exercises/abs/dragon-flag.webp"
+ },
+ {
+  "slug": "dumbbell-bench-press",
+  "nameAr": "بنش برس بالدمبل",
+  "nameEn": "Dumbbell Bench Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796175962/exercises/chest/dumbbell-bench-press.webp"
+ },
+ {
+  "slug": "dumbbell-bent-over-row",
+  "nameAr": "تجديف بالدمبل منحني",
+  "nameEn": "Dumbbell Bent-Over Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187116/exercises/back/dumbbell-bent-over-row.webp"
+ },
+ {
+  "slug": "dumbbell-curl",
+  "nameAr": "كيرل بالدمبل",
+  "nameEn": "Dumbbell Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176986/exercises/arms/dumbbell-curl.webp"
+ },
+ {
+  "slug": "dumbbell-deadlift",
+  "nameAr": "ديدليفت بالدمبل",
+  "nameEn": "Dumbbell Deadlift",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197142/exercises/legs/dumbbell-deadlift.webp"
+ },
+ {
+  "slug": "dumbbell-floor-press",
+  "nameAr": "بنش أرضي بالدمبل",
+  "nameEn": "Dumbbell Floor Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185636/exercises/chest/dumbbell-floor-press.webp"
+ },
+ {
+  "slug": "dumbbell-fly",
+  "nameAr": "تفتيح بالدمبل",
+  "nameEn": "Dumbbell Fly",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177909/exercises/chest/dumbbell-fly.webp"
+ },
+ {
+  "slug": "dumbbell-lunge",
+  "nameAr": "طعنات بالدمبل",
+  "nameEn": "Dumbbell Lunge",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184767/exercises/legs/dumbbell-lunge.webp"
+ },
+ {
+  "slug": "dumbbell-pullover",
+  "nameAr": "بول أوفر بالدمبل",
+  "nameEn": "Dumbbell Pullover",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185913/exercises/back/dumbbell-pullover.webp"
+ },
+ {
+  "slug": "dumbbell-rear-delt-row",
+  "nameAr": "سحب دمبل للكتف الخلفي",
+  "nameEn": "Dumbbell Rear Delt Row",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198291/exercises/shoulders/dumbbell-rear-delt-row.webp"
+ },
+ {
+  "slug": "dumbbell-reverse-wrist-curl",
+  "nameAr": "كيرل المعصم المعكوس بالدمبل",
+  "nameEn": "Dumbbell Reverse Wrist Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193273/exercises/arms/dumbbell-reverse-wrist-curl.webp"
+ },
+ {
+  "slug": "dumbbell-romanian-deadlift",
+  "nameAr": "ديدليفت روماني بالدمبل",
+  "nameEn": "Dumbbell Romanian Deadlift",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192178/exercises/legs/dumbbell-romanian-deadlift.webp"
+ },
+ {
+  "slug": "dumbbell-shoulder-press",
+  "nameAr": "ضغط كتف بالدمبل",
+  "nameEn": "Dumbbell Shoulder Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176498/exercises/shoulders/dumbbell-shoulder-press.webp"
+ },
+ {
+  "slug": "dumbbell-shrug",
+  "nameAr": "شراجز بالدمبل",
+  "nameEn": "Dumbbell Shrug",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184945/exercises/shoulders/dumbbell-shrug.webp"
+ },
+ {
+  "slug": "dumbbell-side-bend",
+  "nameAr": "انحناء جانبي بالدمبل",
+  "nameEn": "Dumbbell Side Bend",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198711/exercises/abs/dumbbell-side-bend.webp"
+ },
+ {
+  "slug": "dumbbell-snatch",
+  "nameAr": "الخطف بالدمبل",
+  "nameEn": "Dumbbell Snatch",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796200358/exercises/full-body/dumbbell-snatch.webp"
+ },
+ {
+  "slug": "dumbbell-squat",
+  "nameAr": "سكوات بالدمبل",
+  "nameEn": "Dumbbell Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192880/exercises/legs/dumbbell-squat.webp"
+ },
+ {
+  "slug": "dumbbell-step-down",
+  "nameAr": "نزول من على صندوق بالدمبل",
+  "nameEn": "Dumbbell Step-Down",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195617/exercises/legs/dumbbell-step-down.webp"
+ },
+ {
+  "slug": "dumbbell-step-up",
+  "nameAr": "ستيب أب بالدمبل",
+  "nameEn": "Dumbbell Step-Up",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187395/exercises/legs/dumbbell-step-up.webp"
+ },
+ {
+  "slug": "dumbbell-upright-row",
+  "nameAr": "سحب عمودي بالدمبل",
+  "nameEn": "Dumbbell Upright Row",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187584/exercises/shoulders/dumbbell-upright-row.webp"
+ },
+ {
+  "slug": "dumbbell-wrist-curl",
+  "nameAr": "كيرل المعصم بالدمبل",
+  "nameEn": "Dumbbell Wrist Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192623/exercises/arms/dumbbell-wrist-curl.webp"
+ },
+ {
+  "slug": "ez-bar-curl",
+  "nameAr": "كيرل بالبار المتعرج",
+  "nameEn": "EZ Bar Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796183440/exercises/arms/ez-bar-curl.webp"
+ },
+ {
+  "slug": "ez-bar-reverse-curl",
+  "nameAr": "كيرل معكوس ببار EZ",
+  "nameEn": "EZ-Bar Reverse Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193186/exercises/arms/ez-bar-reverse-curl.webp"
+ },
+ {
+  "slug": "ez-bar-skull-crusher",
+  "nameAr": "سكال كراشر ببار EZ",
+  "nameEn": "EZ-Bar Skull Crusher",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187899/exercises/arms/ez-bar-skull-crusher.webp"
+ },
+ {
+  "slug": "face-pull",
+  "nameAr": "سحب للوجه بالكابل",
+  "nameEn": "Face Pull",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796180107/exercises/shoulders/face-pull.webp"
+ },
+ {
+  "slug": "farmers-carry",
+  "nameAr": "مشية المزارع بالدمبل",
+  "nameEn": "Farmer's Carry",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184039/exercises/full-body/farmers-carry.webp"
+ },
+ {
+  "slug": "flutter-kicks",
+  "nameAr": "رفرفة الرجلين",
+  "nameEn": "Flutter Kicks",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186663/exercises/abs/flutter-kicks.webp"
+ },
+ {
+  "slug": "frog-pump",
+  "nameAr": "فروج بامب",
+  "nameEn": "Frog Pump",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195306/exercises/legs/frog-pump.webp"
+ },
+ {
+  "slug": "front-raise",
+  "nameAr": "رفرفة أمامي بالدمبل",
+  "nameEn": "Front Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176549/exercises/shoulders/front-raise.webp"
+ },
+ {
+  "slug": "front-squat",
+  "nameAr": "سكوات أمامي",
+  "nameEn": "Front Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796179405/exercises/legs/front-squat.webp"
+ },
+ {
+  "slug": "glute-bridge",
+  "nameAr": "جسر الألوية",
+  "nameEn": "Glute Bridge",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185986/exercises/legs/glute-bridge.webp"
+ },
+ {
+  "slug": "kickback-machine",
+  "nameAr": "كيك باك على الجهاز",
+  "nameEn": "Glute Kickback Machine",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197356/exercises/legs/kickback-machine.webp"
+ },
+ {
+  "slug": "glute-ham-raise",
+  "nameAr": "جلوت هام ريز",
+  "nameEn": "Glute-Ham Raise",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195109/exercises/legs/glute-ham-raise.webp"
+ },
+ {
+  "slug": "goblet-squat",
+  "nameAr": "سكوات جوبلت",
+  "nameEn": "Goblet Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184706/exercises/legs/goblet-squat.webp"
+ },
+ {
+  "slug": "good-morning",
+  "nameAr": "جود مورنينج بالبار",
+  "nameEn": "Good Morning",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184405/exercises/back/good-morning.webp"
+ },
+ {
+  "slug": "gorilla-row",
+  "nameAr": "تجديف الغوريلا بالدمبل",
+  "nameEn": "Gorilla Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796200085/exercises/back/gorilla-row.webp"
+ },
+ {
+  "slug": "guillotine-press",
+  "nameAr": "ضغط المقصلة بالبار",
+  "nameEn": "Guillotine Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189976/exercises/chest/guillotine-press.webp"
+ },
+ {
+  "slug": "hack-squat",
+  "nameAr": "هاك سكوات",
+  "nameEn": "Hack Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796179342/exercises/legs/hack-squat.webp"
+ },
+ {
+  "slug": "hack-squat-calf-raise",
+  "nameAr": "سمانة على الهاك سكوات",
+  "nameEn": "Hack Squat Calf Raise",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194796/exercises/legs/hack-squat-calf-raise.webp"
+ },
+ {
+  "slug": "half-kneeling-one-arm-lat-pulldown",
+  "nameAr": "سحب علوي بذراع واحدة نصف راكع",
+  "nameEn": "Half-Kneeling One-Arm Lat Pulldown",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796200124/exercises/back/half-kneeling-one-arm-lat-pulldown.webp"
+ },
+ {
+  "slug": "hammer-curl",
+  "nameAr": "هامر كيرل",
+  "nameEn": "Hammer Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177041/exercises/arms/hammer-curl.webp"
+ },
+ {
+  "slug": "handstand-push-up",
+  "nameAr": "ضغط الوقوف على اليدين",
+  "nameEn": "Handstand Push-Up",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186207/exercises/shoulders/handstand-push-up.webp"
+ },
+ {
+  "slug": "hanging-knee-raise",
+  "nameAr": "رفع الركب معلّق",
+  "nameEn": "Hanging Knee Raise",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185418/exercises/abs/hanging-knee-raise.webp"
+ },
+ {
+  "slug": "hanging-leg-raise",
+  "nameAr": "رفع الرجلين معلّق",
+  "nameEn": "Hanging Leg Raise",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177458/exercises/abs/hanging-leg-raise.webp"
+ },
+ {
+  "slug": "hanging-oblique-knee-raise",
+  "nameAr": "رفع الركب الجانبي معلّق",
+  "nameEn": "Hanging Oblique Knee Raise",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189674/exercises/abs/hanging-oblique-knee-raise.webp"
+ },
+ {
+  "slug": "heel-touches",
+  "nameAr": "لمس الكعبين",
+  "nameEn": "Heel Touches",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198752/exercises/abs/heel-touches.webp"
+ },
+ {
+  "slug": "heel-elevated-squat",
+  "nameAr": "سكوات بالكعب المرفوع",
+  "nameEn": "Heel-Elevated Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194480/exercises/legs/heel-elevated-squat.webp"
+ },
+ {
+  "slug": "hex-press",
+  "nameAr": "ضغط هيكس بالدمبل",
+  "nameEn": "Hex Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188406/exercises/chest/hex-press.webp"
+ },
+ {
+  "slug": "high-cable-curl",
+  "nameAr": "كيرل بالكابل العالي",
+  "nameEn": "High Cable Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192404/exercises/arms/high-cable-curl.webp"
+ },
+ {
+  "slug": "high-row-machine",
+  "nameAr": "تجديف عالي على الجهاز",
+  "nameEn": "High Row Machine",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190158/exercises/back/high-row-machine.webp"
+ },
+ {
+  "slug": "hindu-push-up",
+  "nameAr": "ضغط هندوسي",
+  "nameEn": "Hindu Push-Up",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198513/exercises/shoulders/hindu-push-up.webp"
+ },
+ {
+  "slug": "hip-thrust",
+  "nameAr": "هيب ثراست بالبار",
+  "nameEn": "Hip Thrust",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185957/exercises/legs/hip-thrust.webp"
+ },
+ {
+  "slug": "hip-thrust-machine",
+  "nameAr": "هيب ثراست على الجهاز",
+  "nameEn": "Hip Thrust Machine",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197274/exercises/legs/hip-thrust-machine.webp"
+ },
+ {
+  "slug": "hollow-hold",
+  "nameAr": "ثبات الهولو",
+  "nameEn": "Hollow Hold",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199303/exercises/abs/hollow-hold.webp"
+ },
+ {
+  "slug": "hyperextension",
+  "nameAr": "تمديد الظهر على الجهاز",
+  "nameEn": "Hyperextension",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184425/exercises/back/hyperextension.webp"
+ },
+ {
+  "slug": "incline-barbell-bench-press",
+  "nameAr": "بنش مائل بالبار",
+  "nameEn": "Incline Barbell Bench Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796175504/exercises/chest/incline-barbell-bench-press.webp"
+ },
+ {
+  "slug": "incline-cable-chest-press",
+  "nameAr": "ضغط صدر مائل بالكابل",
+  "nameEn": "Incline Cable Chest Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196053/exercises/chest/incline-cable-chest-press.webp"
+ },
+ {
+  "slug": "incline-cable-curl",
+  "nameAr": "كيرل مائل بالكابل",
+  "nameEn": "Incline Cable Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191870/exercises/arms/incline-cable-curl.webp"
+ },
+ {
+  "slug": "incline-cable-fly",
+  "nameAr": "تفتيح مائل بالكابل",
+  "nameEn": "Incline Cable Fly",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185601/exercises/chest/incline-cable-fly.webp"
+ },
+ {
+  "slug": "incline-chest-press-machine",
+  "nameAr": "ضغط صدر مائل على الجهاز",
+  "nameEn": "Incline Chest Press Machine",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189949/exercises/chest/incline-chest-press-machine.webp"
+ },
+ {
+  "slug": "incline-dumbbell-bench-press",
+  "nameAr": "بنش مائل بالدمبل",
+  "nameEn": "Incline Dumbbell Bench Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177832/exercises/chest/incline-dumbbell-bench-press.webp"
+ },
+ {
+  "slug": "incline-dumbbell-curl",
+  "nameAr": "كيرل مائل بالدمبل",
+  "nameEn": "Incline Dumbbell Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796183470/exercises/arms/incline-dumbbell-curl.webp"
+ },
+ {
+  "slug": "incline-dumbbell-fly",
+  "nameAr": "تفتيح مائل بالدمبل",
+  "nameEn": "Incline Dumbbell Fly",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177933/exercises/chest/incline-dumbbell-fly.webp"
+ },
+ {
+  "slug": "incline-lateral-raise",
+  "nameAr": "رفرفة جانبي على المائل",
+  "nameEn": "Incline Lateral Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189061/exercises/shoulders/incline-lateral-raise.webp"
+ },
+ {
+  "slug": "incline-push-up",
+  "nameAr": "ضغط مائل على البنش",
+  "nameEn": "Incline Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186895/exercises/chest/incline-push-up.webp"
+ },
+ {
+  "slug": "incline-smith-machine-press",
+  "nameAr": "بنش مائل على السميث",
+  "nameEn": "Incline Smith Machine Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189753/exercises/chest/incline-smith-machine-press.webp"
+ },
+ {
+  "slug": "incline-triceps-extension",
+  "nameAr": "ترايسبس على المائل بالدمبل",
+  "nameEn": "Incline Triceps Extension",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189339/exercises/arms/incline-triceps-extension.webp"
+ },
+ {
+  "slug": "inverted-row",
+  "nameAr": "تجديف مقلوب بوزن الجسم",
+  "nameEn": "Inverted Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796178638/exercises/back/inverted-row.webp"
+ },
+ {
+  "slug": "jm-press",
+  "nameAr": "جي إم برس بالبار",
+  "nameEn": "JM Press",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191192/exercises/arms/jm-press.webp"
+ },
+ {
+  "slug": "jefferson-squat",
+  "nameAr": "سكوات جيفرسون",
+  "nameEn": "Jefferson Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188748/exercises/legs/jefferson-squat.webp"
+ },
+ {
+  "slug": "jump-squat",
+  "nameAr": "سكوات بالقفز",
+  "nameEn": "Jump Squat",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185531/exercises/full-body/jump-squat.webp"
+ },
+ {
+  "slug": "jumping-pull-up",
+  "nameAr": "عقلة بالقفز",
+  "nameEn": "Jumping Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193591/exercises/back/jumping-pull-up.webp"
+ },
+ {
+  "slug": "kang-squat",
+  "nameAr": "سكوات كانج",
+  "nameEn": "Kang Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194502/exercises/legs/kang-squat.webp"
+ },
+ {
+  "slug": "kelso-shrug",
+  "nameAr": "شرجز كيلسو",
+  "nameEn": "Kelso Shrug",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796200162/exercises/back/kelso-shrug.webp"
+ },
+ {
+  "slug": "kettlebell-curl",
+  "nameAr": "كيرل بالكيتل بيل",
+  "nameEn": "Kettlebell Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199711/exercises/arms/kettlebell-curl.webp"
+ },
+ {
+  "slug": "kettlebell-deadlift",
+  "nameAr": "ديدليفت بالكيتل بيل",
+  "nameEn": "Kettlebell Deadlift",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192222/exercises/legs/kettlebell-deadlift.webp"
+ },
+ {
+  "slug": "kettlebell-press",
+  "nameAr": "ضغط كيتل بيل",
+  "nameEn": "Kettlebell Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186173/exercises/shoulders/kettlebell-press.webp"
+ },
+ {
+  "slug": "kettlebell-row",
+  "nameAr": "تجديف بالكيتل بيل",
+  "nameEn": "Kettlebell Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187242/exercises/back/kettlebell-row.webp"
+ },
+ {
+  "slug": "kettlebell-swing",
+  "nameAr": "سوينج بالكيتل بيل",
+  "nameEn": "Kettlebell Swing",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177617/exercises/full-body/kettlebell-swing.webp"
+ },
+ {
+  "slug": "kickstand-romanian-deadlift",
+  "nameAr": "ديدليفت روماني كيك ستاند",
+  "nameEn": "Kickstand Romanian Deadlift",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197668/exercises/legs/kickstand-romanian-deadlift.webp"
+ },
+ {
+  "slug": "kipping-pull-up",
+  "nameAr": "عقلة كيبينج",
+  "nameEn": "Kipping Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193621/exercises/back/kipping-pull-up.webp"
+ },
+ {
+  "slug": "l-sit-pull-up",
+  "nameAr": "عقلة إل سيت",
+  "nameEn": "L-Sit Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192701/exercises/back/l-sit-pull-up.webp"
+ },
+ {
+  "slug": "landmine-press",
+  "nameAr": "ضغط لاندماين بالبار",
+  "nameEn": "Landmine Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185759/exercises/chest/landmine-press.webp"
+ },
+ {
+  "slug": "landmine-row",
+  "nameAr": "لاندماين رو",
+  "nameEn": "Landmine Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188630/exercises/back/landmine-row.webp"
+ },
+ {
+  "slug": "landmine-shoulder-press",
+  "nameAr": "ضغط كتف لاندماين",
+  "nameEn": "Landmine Shoulder Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190986/exercises/shoulders/landmine-shoulder-press.webp"
+ },
+ {
+  "slug": "landmine-squat",
+  "nameAr": "سكوات لاند ماين",
+  "nameEn": "Landmine Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194259/exercises/legs/landmine-squat.webp"
+ },
+ {
+  "slug": "landmine-twist",
+  "nameAr": "تويست باللاند ماين",
+  "nameEn": "Landmine Twist",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198946/exercises/abs/landmine-twist.webp"
+ },
+ {
+  "slug": "larsen-press",
+  "nameAr": "بنش برس لارسن",
+  "nameEn": "Larsen Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196600/exercises/chest/larsen-press.webp"
+ },
+ {
+  "slug": "lat-pulldown",
+  "nameAr": "سحب علوي",
+  "nameEn": "Lat Pulldown",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176027/exercises/back/lat-pulldown.webp"
+ },
+ {
+  "slug": "lateral-lunge",
+  "nameAr": "طعن جانبي",
+  "nameEn": "Lateral Lunge",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193052/exercises/legs/lateral-lunge.webp"
+ },
+ {
+  "slug": "lateral-raise",
+  "nameAr": "رفرفة جانبي بالدمبل",
+  "nameEn": "Lateral Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176522/exercises/shoulders/lateral-raise.webp"
+ },
+ {
+  "slug": "lateral-to-front-raise",
+  "nameAr": "رفع جانبي إلى أمامي",
+  "nameEn": "Lateral-to-Front Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198632/exercises/shoulders/lateral-to-front-raise.webp"
+ },
+ {
+  "slug": "leg-extension",
+  "nameAr": "تمديد الأرجل على الجهاز",
+  "nameEn": "Leg Extension",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176324/exercises/legs/leg-extension.webp"
+ },
+ {
+  "slug": "leg-press",
+  "nameAr": "ليج برس",
+  "nameEn": "Leg Press",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176245/exercises/legs/leg-press.webp"
+ },
+ {
+  "slug": "low-cable-crossover",
+  "nameAr": "كروس أوفر سفلي بالكابل",
+  "nameEn": "Low Cable Crossover",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184316/exercises/chest/low-cable-crossover.webp"
+ },
+ {
+  "slug": "lu-raise",
+  "nameAr": "رفرفة لو بالدمبل",
+  "nameEn": "Lu Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187490/exercises/shoulders/lu-raise.webp"
+ },
+ {
+  "slug": "lying-cable-pullover",
+  "nameAr": "بول أوفر بالكابل مستلقي",
+  "nameEn": "Lying Cable Pullover",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191417/exercises/back/lying-cable-pullover.webp"
+ },
+ {
+  "slug": "lying-dumbbell-curl",
+  "nameAr": "كيرل بالدمبل مستلقي",
+  "nameEn": "Lying Dumbbell Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199777/exercises/arms/lying-dumbbell-curl.webp"
+ },
+ {
+  "slug": "lying-dumbbell-triceps-extension",
+  "nameAr": "سكال كراشر بالدمبل",
+  "nameEn": "Lying Dumbbell Triceps Extension",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191790/exercises/arms/lying-dumbbell-triceps-extension.webp"
+ },
+ {
+  "slug": "lying-leg-curl",
+  "nameAr": "ليج كيرل",
+  "nameEn": "Lying Leg Curl",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796179187/exercises/legs/lying-leg-curl.webp"
+ },
+ {
+  "slug": "lying-leg-raise",
+  "nameAr": "رفع الرجلين مستلقي",
+  "nameEn": "Lying Leg Raise",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185318/exercises/abs/lying-leg-raise.webp"
+ },
+ {
+  "slug": "machine-biceps-curl",
+  "nameAr": "كيرل بايسبس على الجهاز",
+  "nameEn": "Machine Biceps Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186368/exercises/arms/machine-biceps-curl.webp"
+ },
+ {
+  "slug": "machine-lateral-raise",
+  "nameAr": "رفرفة جانبي على الجهاز",
+  "nameEn": "Machine Lateral Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185005/exercises/shoulders/machine-lateral-raise.webp"
+ },
+ {
+  "slug": "machine-rear-delt-fly",
+  "nameAr": "فتح كتف خلفي على الجهاز",
+  "nameEn": "Machine Rear Delt Fly",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198068/exercises/shoulders/machine-rear-delt-fly.webp"
+ },
+ {
+  "slug": "machine-row",
+  "nameAr": "تجديف على الجهاز",
+  "nameEn": "Machine Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190032/exercises/back/machine-row.webp"
+ },
+ {
+  "slug": "machine-shrug",
+  "nameAr": "شراج بالجهاز",
+  "nameEn": "Machine Shrug",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191544/exercises/shoulders/machine-shrug.webp"
+ },
+ {
+  "slug": "man-maker",
+  "nameAr": "مان ميكر بالدمبل",
+  "nameEn": "Man Maker",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185458/exercises/full-body/man-maker.webp"
+ },
+ {
+  "slug": "meadows-row",
+  "nameAr": "تجديف ميدوز",
+  "nameEn": "Meadows Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184431/exercises/back/meadows-row.webp"
+ },
+ {
+  "slug": "mixed-grip-pull-up",
+  "nameAr": "عقلة قبضة مختلطة",
+  "nameEn": "Mixed-Grip Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192742/exercises/back/mixed-grip-pull-up.webp"
+ },
+ {
+  "slug": "mountain-climber",
+  "nameAr": "متسلق الجبل",
+  "nameEn": "Mountain Climber",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796183748/exercises/abs/mountain-climber.webp"
+ },
+ {
+  "slug": "muscle-up",
+  "nameAr": "ماسل أب",
+  "nameEn": "Muscle-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192675/exercises/back/muscle-up.webp"
+ },
+ {
+  "slug": "negative-pull-up",
+  "nameAr": "عقلة سلبية",
+  "nameEn": "Negative Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193555/exercises/back/negative-pull-up.webp"
+ },
+ {
+  "slug": "neutral-grip-lat-pulldown",
+  "nameAr": "سحب علوي قبضة محايدة",
+  "nameEn": "Neutral-Grip Lat Pulldown",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187193/exercises/back/neutral-grip-lat-pulldown.webp"
+ },
+ {
+  "slug": "neutral-grip-pull-up",
+  "nameAr": "عقلة بقبضة متعادلة",
+  "nameEn": "Neutral-Grip Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199973/exercises/back/neutral-grip-pull-up.webp"
+ },
+ {
+  "slug": "nordic-curl",
+  "nameAr": "كيرل نورديك",
+  "nameEn": "Nordic Curl",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188679/exercises/legs/nordic-curl.webp"
+ },
+ {
+  "slug": "one-arm-cable-curl",
+  "nameAr": "كيرل كابل بذراع واحدة",
+  "nameEn": "One-Arm Cable Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187926/exercises/arms/one-arm-cable-curl.webp"
+ },
+ {
+  "slug": "one-arm-dumbbell-preacher-curl",
+  "nameAr": "بريتشر كيرل بذراع واحدة",
+  "nameEn": "One-Arm Dumbbell Preacher Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192528/exercises/arms/one-arm-dumbbell-preacher-curl.webp"
+ },
+ {
+  "slug": "one-arm-dumbbell-row",
+  "nameAr": "تجديف بدمبل بذراع واحدة",
+  "nameEn": "One-Arm Dumbbell Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176108/exercises/back/one-arm-dumbbell-row.webp"
+ },
+ {
+  "slug": "one-arm-dumbbell-shoulder-press",
+  "nameAr": "ضغط كتف بدمبل بذراع واحدة",
+  "nameEn": "One-Arm Dumbbell Shoulder Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198415/exercises/shoulders/one-arm-dumbbell-shoulder-press.webp"
+ },
+ {
+  "slug": "one-arm-high-cable-row",
+  "nameAr": "تجديف علوي بذراع واحدة",
+  "nameEn": "One-Arm High Cable Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191306/exercises/back/one-arm-high-cable-row.webp"
+ },
+ {
+  "slug": "one-arm-lat-pulldown",
+  "nameAr": "سحب علوي بذراع واحدة",
+  "nameEn": "One-Arm Lat Pulldown",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190122/exercises/back/one-arm-lat-pulldown.webp"
+ },
+ {
+  "slug": "one-arm-overhead-cable-triceps-extension",
+  "nameAr": "ترايسبس علوي بالكابل بذراع واحدة",
+  "nameEn": "One-Arm Overhead Cable Triceps Extension",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199610/exercises/arms/one-arm-overhead-cable-triceps-extension.webp"
+ },
+ {
+  "slug": "one-arm-pull-up",
+  "nameAr": "عقلة بذراع واحدة",
+  "nameEn": "One-Arm Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193835/exercises/back/one-arm-pull-up.webp"
+ },
+ {
+  "slug": "one-arm-push-up",
+  "nameAr": "ضغط بذراع واحدة",
+  "nameEn": "One-Arm Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197015/exercises/chest/one-arm-push-up.webp"
+ },
+ {
+  "slug": "one-arm-triceps-pushdown",
+  "nameAr": "دفع ترايسبس بذراع واحدة",
+  "nameEn": "One-Arm Triceps Pushdown",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199545/exercises/arms/one-arm-triceps-pushdown.webp"
+ },
+ {
+  "slug": "overhead-cable-triceps-extension",
+  "nameAr": "ترايسبس علوي بالكابل",
+  "nameEn": "Overhead Cable Triceps Extension",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186302/exercises/arms/overhead-cable-triceps-extension.webp"
+ },
+ {
+  "slug": "overhead-dumbbell-triceps-extension",
+  "nameAr": "فرنش برس بالدمبل",
+  "nameEn": "Overhead Dumbbell Triceps Extension",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185109/exercises/arms/overhead-dumbbell-triceps-extension.webp"
+ },
+ {
+  "slug": "overhead-ez-bar-triceps-extension",
+  "nameAr": "فرنش برس ببار EZ واقف",
+  "nameEn": "Overhead EZ-Bar Triceps Extension",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191813/exercises/arms/overhead-ez-bar-triceps-extension.webp"
+ },
+ {
+  "slug": "overhead-squat",
+  "nameAr": "سكوات فوق الرأس",
+  "nameEn": "Overhead Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194439/exercises/legs/overhead-squat.webp"
+ },
+ {
+  "slug": "pallof-press",
+  "nameAr": "ضغط بالوف بالكابل",
+  "nameEn": "Pallof Press",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186521/exercises/abs/pallof-press.webp"
+ },
+ {
+  "slug": "pause-bench-press",
+  "nameAr": "بنش برس بالتوقف",
+  "nameEn": "Pause Bench Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196635/exercises/chest/pause-bench-press.webp"
+ },
+ {
+  "slug": "pause-squat",
+  "nameAr": "سكوات بالتوقف",
+  "nameEn": "Pause Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187443/exercises/legs/pause-squat.webp"
+ },
+ {
+  "slug": "pec-deck-fly",
+  "nameAr": "تفتيح على جهاز الفراشة",
+  "nameEn": "Pec Deck Fly",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184223/exercises/chest/pec-deck-fly.webp"
+ },
+ {
+  "slug": "pendlay-row",
+  "nameAr": "تجديف بندلاي بالبار",
+  "nameEn": "Pendlay Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184386/exercises/back/pendlay-row.webp"
+ },
+ {
+  "slug": "pendulum-squat",
+  "nameAr": "سكوات البندول",
+  "nameEn": "Pendulum Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195652/exercises/legs/pendulum-squat.webp"
+ },
+ {
+  "slug": "pike-push-up",
+  "nameAr": "ضغط البايك",
+  "nameEn": "Pike Push-Up",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186111/exercises/shoulders/pike-push-up.webp"
+ },
+ {
+  "slug": "pin-bench-press",
+  "nameAr": "بنش برس من البينز",
+  "nameEn": "Pin Bench Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196724/exercises/chest/pin-bench-press.webp"
+ },
+ {
+  "slug": "pin-overhead-press",
+  "nameAr": "ضغط كتف من البينز",
+  "nameEn": "Pin Overhead Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198552/exercises/shoulders/pin-overhead-press.webp"
+ },
+ {
+  "slug": "pin-squat",
+  "nameAr": "سكوات البين",
+  "nameEn": "Pin Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194321/exercises/legs/pin-squat.webp"
+ },
+ {
+  "slug": "pinwheel-curl",
+  "nameAr": "بينويل كيرل بالدمبل",
+  "nameEn": "Pinwheel Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191034/exercises/arms/pinwheel-curl.webp"
+ },
+ {
+  "slug": "pistol-squat",
+  "nameAr": "بيستول سكوات",
+  "nameEn": "Pistol Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193914/exercises/legs/pistol-squat.webp"
+ },
+ {
+  "slug": "plank",
+  "nameAr": "بلانك",
+  "nameEn": "Plank",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177486/exercises/abs/plank.webp"
+ },
+ {
+  "slug": "plank-shoulder-taps",
+  "nameAr": "بلانك لمس الكتف",
+  "nameEn": "Plank Shoulder Taps",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199243/exercises/abs/plank-shoulder-taps.webp"
+ },
+ {
+  "slug": "plate-front-raise",
+  "nameAr": "رفرفة أمامي بالطارة",
+  "nameEn": "Plate Front Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188995/exercises/shoulders/plate-front-raise.webp"
+ },
+ {
+  "slug": "plate-pinch-hold",
+  "nameAr": "مسكة الطارة بالأصابع",
+  "nameEn": "Plate Pinch Hold",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193494/exercises/arms/plate-pinch-hold.webp"
+ },
+ {
+  "slug": "plyometric-push-up",
+  "nameAr": "ضغط انفجاري",
+  "nameEn": "Plyometric Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188315/exercises/chest/plyometric-push-up.webp"
+ },
+ {
+  "slug": "powell-raise",
+  "nameAr": "رفعة باول الجانبية",
+  "nameEn": "Powell Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190664/exercises/shoulders/powell-raise.webp"
+ },
+ {
+  "slug": "power-clean",
+  "nameAr": "باور كلين",
+  "nameEn": "Power Clean",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796200233/exercises/full-body/power-clean.webp"
+ },
+ {
+  "slug": "preacher-curl",
+  "nameAr": "بريتشر كيرل",
+  "nameEn": "Preacher Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177070/exercises/arms/preacher-curl.webp"
+ },
+ {
+  "slug": "preacher-hammer-curl",
+  "nameAr": "هامر كيرل على البريتشر",
+  "nameEn": "Preacher Hammer Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191117/exercises/arms/preacher-hammer-curl.webp"
+ },
+ {
+  "slug": "prone-incline-dumbbell-row",
+  "nameAr": "تجديف بالدمبل على المائل",
+  "nameEn": "Prone Incline Dumbbell Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191372/exercises/back/prone-incline-dumbbell-row.webp"
+ },
+ {
+  "slug": "prone-t-raise",
+  "nameAr": "رفعة تي مستلقي بالدمبل",
+  "nameEn": "Prone T Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191715/exercises/shoulders/prone-t-raise.webp"
+ },
+ {
+  "slug": "pull-up",
+  "nameAr": "عقلة",
+  "nameEn": "Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796175949/exercises/back/pull-up.webp"
+ },
+ {
+  "slug": "pullover-machine",
+  "nameAr": "بول أوفر على الجهاز",
+  "nameEn": "Pullover Machine",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796200002/exercises/back/pullover-machine.webp"
+ },
+ {
+  "slug": "push-press",
+  "nameAr": "بوش برس بالبار",
+  "nameEn": "Push Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198033/exercises/shoulders/push-press.webp"
+ },
+ {
+  "slug": "push-up",
+  "nameAr": "ضغط الصدر",
+  "nameEn": "Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184159/exercises/chest/push-up.webp"
+ },
+ {
+  "slug": "rack-pull",
+  "nameAr": "راك بول بالبار",
+  "nameEn": "Rack Pull",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184389/exercises/back/rack-pull.webp"
+ },
+ {
+  "slug": "rear-delt-fly",
+  "nameAr": "رفرفة خلفي بالدمبل",
+  "nameEn": "Rear Delt Fly",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796179958/exercises/shoulders/rear-delt-fly.webp"
+ },
+ {
+  "slug": "renegade-row",
+  "nameAr": "رينيجيد رو",
+  "nameEn": "Renegade Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188594/exercises/back/renegade-row.webp"
+ },
+ {
+  "slug": "reverse-crunch",
+  "nameAr": "كرنش عكسي",
+  "nameEn": "Reverse Crunch",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186803/exercises/abs/reverse-crunch.webp"
+ },
+ {
+  "slug": "reverse-curl",
+  "nameAr": "كيرل معكوس بالبار",
+  "nameEn": "Reverse Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186275/exercises/arms/reverse-curl.webp"
+ },
+ {
+  "slug": "reverse-grip-bench-press",
+  "nameAr": "بنش برس بقبضة معكوسة",
+  "nameEn": "Reverse Grip Bench Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195999/exercises/chest/reverse-grip-bench-press.webp"
+ },
+ {
+  "slug": "reverse-hyperextension",
+  "nameAr": "ريفيرس هايبر إكستنشن",
+  "nameEn": "Reverse Hyperextension",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195155/exercises/legs/reverse-hyperextension.webp"
+ },
+ {
+  "slug": "reverse-lunge",
+  "nameAr": "لانجز خلفي",
+  "nameEn": "Reverse Lunge",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187326/exercises/legs/reverse-lunge.webp"
+ },
+ {
+  "slug": "reverse-nordic-curl",
+  "nameAr": "نوردك عكسي",
+  "nameEn": "Reverse Nordic Curl",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197561/exercises/legs/reverse-nordic-curl.webp"
+ },
+ {
+  "slug": "reverse-preacher-curl",
+  "nameAr": "بريتشر كيرل معكوس",
+  "nameEn": "Reverse Preacher Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199671/exercises/arms/reverse-preacher-curl.webp"
+ },
+ {
+  "slug": "reverse-v-squat",
+  "nameAr": "سكوات عكسي على جهاز الفي",
+  "nameEn": "Reverse V-Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197762/exercises/legs/reverse-v-squat.webp"
+ },
+ {
+  "slug": "reverse-wrist-curl",
+  "nameAr": "كيرل معصم معكوس بالبار",
+  "nameEn": "Reverse Wrist Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186427/exercises/arms/reverse-wrist-curl.webp"
+ },
+ {
+  "slug": "reverse-grip-bent-over-row",
+  "nameAr": "تجديف بالبار قبضة معكوسة",
+  "nameEn": "Reverse-Grip Bent-Over Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185887/exercises/back/reverse-grip-bent-over-row.webp"
+ },
+ {
+  "slug": "ring-dip",
+  "nameAr": "غطس على الحلقات",
+  "nameEn": "Ring Dip",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196870/exercises/chest/ring-dip.webp"
+ },
+ {
+  "slug": "romanian-deadlift",
+  "nameAr": "ديدليفت روماني",
+  "nameEn": "Romanian Deadlift",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176271/exercises/legs/romanian-deadlift.webp"
+ },
+ {
+  "slug": "rope-climb",
+  "nameAr": "تسلق الحبل",
+  "nameEn": "Rope Climb",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796200198/exercises/back/rope-climb.webp"
+ },
+ {
+  "slug": "rotary-torso-machine",
+  "nameAr": "لف الجذع على الجهاز",
+  "nameEn": "Rotary Torso Machine",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199202/exercises/abs/rotary-torso-machine.webp"
+ },
+ {
+  "slug": "russian-push-up",
+  "nameAr": "ضغط روسي",
+  "nameEn": "Russian Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196980/exercises/chest/russian-push-up.webp"
+ },
+ {
+  "slug": "russian-twist",
+  "nameAr": "لف روسي",
+  "nameEn": "Russian Twist",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177520/exercises/abs/russian-twist.webp"
+ },
+ {
+  "slug": "safety-bar-squat",
+  "nameAr": "سكوات ببار الأمان",
+  "nameEn": "Safety Bar Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194385/exercises/legs/safety-bar-squat.webp"
+ },
+ {
+  "slug": "scaption-raise",
+  "nameAr": "رفرفة سكابشن بالدمبل",
+  "nameEn": "Scaption Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190597/exercises/shoulders/scaption-raise.webp"
+ },
+ {
+  "slug": "scapular-pull-up",
+  "nameAr": "عقلة لوحي الكتف",
+  "nameEn": "Scapular Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190190/exercises/back/scapular-pull-up.webp"
+ },
+ {
+  "slug": "seal-row",
+  "nameAr": "سيل رو بالبار",
+  "nameEn": "Seal Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187071/exercises/back/seal-row.webp"
+ },
+ {
+  "slug": "seated-barbell-shoulder-press",
+  "nameAr": "ضغط كتف بالبار جالس",
+  "nameEn": "Seated Barbell Shoulder Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191745/exercises/shoulders/seated-barbell-shoulder-press.webp"
+ },
+ {
+  "slug": "seated-cable-row",
+  "nameAr": "تجديف جالس بالكابل",
+  "nameEn": "Seated Cable Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796178533/exercises/back/seated-cable-row.webp"
+ },
+ {
+  "slug": "seated-calf-raise",
+  "nameAr": "سمانة جالس",
+  "nameEn": "Seated Calf Raise",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796179309/exercises/legs/seated-calf-raise.webp"
+ },
+ {
+  "slug": "seated-dumbbell-calf-raise",
+  "nameAr": "سمانة جالس بالدمبل",
+  "nameEn": "Seated Dumbbell Calf Raise",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195017/exercises/legs/seated-dumbbell-calf-raise.webp"
+ },
+ {
+  "slug": "seated-dumbbell-curl",
+  "nameAr": "كيرل جالس بالدمبل",
+  "nameEn": "Seated Dumbbell Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199470/exercises/arms/seated-dumbbell-curl.webp"
+ },
+ {
+  "slug": "seated-knee-tuck",
+  "nameAr": "ضم الركب جالسًا",
+  "nameEn": "Seated Knee Tuck",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188007/exercises/abs/seated-knee-tuck.webp"
+ },
+ {
+  "slug": "seated-lateral-raise",
+  "nameAr": "رفرفة جانبي جالس",
+  "nameEn": "Seated Lateral Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189027/exercises/shoulders/seated-lateral-raise.webp"
+ },
+ {
+  "slug": "seated-leg-curl",
+  "nameAr": "ليج كيرل جالس",
+  "nameEn": "Seated Leg Curl",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190233/exercises/legs/seated-leg-curl.webp"
+ },
+ {
+  "slug": "seated-wide-grip-cable-row",
+  "nameAr": "تجديف جالس قبضة واسعة",
+  "nameEn": "Seated Wide-Grip Cable Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191269/exercises/back/seated-wide-grip-cable-row.webp"
+ },
+ {
+  "slug": "shoulder-press-machine",
+  "nameAr": "ضغط كتف على الجهاز",
+  "nameEn": "Shoulder Press Machine",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796180083/exercises/shoulders/shoulder-press-machine.webp"
+ },
+ {
+  "slug": "shrimp-squat",
+  "nameAr": "شريمب سكوات",
+  "nameEn": "Shrimp Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193942/exercises/legs/shrimp-squat.webp"
+ },
+ {
+  "slug": "side-crunch",
+  "nameAr": "كرانش جانبي",
+  "nameEn": "Side Crunch",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198816/exercises/abs/side-crunch.webp"
+ },
+ {
+  "slug": "side-plank",
+  "nameAr": "بلانك جانبي",
+  "nameEn": "Side Plank",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185349/exercises/abs/side-plank.webp"
+ },
+ {
+  "slug": "side-lying-external-rotation",
+  "nameAr": "تدوير خارجي على الجانب",
+  "nameEn": "Side-Lying External Rotation",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198593/exercises/shoulders/side-lying-external-rotation.webp"
+ },
+ {
+  "slug": "single-leg-extension",
+  "nameAr": "رفرفة برجل واحدة",
+  "nameEn": "Single Leg Extension",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197402/exercises/legs/single-leg-extension.webp"
+ },
+ {
+  "slug": "single-arm-cable-press",
+  "nameAr": "ضغط صدر بالكابل بذراع واحدة",
+  "nameEn": "Single-Arm Cable Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188364/exercises/chest/single-arm-cable-press.webp"
+ },
+ {
+  "slug": "single-arm-cable-row",
+  "nameAr": "تجديف بالكابل بذراع واحدة",
+  "nameEn": "Single-Arm Cable Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185802/exercises/back/single-arm-cable-row.webp"
+ },
+ {
+  "slug": "single-leg-glute-bridge",
+  "nameAr": "جسر ألوية برجل واحدة",
+  "nameEn": "Single-Leg Glute Bridge",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194009/exercises/legs/single-leg-glute-bridge.webp"
+ },
+ {
+  "slug": "single-leg-hip-thrust",
+  "nameAr": "هيب ثراست برجل واحدة",
+  "nameEn": "Single-Leg Hip Thrust",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193974/exercises/legs/single-leg-hip-thrust.webp"
+ },
+ {
+  "slug": "single-leg-press",
+  "nameAr": "ليج برس برجل واحدة",
+  "nameEn": "Single-Leg Press",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190298/exercises/legs/single-leg-press.webp"
+ },
+ {
+  "slug": "single-leg-romanian-deadlift",
+  "nameAr": "ديدليفت روماني برجل واحدة",
+  "nameEn": "Single-Leg Romanian Deadlift",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192256/exercises/legs/single-leg-romanian-deadlift.webp"
+ },
+ {
+  "slug": "single-leg-standing-calf-raise",
+  "nameAr": "سمانة واقف برجل واحدة",
+  "nameEn": "Single-Leg Standing Calf Raise",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194658/exercises/legs/single-leg-standing-calf-raise.webp"
+ },
+ {
+  "slug": "sissy-squat",
+  "nameAr": "سكوات سيسي",
+  "nameEn": "Sissy Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188717/exercises/legs/sissy-squat.webp"
+ },
+ {
+  "slug": "sit-up",
+  "nameAr": "سيت أب",
+  "nameEn": "Sit-Up",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189602/exercises/abs/sit-up.webp"
+ },
+ {
+  "slug": "skull-crusher",
+  "nameAr": "سكال كراشر بالبار",
+  "nameEn": "Skull Crusher",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796183586/exercises/arms/skull-crusher.webp"
+ },
+ {
+  "slug": "sled-push",
+  "nameAr": "دفع زلاجة الأوزان",
+  "nameEn": "Sled Push",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184077/exercises/full-body/sled-push.webp"
+ },
+ {
+  "slug": "sliding-leg-curl",
+  "nameAr": "كيرل خلفية بالانزلاق",
+  "nameEn": "Sliding Leg Curl",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197996/exercises/legs/sliding-leg-curl.webp"
+ },
+ {
+  "slug": "smith-machine-bench-press",
+  "nameAr": "بنش برس على السميث",
+  "nameEn": "Smith Machine Bench Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184291/exercises/chest/smith-machine-bench-press.webp"
+ },
+ {
+  "slug": "smith-machine-calf-raise",
+  "nameAr": "سمانة واقف على السميث",
+  "nameEn": "Smith Machine Calf Raise",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194734/exercises/legs/smith-machine-calf-raise.webp"
+ },
+ {
+  "slug": "smith-machine-hip-thrust",
+  "nameAr": "هيب ثراست على السميث",
+  "nameEn": "Smith Machine Hip Thrust",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195392/exercises/legs/smith-machine-hip-thrust.webp"
+ },
+ {
+  "slug": "smith-machine-lunge",
+  "nameAr": "لانجز على السميث",
+  "nameEn": "Smith Machine Lunge",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192359/exercises/legs/smith-machine-lunge.webp"
+ },
+ {
+  "slug": "smith-machine-row",
+  "nameAr": "تجديف بجهاز سميث",
+  "nameEn": "Smith Machine Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187219/exercises/back/smith-machine-row.webp"
+ },
+ {
+  "slug": "smith-machine-shoulder-press",
+  "nameAr": "ضغط كتف سميث",
+  "nameEn": "Smith Machine Shoulder Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186140/exercises/shoulders/smith-machine-shoulder-press.webp"
+ },
+ {
+  "slug": "smith-machine-squat",
+  "nameAr": "سكوات على السميث",
+  "nameEn": "Smith Machine Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184643/exercises/legs/smith-machine-squat.webp"
+ },
+ {
+  "slug": "snatch",
+  "nameAr": "الخطف بالبار",
+  "nameEn": "Snatch",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184002/exercises/full-body/snatch.webp"
+ },
+ {
+  "slug": "spider-curl",
+  "nameAr": "سبايدر كيرل",
+  "nameEn": "Spider Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187748/exercises/arms/spider-curl.webp"
+ },
+ {
+  "slug": "split-squat",
+  "nameAr": "سبليت سكوات",
+  "nameEn": "Split Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192911/exercises/legs/split-squat.webp"
+ },
+ {
+  "slug": "standing-cable-crunch",
+  "nameAr": "كرانش بالكابل واقفًا",
+  "nameEn": "Standing Cable Crunch",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796187979/exercises/abs/standing-cable-crunch.webp"
+ },
+ {
+  "slug": "standing-calf-raise",
+  "nameAr": "سمانة واقف",
+  "nameEn": "Standing Calf Raise",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796179246/exercises/legs/standing-calf-raise.webp"
+ },
+ {
+  "slug": "standing-leg-curl",
+  "nameAr": "ليج كيرل واقف",
+  "nameEn": "Standing Leg Curl",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190259/exercises/legs/standing-leg-curl.webp"
+ },
+ {
+  "slug": "sternum-pull-up",
+  "nameAr": "عقلة لعظمة القص",
+  "nameEn": "Sternum Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192806/exercises/back/sternum-pull-up.webp"
+ },
+ {
+  "slug": "stiff-leg-deadlift",
+  "nameAr": "ديدليفت بساق مستقيمة",
+  "nameEn": "Stiff-Leg Deadlift",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796197098/exercises/legs/stiff-leg-deadlift.webp"
+ },
+ {
+  "slug": "straight-arm-pulldown",
+  "nameAr": "سحب علوي بذراع مستقيمة",
+  "nameEn": "Straight-Arm Pulldown",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796178666/exercises/back/straight-arm-pulldown.webp"
+ },
+ {
+  "slug": "suitcase-carry",
+  "nameAr": "حمل الحقيبة بالدمبل",
+  "nameEn": "Suitcase Carry",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796200403/exercises/full-body/suitcase-carry.webp"
+ },
+ {
+  "slug": "sumo-deadlift",
+  "nameAr": "ديدليفت سومو",
+  "nameEn": "Sumo Deadlift",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796184612/exercises/legs/sumo-deadlift.webp"
+ },
+ {
+  "slug": "sumo-squat",
+  "nameAr": "سكوات سومو",
+  "nameEn": "Sumo Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194553/exercises/legs/sumo-squat.webp"
+ },
+ {
+  "slug": "superman",
+  "nameAr": "سوبرمان",
+  "nameEn": "Superman",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188512/exercises/back/superman.webp"
+ },
+ {
+  "slug": "suspension-biceps-curl",
+  "nameAr": "كيرل بالحبال المعلقة",
+  "nameEn": "Suspension Biceps Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199827/exercises/arms/suspension-biceps-curl.webp"
+ },
+ {
+  "slug": "suspension-chest-fly",
+  "nameAr": "فتح صدر بالحبال المعلقة",
+  "nameEn": "Suspension Chest Fly",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196912/exercises/chest/suspension-chest-fly.webp"
+ },
+ {
+  "slug": "suspension-push-up",
+  "nameAr": "ضغط بالحبال المعلقة",
+  "nameEn": "Suspension Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196946/exercises/chest/suspension-push-up.webp"
+ },
+ {
+  "slug": "suspension-row",
+  "nameAr": "تجديف بالحبال",
+  "nameEn": "Suspension Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796193652/exercises/back/suspension-row.webp"
+ },
+ {
+  "slug": "suspension-triceps-extension",
+  "nameAr": "ترايسبس بالحبال المعلقة",
+  "nameEn": "Suspension Triceps Extension",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199885/exercises/arms/suspension-triceps-extension.webp"
+ },
+ {
+  "slug": "svend-press",
+  "nameAr": "ضغط سفند بالطارة",
+  "nameEn": "Svend Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185697/exercises/chest/svend-press.webp"
+ },
+ {
+  "slug": "swiss-ball-crunch",
+  "nameAr": "كرانش على الكرة",
+  "nameEn": "Swiss Ball Crunch",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188107/exercises/abs/swiss-ball-crunch.webp"
+ },
+ {
+  "slug": "t-bar-row",
+  "nameAr": "تجديف تي بار",
+  "nameEn": "T-Bar Row",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796178568/exercises/back/t-bar-row.webp"
+ },
+ {
+  "slug": "tate-press",
+  "nameAr": "تيت برس بالدمبل",
+  "nameEn": "Tate Press",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191141/exercises/arms/tate-press.webp"
+ },
+ {
+  "slug": "thruster",
+  "nameAr": "ثراستر بالبار",
+  "nameEn": "Thruster",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796177691/exercises/full-body/thruster.webp"
+ },
+ {
+  "slug": "tibialis-raise",
+  "nameAr": "رفع مقدمة القدم",
+  "nameEn": "Tibialis Raise",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194889/exercises/legs/tibialis-raise.webp"
+ },
+ {
+  "slug": "toe-touch-crunch",
+  "nameAr": "كرنش لمس أصابع القدم",
+  "nameEn": "Toe Touch Crunch",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185395/exercises/abs/toe-touch-crunch.webp"
+ },
+ {
+  "slug": "toes-to-bar",
+  "nameAr": "لمس البار بأصابع القدم",
+  "nameEn": "Toes to Bar",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796198787/exercises/abs/toes-to-bar.webp"
+ },
+ {
+  "slug": "towel-pull-up",
+  "nameAr": "عقلة بالمنشفة",
+  "nameEn": "Towel Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192031/exercises/back/towel-pull-up.webp"
+ },
+ {
+  "slug": "trap-bar-deadlift",
+  "nameAr": "ديدليفت بالبار السداسي",
+  "nameEn": "Trap Bar Deadlift",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194289/exercises/legs/trap-bar-deadlift.webp"
+ },
+ {
+  "slug": "triceps-kickback",
+  "nameAr": "كيك باك ترايسبس بالدمبل",
+  "nameEn": "Triceps Kickback",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186336/exercises/arms/triceps-kickback.webp"
+ },
+ {
+  "slug": "triceps-press-machine",
+  "nameAr": "ضغط ترايسبس على الجهاز",
+  "nameEn": "Triceps Press Machine",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189519/exercises/arms/triceps-press-machine.webp"
+ },
+ {
+  "slug": "triceps-pushdown",
+  "nameAr": "ترايسبس بالكابل",
+  "nameEn": "Triceps Pushdown",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796183525/exercises/arms/triceps-pushdown.webp"
+ },
+ {
+  "slug": "turkish-get-up",
+  "nameAr": "النهوض التركي بالكيتل بيل",
+  "nameEn": "Turkish Get-Up",
+  "muscleGroup": "full-body",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796183968/exercises/full-body/turkish-get-up.webp"
+ },
+ {
+  "slug": "typewriter-pull-up",
+  "nameAr": "عقلة الآلة الكاتبة",
+  "nameEn": "Typewriter Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192121/exercises/back/typewriter-pull-up.webp"
+ },
+ {
+  "slug": "underhand-dumbbell-bench-press",
+  "nameAr": "بنش برس بالدمبل بقبضة معكوسة",
+  "nameEn": "Underhand Dumbbell Bench Press",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196806/exercises/chest/underhand-dumbbell-bench-press.webp"
+ },
+ {
+  "slug": "underhand-lat-pulldown",
+  "nameAr": "سحب علوي قبضة معكوسة",
+  "nameEn": "Underhand Lat Pulldown",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796190096/exercises/back/underhand-lat-pulldown.webp"
+ },
+ {
+  "slug": "upright-row",
+  "nameAr": "سحب عمودي بالبار",
+  "nameEn": "Upright Row",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796180144/exercises/shoulders/upright-row.webp"
+ },
+ {
+  "slug": "v-squat-machine",
+  "nameAr": "سكوات على جهاز في",
+  "nameEn": "V-Squat Machine",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796195693/exercises/legs/v-squat-machine.webp"
+ },
+ {
+  "slug": "v-up",
+  "nameAr": "في أب",
+  "nameEn": "V-Up",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186773/exercises/abs/v-up.webp"
+ },
+ {
+  "slug": "viking-press",
+  "nameAr": "فايكينج برس",
+  "nameEn": "Viking Press",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191479/exercises/shoulders/viking-press.webp"
+ },
+ {
+  "slug": "waiter-curl",
+  "nameAr": "ويتر كيرل بالدمبل",
+  "nameEn": "Waiter Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796192436/exercises/arms/waiter-curl.webp"
+ },
+ {
+  "slug": "walking-lunge",
+  "nameAr": "طعنات المشي",
+  "nameEn": "Walking Lunge",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796176296/exercises/legs/walking-lunge.webp"
+ },
+ {
+  "slug": "weighted-crunch",
+  "nameAr": "كرانش بالوزن",
+  "nameEn": "Weighted Crunch",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188179/exercises/abs/weighted-crunch.webp"
+ },
+ {
+  "slug": "weighted-pull-up",
+  "nameAr": "عقلة بالأوزان",
+  "nameEn": "Weighted Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191942/exercises/back/weighted-pull-up.webp"
+ },
+ {
+  "slug": "weighted-push-up",
+  "nameAr": "ضغط بوزن على الظهر",
+  "nameEn": "Weighted Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796186919/exercises/chest/weighted-push-up.webp"
+ },
+ {
+  "slug": "wide-push-up",
+  "nameAr": "ضغط واسع",
+  "nameEn": "Wide Push-Up",
+  "muscleGroup": "chest",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796196478/exercises/chest/wide-push-up.webp"
+ },
+ {
+  "slug": "wide-grip-lat-pulldown",
+  "nameAr": "سحب علوي قبضة واسعة",
+  "nameEn": "Wide-Grip Lat Pulldown",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185831/exercises/back/wide-grip-lat-pulldown.webp"
+ },
+ {
+  "slug": "wide-grip-pull-up",
+  "nameAr": "عقلة بقبضة واسعة",
+  "nameEn": "Wide-Grip Pull-Up",
+  "muscleGroup": "back",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199921/exercises/back/wide-grip-pull-up.webp"
+ },
+ {
+  "slug": "windshield-wipers",
+  "nameAr": "مساحات الزجاج المعلقة",
+  "nameEn": "Windshield Wipers",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796199416/exercises/abs/windshield-wipers.webp"
+ },
+ {
+  "slug": "woodchopper",
+  "nameAr": "تقطيع الحطب بالكابل",
+  "nameEn": "Woodchopper",
+  "muscleGroup": "abs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185372/exercises/abs/woodchopper.webp"
+ },
+ {
+  "slug": "wrist-curl",
+  "nameAr": "كيرل المعصم بالبار",
+  "nameEn": "Wrist Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796185271/exercises/arms/wrist-curl.webp"
+ },
+ {
+  "slug": "wrist-roller",
+  "nameAr": "رولر المعصم",
+  "nameEn": "Wrist Roller",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796191897/exercises/arms/wrist-roller.webp"
+ },
+ {
+  "slug": "y-raise",
+  "nameAr": "رفعة واي بالدمبل",
+  "nameEn": "Y Raise",
+  "muscleGroup": "shoulders",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189203/exercises/shoulders/y-raise.webp"
+ },
+ {
+  "slug": "zercher-squat",
+  "nameAr": "سكوات زيرشر",
+  "nameEn": "Zercher Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796188816/exercises/legs/zercher-squat.webp"
+ },
+ {
+  "slug": "zombie-squat",
+  "nameAr": "سكوات الزومبي",
+  "nameEn": "Zombie Squat",
+  "muscleGroup": "legs",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796194527/exercises/legs/zombie-squat.webp"
+ },
+ {
+  "slug": "zottman-curl",
+  "nameAr": "زوتمان كيرل بالدمبل",
+  "nameEn": "Zottman Curl",
+  "muscleGroup": "arms",
+  "imageUrl": "https://res.cloudinary.com/oqhpe9fn/image/upload/v1796189255/exercises/arms/zottman-curl.webp"
+ }
+]
