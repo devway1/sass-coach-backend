@@ -207,6 +207,12 @@ export const switchSubscriptionSchema = z.object({
   coachId: optionalString.nullable(),
 });
 
+// Apply (or clear, with null/empty) a discount coupon on a PENDING
+// subscription's payment — the trainee types the code in the payment step.
+export const applyCouponSchema = z.object({
+  couponCode: optionalString.nullable(),
+});
+
 export const confirmPaymentSchema = z.object({
   method: optionalString,
   providerRef: optionalString,

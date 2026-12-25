@@ -187,15 +187,93 @@ export const subscriptionsService = {
     const updated = await prisma.subscription.update({
       where: { id },
       data,
-      include: { package: true, coach: { select: { id: true, fullName: true, avatarUrl: true } }, payments: true },
+      include: { package: true, coach: { select: { id: true, fullName: true, avatarUrl: true } }, payments: { include: { coupon: { select: { code: true, type: true, value: true } } } } },
     });
     if (pkg && payment) {
+      // Recompute the discount against the NEW package price: a percentage
+      // coupon must scale with the price, not keep the old flat amount.
+      // If the coupon no longer applies (e.g. below its minimum amount on a
+      // cheaper package) it is cleared honestly — amount back to full price.
+      let discount = payment.discountAmount;
+      let couponId: string | null = payment.couponId;
+      if (payment.couponId) {
+        const coupon = await prisma.coupon.findUnique({ where: { id: payment.couponId } });
+        const result = calcDiscount(pkg.price, coupon);
+        discount = result.applied ? result.discount : 0;
+        if (!result.applied) couponId = null;
+      }
       await prisma.payment.update({
         where: { id: payment.id },
-        data: { amount: Math.max(0, pkg.price - payment.discountAmount), currency: pkg.currency },
+        data: { amount: Math.max(0, pkg.price - discount), discountAmount: discount, couponId, currency: pkg.currency },
       });
+      if (couponId !== payment.couponId) {
+        await prisma.subscription.update({ where: { id }, data: { couponId } });
+      }
     }
     return updated;
+  },
+
+  /**
+   * Apply or clear a discount coupon on a PENDING subscription's payment
+   * (edits round 2026-12-25, item 2): the trainee types a code in the
+   * payment step, the transfer amount drops, and couponId + discountAmount
+   * are persisted on BOTH the subscription and the payment so the owner
+   * sees exactly why the transferred amount is below the package price.
+   * Locked while a proof is under review, same as switchPlan. Passing a
+   * null/empty code clears the coupon and restores the full price.
+   * Nothing here confirms a payment — it stays PENDING until the owner does.
+   */
+  async applyCoupon(caller: AuthUser, id: string, input: any) {
+    const sub = await prisma.subscription.findUnique({
+      where: { id },
+      include: { package: true, payments: { orderBy: { createdAt: 'desc' }, take: 1 } },
+    });
+    if (!sub) throw notFound('الاشتراك غير موجود');
+    if (!isAdmin(caller) && sub.traineeId !== caller.id) throw notFound('الاشتراك غير موجود');
+    if (sub.status !== 'PENDING') throw badRequest('لا يمكن تطبيق كوبون على اشتراك مفعّل');
+    const payment = sub.payments[0];
+    if (!payment) throw notFound('لا توجد دفعة مرتبطة بهذا الاشتراك');
+    if (payment.status === 'CONFIRMED') throw badRequest('تم تأكيد هذه الدفعة من قبل');
+    if (payment.proofImageUrl && payment.status === 'PENDING') {
+      throw conflict('لا يمكنك تغيير الكوبون بعد رفع إثبات الدفع — انتظر مراجعة الإدارة');
+    }
+
+    const code = typeof input?.couponCode === 'string' ? input.couponCode.trim() : '';
+    let coupon: any = null;
+    let discount = 0;
+    if (code) {
+      const v = await couponsService.validate(code, sub.package.price);
+      if (!v.valid) {
+        const reason = (v as any).reason;
+        throw badRequest(
+          reason === 'EXPIRED' ? 'كود الخصم منتهي الصلاحية'
+          : reason === 'MAX_USES_REACHED' ? 'كود الخصم وصل للحد الأقصى للاستخدام'
+          : reason === 'MIN_AMOUNT_NOT_REACHED' ? 'كود الخصم لا ينطبق على قيمة هذه الباقة'
+          : 'كود الخصم غير صحيح'
+        );
+      }
+      coupon = await prisma.coupon.findUnique({ where: { code: code.toUpperCase() } });
+      discount = (v as any).discount;
+    }
+
+    await prisma.payment.update({
+      where: { id: payment.id },
+      data: {
+        couponId: coupon?.id ?? null,
+        discountAmount: discount,
+        amount: Math.max(0, sub.package.price - discount),
+        currency: sub.package.currency,
+      },
+    });
+    return prisma.subscription.update({
+      where: { id },
+      data: { couponId: coupon?.id ?? null },
+      include: {
+        package: true,
+        coach: { select: { id: true, fullName: true, avatarUrl: true } },
+        payments: { include: { coupon: { select: { code: true, type: true, value: true } } } },
+      },
+    });
   },
 
   async list(caller: AuthUser, query: ListQuery) {
@@ -209,7 +287,8 @@ export const subscriptionsService = {
       prisma.subscription.findMany({
         where, skip, take, orderBy: { createdAt: 'desc' },
         include: {
-          package: true, trainee: true, payments: true,
+          package: true, trainee: true,
+          payments: { include: { coupon: { select: { code: true, type: true, value: true } } } },
           coach: { select: { id: true, fullName: true, avatarUrl: true } },
           cancelledBy: { select: { id: true, fullName: true } },
         },

@@ -14,6 +14,7 @@ import {
   packagePatchSchema,
   packageSchema,
   rejectPaymentSchema,
+  applyCouponSchema,
   switchSubscriptionSchema,
   validateCouponSchema,
 } from '../validators/schemas';
@@ -39,6 +40,7 @@ router.post('/subscriptions', authenticate, validate(createSubscriptionSchema), 
 router.get('/subscriptions', authenticate, validate(listQuerySchema, 'query'), asyncHandler(subscriptionsController.list));
 router.post('/subscriptions/:id/cancel', authenticate, asyncHandler(subscriptionsController.cancel));
 router.patch('/subscriptions/:id/switch', authenticate, validate(switchSubscriptionSchema), asyncHandler(subscriptionsController.switchPlan));
+router.patch('/subscriptions/:id/coupon', authenticate, validate(applyCouponSchema), asyncHandler(subscriptionsController.applyCoupon));
 
 // Payments
 router.get('/payments', authenticate, validate(listQuerySchema, 'query'), asyncHandler(paymentsController.list));

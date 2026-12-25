@@ -27,6 +27,8 @@ export const subscriptionsController = {
   cancel: async (req: Request, res: Response) => ok(res, await subscriptionsService.cancel(req.user!, req.params.id, req.body)),
   switchPlan: async (req: Request, res: Response) =>
     ok(res, await subscriptionsService.switchPlan(req.user!, req.params.id, req.body)),
+  applyCoupon: async (req: Request, res: Response) =>
+    ok(res, await subscriptionsService.applyCoupon(req.user!, req.params.id, req.body)),
 };
 
 export const paymentsController = {

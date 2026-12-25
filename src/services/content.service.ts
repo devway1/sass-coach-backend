@@ -283,6 +283,9 @@ export const achievementsService = {
  *  contact page render + the public behaviour flags those pages honour. */
 export const PUBLIC_SETTING_KEYS = [
   'payment_vodafone_number', 'payment_instapay_number',
+  // Account holder name shown next to the transfer number so the trainee
+  // can verify he is sending to the right person (owner-editable, may be empty).
+  'payment_account_name',
   'siteName', 'platformName', 'supportEmail', 'supportPhone', 'phone',
   'city', 'address', 'description', 'platformDescription',
   'maintenanceMode', 'registrationEnabled',

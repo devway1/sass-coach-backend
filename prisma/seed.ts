@@ -145,7 +145,10 @@ async function main() {
     {
       name: 'الأساسية', slug: 'basic', price: 299, durationMonths: 1, sortOrder: 1,
       description: 'مثالية للبداية وتجربة البرنامج',
-      features: ['نظام غذائي مخصص', 'برنامج تدريبي أساسي', 'متابعة أسبوعية', 'مراسلة عبر التطبيق', 'تعديل شهري واحد'],
+      // NOTE: no «متابعة أسبوعية» bullet here — weekly check-ins are OFF for
+      // الأساسية (no weeklyFollowUp marker); the bullet was removed
+      // 2026-12-25 so clients don't pay expecting a feature they won't get.
+      features: ['نظام غذائي مخصص', 'برنامج تدريبي أساسي', 'مراسلة عبر التطبيق', 'تعديل شهري واحد'],
       isPopular: false,
     },
     {
